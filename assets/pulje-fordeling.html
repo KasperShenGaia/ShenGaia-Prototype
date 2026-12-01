@@ -1,0 +1,293 @@
+<!--
+  ShenGaia: model af fordelingen af kreditindtægten (sedler og mønter)
+  Indsæt hele denne blok i sektionen #samarbejde (inde i <div class="wrap">),
+  lige efter blokken "Fordeling og gennemsigtighed".
+  Bruger sidens egne CSS-variabler (--olive, --palm osv.) med fallback-farver,
+  så den også kan åbnes alene i en browser.
+  Alle tal er forslag og fiktive eksempler.
+-->
+<div class="pulje" id="pulje">
+<style>
+.pulje {
+  --pj-ink: var(--ink, #2B2A22);
+  --pj-muted: var(--muted, #6A6656);
+  --pj-line: var(--line, #DDD6C2);
+  --pj-card: var(--card, #FFFDF7);
+  --pj-olive: var(--olive, #4B5230);
+  --pj-palm: var(--palm, #8FA05A);
+  --pj-sage: var(--sage, #B7C285);
+  --pj-brown: var(--g-doc, #8A5A14);
+  --pj-radius: var(--radius, 12px);
+  color: var(--pj-ink);
+  margin-top: 40px;
+}
+.pulje *, .pulje *::before, .pulje *::after { box-sizing: border-box; }
+.pulje h3 { margin: 0 0 6px; }
+.pulje .pj-lead { margin: 0 0 22px; color: var(--pj-muted); max-width: 66ch; }
+.pulje .pj-card { background: var(--pj-card); border: 1px solid var(--pj-line); border-radius: var(--pj-radius); }
+.pulje .pj-tree { padding: 24px 16px 20px; }
+
+.pulje button.pj-btn { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-align: center; }
+.pulje button.pj-btn:focus { outline: none; }
+.pulje button.pj-btn:focus-visible .pj-art { outline: 2px dashed var(--pj-olive); outline-offset: 6px; border-radius: 8px; }
+.pulje .pj-art { display: block; margin: 0 auto; transition: transform .2s ease; }
+.pulje button.pj-btn:hover .pj-art { transform: translateY(-4px); }
+.pulje .pj-sel .pj-art { transform: translateY(-4px) scale(1.04); }
+
+.pulje .pj-top { display: block; margin: 0 auto; width: min(250px, 62%); }
+.pulje .pj-top .pj-art { width: 100%; height: auto; }
+.pulje .pj-top-label { display: block; margin-top: 6px; font-weight: 600; }
+
+.pulje .pj-branches { display: block; width: 100%; height: 120px; margin-top: -6px; margin-bottom: -34px; position: relative; z-index: 0; }
+.pulje .pj-items > * { position: relative; z-index: 1; }
+.pulje .pj-branch { fill: none; stroke-linecap: round; transition: opacity .2s; }
+.pulje.pj-has-sel .pj-branch { opacity: .3; }
+.pulje.pj-has-sel .pj-branch.on { opacity: 1; }
+
+.pulje .pj-items { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: 12px; row-gap: 10px; align-items: end; }
+.pulje .pj-item { display: grid; justify-items: center; gap: 8px; min-width: 0; }
+.pulje .pj-item .pj-art { width: 100%; max-width: 160px; height: 92px; }
+.pulje .pj-name { font-weight: 600; line-height: 1.25; font-size: .95rem; overflow-wrap: anywhere; }
+.pulje .pj-amt { display: block; color: var(--pj-muted); font-variant-numeric: tabular-nums; font-weight: 400; margin-top: 2px; }
+.pulje .pj-name-wrap { min-height: 3.6em; }
+
+/* klammen over de tre mønter med en klap, der kan åbnes */
+.pulje .pj-poolwrap { grid-column: 2 / 5; display: grid; justify-items: center; margin-top: 6px; }
+.pulje .pj-bracket { width: 100%; height: 16px; border: 3px solid var(--pj-palm); border-top: 0; border-radius: 0 0 8px 8px; }
+.pulje button.pj-flap { margin-top: -3px; display: inline-flex; align-items: center; gap: 10px; padding: 10px 18px 11px;
+  background: var(--pj-palm); color: #fff; border: 0; border-radius: 0 0 14px 14px; font: inherit; font-weight: 700; font-size: .95rem;
+  cursor: pointer; box-shadow: 0 3px 0 rgba(43, 42, 34, .18); transition: transform .15s, box-shadow .15s, background .15s; }
+.pulje button.pj-flap:hover { background: var(--pj-olive); transform: translateY(1px); box-shadow: 0 2px 0 rgba(43, 42, 34, .18); }
+.pulje button.pj-flap:focus-visible { outline: 2px dashed var(--pj-olive); outline-offset: 4px; }
+.pulje .pj-flap-hint { font-weight: 500; opacity: .9; }
+.pulje .pj-chev { width: 14px; height: 14px; flex: none; transition: transform .2s; }
+.pulje button.pj-flap[aria-expanded="true"] { background: var(--pj-olive); }
+.pulje button.pj-flap[aria-expanded="true"] .pj-chev { transform: rotate(180deg); }
+
+.pulje .pj-card.pj-drawer { border: 2px solid var(--pj-palm); padding: 18px 20px 20px; background: #F4F6EA; min-width: 0; }
+.pulje .pj-drawer h4 { margin: 0 0 6px; font-size: 1.1rem; }
+.pulje .pj-drawer > p { margin: 0 0 12px; }
+.pulje .pj-options { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; counter-reset: pj; }
+.pulje .pj-options li { background: var(--pj-card); border: 1px solid var(--pj-line); border-radius: 10px; padding: 12px 14px; counter-increment: pj; }
+.pulje .pj-options li::before { content: "Idé " counter(pj); display: block; font-size: .72rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--pj-olive); margin-bottom: 4px; }
+.pulje .pj-options strong { display: block; margin-bottom: 2px; }
+.pulje .pj-transp { margin-top: 14px; display: flex; gap: 12px; align-items: flex-start; background: var(--pj-olive); color: #fff; border-radius: 10px; padding: 14px 16px; }
+.pulje .pj-transp svg { flex: none; width: 24px; height: 24px; margin-top: 2px; }
+.pulje .pj-transp p { margin: 0; }
+.pulje .pj-transp strong { display: block; font-size: 1.05rem; margin-bottom: 2px; }
+.pulje .pj-drawer .pj-cta { margin: 12px 0 0; font-size: .92rem; }
+.pulje .pj-drawer .pj-cta a { color: var(--pj-olive); font-weight: 700; }
+
+@media (max-width: 600px) {
+  .pulje .pj-items { column-gap: 6px; }
+  .pulje .pj-item .pj-art { height: 64px; }
+  .pulje .pj-name { font-size: .78rem; }
+  .pulje .pj-branches { height: 80px; margin-bottom: -24px; }
+}
+
+.pulje .pj-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; margin-top: 16px; }
+.pulje .pj-grid { align-items: start; }
+.pulje .pj-grid.pj-single { grid-template-columns: minmax(0, 1fr); }
+@media (max-width: 760px) { .pulje .pj-grid { grid-template-columns: minmax(0, 1fr); } }
+.pulje .pj-info { padding: 18px 20px 20px; min-width: 0; }
+.pulje .pj-eyebrow { font-size: .72rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--pj-muted); margin: 0 0 4px; }
+.pulje .pj-info h4 { margin: 0 0 8px; font-size: 1.1rem; }
+.pulje .pj-info p { margin: 0 0 8px; }
+.pulje .pj-info ul { margin: 0; padding-left: 1.1em; display: grid; gap: 4px; }
+.pulje .pj-muted { color: var(--pj-muted); font-size: .9rem; }
+
+.pulje .pj-disclaimer { margin-top: 14px; font-size: .88rem; color: var(--pj-muted); }
+@media (prefers-reduced-motion: reduce) { .pulje * { transition: none !important; } }
+</style>
+
+  <h3>Hvor går pengene fra kreditsalget hen?</h3>
+  <p class="pj-lead">Sådan foreslår vi at fordele hver 100 kr., der kommer ind fra salg af CO₂-kreditter. Klik på en seddel eller en mønt for at se, hvad pengene bruges til, og hvordan det dokumenteres.</p>
+
+  <div class="pj-card pj-tree">
+    <button type="button" class="pj-btn pj-top" data-id="kredit" aria-label="Kreditsalg, 100 kr.">
+      <svg class="pj-art" viewBox="0 0 250 125" aria-hidden="true">
+        <defs>
+          <linearGradient id="pj-n100" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#DCE3BD"/><stop offset="1" stop-color="#AFBD7C"/></linearGradient>
+          <linearGradient id="pj-n50" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#EFDDB5"/><stop offset="1" stop-color="#C99A55"/></linearGradient>
+          <radialGradient id="pj-gold" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#F3DB8B"/><stop offset=".7" stop-color="#D2A63A"/><stop offset="1" stop-color="#A47A1F"/></radialGradient>
+          <radialGradient id="pj-silver" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#F4F5F1"/><stop offset=".7" stop-color="#C5C9C0"/><stop offset="1" stop-color="#8E938A"/></radialGradient>
+          <radialGradient id="pj-copper" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#EDB38C"/><stop offset=".7" stop-color="#B96F44"/><stop offset="1" stop-color="#874B2A"/></radialGradient>
+        </defs>
+        <g>
+          <rect x="3" y="3" width="244" height="119" rx="10" fill="url(#pj-n100)" stroke="#4B5230" stroke-width="2"/>
+          <rect x="12" y="12" width="226" height="101" rx="6" fill="none" stroke="#4B5230" stroke-opacity=".45" stroke-dasharray="3 3"/>
+          <text x="26" y="66" font-size="44" font-weight="800" fill="#4B5230">100</text>
+          <text x="28" y="92" font-size="13" font-weight="700" letter-spacing="3" fill="#4B5230">KRONER</text>
+          <circle cx="190" cy="62" r="34" fill="#4B5230" fill-opacity=".12" stroke="#4B5230" stroke-opacity=".5"/>
+          <path d="M190 84 C190 70 190 58 190 44 M190 60 C180 54 174 46 174 38 C184 40 190 48 190 60 M190 56 C200 50 206 42 206 34 C196 36 190 44 190 56" fill="none" stroke="#4B5230" stroke-width="2.4" stroke-linecap="round"/>
+          <text x="226" y="108" font-size="11" font-weight="600" text-anchor="end" fill="#4B5230">fra kreditsalg</text>
+        </g>
+      </svg>
+    </button>
+
+    <svg class="pj-branches" viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true">
+      <path class="pj-branch" data-for="shengaia" d="M484,0 C484,55 125,45 125,100" stroke="#8A5A14" stroke-width="26" vector-effect="non-scaling-stroke"/>
+      <path class="pj-branch" data-for="farmers" d="M506,0 C506,55 375,45 375,100" stroke="#8FA05A" stroke-width="24" vector-effect="non-scaling-stroke"/>
+      <path class="pj-branch" data-for="lokal" d="M517,0 C517,55 625,45 625,100" stroke="#8FA05A" stroke-width="5" vector-effect="non-scaling-stroke"/>
+      <path class="pj-branch" data-for="dist" d="M520,0 C520,55 875,45 875,100" stroke="#8FA05A" stroke-width="3" vector-effect="non-scaling-stroke"/>
+    </svg>
+
+    <div class="pj-items">
+      <button type="button" class="pj-btn pj-item" data-id="shengaia">
+        <svg class="pj-art" viewBox="0 0 160 92" aria-hidden="true">
+          <rect x="14" y="14" width="132" height="66" rx="7" fill="url(#pj-n50)" stroke="#8A5A14" stroke-width="2"/>
+          <rect x="20" y="20" width="120" height="54" rx="4" fill="none" stroke="#8A5A14" stroke-opacity=".45" stroke-dasharray="3 3"/>
+          <text x="28" y="54" font-size="26" font-weight="800" fill="#6E4810">50</text>
+          <text x="29" y="68" font-size="8" font-weight="700" letter-spacing="2" fill="#6E4810">KRONER</text>
+          <circle cx="114" cy="47" r="18" fill="#8A5A14" fill-opacity=".12" stroke="#8A5A14" stroke-opacity=".5"/>
+          <path d="M114 59 V36 M114 47 C108 44 105 40 105 35 C110 36 114 40 114 47 M114 44 C120 41 123 37 123 32 C118 33 114 37 114 44" fill="none" stroke="#6E4810" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>
+        <span class="pj-name-wrap"><span class="pj-name">ShenGaia</span><span class="pj-amt">50,00 kr.</span></span>
+      </button>
+
+      <button type="button" class="pj-btn pj-item" data-id="farmers">
+        <svg class="pj-art" viewBox="0 0 160 92" aria-hidden="true">
+          <g stroke="#7C5A16" stroke-width="1.2">
+            <circle cx="56" cy="40" r="24" fill="url(#pj-gold)"/>
+            <circle cx="92" cy="36" r="24" fill="url(#pj-gold)"/>
+          </g>
+          <text x="56" y="47" font-size="17" font-weight="800" text-anchor="middle" fill="#6B4C0E">20</text>
+          <text x="92" y="43" font-size="17" font-weight="800" text-anchor="middle" fill="#6B4C0E">20</text>
+          <g stroke="#6F746A" stroke-width="1.2">
+            <circle cx="40" cy="68" r="17" fill="url(#pj-silver)"/>
+            <circle cx="74" cy="72" r="14" fill="url(#pj-silver)"/>
+          </g>
+          <circle cx="40" cy="68" r="4.5" fill="#FFFDF7" stroke="#6F746A"/>
+          <circle cx="74" cy="72" r="3.5" fill="#FFFDF7" stroke="#6F746A"/>
+          <circle cx="112" cy="70" r="13" fill="url(#pj-copper)" stroke="#6E3D22" stroke-width="1.2"/>
+          <text x="112" y="73" font-size="9" font-weight="800" text-anchor="middle" fill="#5A2F18">50</text>
+          <text x="112" y="80" font-size="4.5" font-weight="700" text-anchor="middle" fill="#5A2F18">ØRE</text>
+        </svg>
+        <span class="pj-name-wrap"><span class="pj-name">Landmænd og biomasse&shy;leverandører</span><span class="pj-amt">46,50 kr.</span></span>
+      </button>
+
+      <button type="button" class="pj-btn pj-item" data-id="lokal">
+        <svg class="pj-art" viewBox="0 0 160 92" aria-hidden="true">
+          <circle cx="72" cy="58" r="16" fill="url(#pj-silver)" stroke="#6F746A" stroke-width="1.2"/>
+          <circle cx="72" cy="58" r="4" fill="#FFFDF7" stroke="#6F746A"/>
+          <circle cx="96" cy="68" r="12" fill="url(#pj-copper)" stroke="#6E3D22" stroke-width="1.2"/>
+          <text x="96" y="71" font-size="8.5" font-weight="800" text-anchor="middle" fill="#5A2F18">50</text>
+          <text x="96" y="77" font-size="4.2" font-weight="700" text-anchor="middle" fill="#5A2F18">ØRE</text>
+        </svg>
+        <span class="pj-name-wrap"><span class="pj-name">Lokalsamfundet</span><span class="pj-amt">2,50 kr.</span></span>
+      </button>
+
+      <button type="button" class="pj-btn pj-item" data-id="dist">
+        <svg class="pj-art" viewBox="0 0 160 92" aria-hidden="true">
+          <circle cx="80" cy="64" r="14" fill="url(#pj-silver)" stroke="#6F746A" stroke-width="1.2"/>
+          <circle cx="80" cy="64" r="3.6" fill="#FFFDF7" stroke="#6F746A"/>
+        </svg>
+        <span class="pj-name-wrap"><span class="pj-name">Distributør</span><span class="pj-amt">1,00 kr.</span></span>
+      </button>
+
+      <div class="pj-poolwrap">
+        <div class="pj-bracket" aria-hidden="true"></div>
+        <button type="button" class="pj-flap" data-id="pulje" aria-expanded="false" aria-controls="pj-drawer">
+          <span>Puljen · 50 kr.</span><span class="pj-flap-hint">Hvordan skal den forvaltes?</span>
+          <svg class="pj-chev" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 5 L7 10 L12 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="pj-grid pj-single" id="pj-grid">
+    <div class="pj-card pj-info" id="pj-info" aria-live="polite"></div>
+
+    <div class="pj-card pj-drawer" id="pj-drawer" hidden>
+      <p class="pj-eyebrow">Forvaltning af puljen</p>
+      <h4>Vi er åbne for forslag til, hvordan puljen forvaltes</h4>
+      <p>Det er ikke besluttet endnu. Her er tre idéer, vi overvejer:</p>
+      <ol class="pj-options">
+        <li><strong>Små pyrolyseovne til landmændene</strong>Puljen bruges til små batch-ovne, som landmændene får, så de selv kan lave biokul af deres restbiomasse i stedet for at brænde den af.</li>
+        <li><strong>En uafhængig organisation</strong>En eksisterende organisation, der arbejder med at hjælpe landmænd, forvalter puljen.</li>
+        <li><strong>En ny organisation ledet af landmænd</strong>Landmændene, vi arbejder med, opretter en organisation, som demokratisk afgør, hvordan pengene bruges.</li>
+      </ol>
+      <div class="pj-transp">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 L20 5 V11 C20 16 16.5 20 12 22 C7.5 20 4 16 4 11 V5 Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8.5 12 L11 14.5 L15.5 9.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <p><strong>Uanset model skal al forvaltning være fuldt gennemsigtig og kunne dokumenteres.</strong>Hver krone skal kunne spores fra kreditsalget til den, der modtager den, og regnskabet skal være offentligt og revideret af en uafhængig part.</p>
+      </div>
+      <p class="pj-cta">Har I erfaring med en af modellerne eller et bedre forslag? <a href="#vurdering">Skriv det i jeres vurdering.</a></p>
+    </div>
+  </div>
+
+  <p class="pj-disclaimer">Fordelingen er et forslag, og alle tal er fiktive eksempler. Vi vil gerne høre, om I synes, fordelingen er rimelig, og hvad der skal til, før I stoler på den.</p>
+
+<script>
+(function () {
+  var root = document.getElementById("pulje");
+  var INFO = {
+    kredit: { eyebrow: "Indtægt", title: "Kreditsalg · 100 kr.",
+      text: ["Indtægten fra salg af CO₂-kreditter til virksomheder, der har reduceret det, de selv kan, og vil fjerne restudledningen.",
+             "Vi regner med 100 kr. for at vise fordelingen uden at binde os til en kreditpris, som vi ikke kender endnu."] },
+    shengaia: { eyebrow: "50 % af kreditindtægten", title: "ShenGaia · 50 kr.",
+      text: ["Dækker det, der skal til for at kreditterne findes og er troværdige:"],
+      list: ["Produktion af biokul og blanding af BBF", "Certificering og uafhængig verificering", "Målinger, analyser og dokumentation (MRV)", "Drift og opbygning af anlægget"],
+      after: "Gødningen skal sælges til samme pris som almindelig gødning. Kreditindtægten er med til at gøre det muligt." },
+    pulje: { eyebrow: "50 % af kreditindtægten", title: "Puljen · 50 kr.",
+      text: ["Den anden halvdel går til en pulje til landmænd, lokalsamfund og distributør. Hvordan puljen forvaltes, er ikke besluttet, og vi vil gerne høre jeres forslag.",
+             "Uanset model gælder:"],
+      list: ["Reglerne er offentlige, før pengene kommer ind", "Hver krone kan spores tilbage til et parti og en kredit", "Årligt regnskab, som revideres af en uafhængig part", "Klageadgang for landmænd, der mener, de er blevet forbigået"] },
+    farmers: { eyebrow: "93 % af puljen", title: "Landmænd og biomasseleverandører · 46,50 kr.",
+      text: ["Hvis pengene udbetales direkte, fordeles de efter en nøgle, der bygger på data, vi allerede registrerer:"],
+      list: ["Pr. sæk BBF med bekræftet udbringning: foto med GPS og tidsstempel", "Pr. ton leveret biomasse: vejeseddel", "Udbetales samlet én gang pr. sæson via mobile money, med kvittering for hver overførsel"],
+      after: "Pengene kan også bruges på andre måder, fx til pyrolyseovne. Klik på klappen \"Puljen\" for at se forslagene." },
+    lokal: { eyebrow: "5 % af puljen", title: "Lokalsamfundet · 2,50 kr.",
+      text: ["Bruges til fælles projekter, som lokalsamfundet omkring anlægget selv vælger, fx en brønd eller skolemateriel."],
+      list: ["Beslutningen dokumenteres med et referat", "Resultatet dokumenteres med foto"] },
+    dist: { eyebrow: "2 % af puljen", title: "Distributør (Feraj Ventures) · 1 kr.",
+      text: ["Kompensation for at registrere salget af sække og hjælpe landmændene med at dokumentere udbringningen."] }
+  };
+  // hvilke grene der lyser op for hvert valg
+  var BRANCH = { kredit: ["shengaia", "farmers", "lokal", "dist"], pulje: ["farmers", "lokal", "dist"] };
+
+  var info = document.getElementById("pj-info");
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+
+  function select(id) {
+    var d = INFO[id];
+    root.classList.add("pj-has-sel");
+    root.querySelectorAll("[data-id]").forEach(function (b) {
+      var on = b.getAttribute("data-id") === id;
+      b.classList.toggle("pj-sel", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    var lit = BRANCH[id] || [id];
+    root.querySelectorAll(".pj-branch").forEach(function (p) {
+      p.classList.toggle("on", lit.indexOf(p.getAttribute("data-for")) > -1);
+    });
+    var html = '<p class="pj-eyebrow">' + esc(d.eyebrow) + "</p><h4>" + esc(d.title) + "</h4>";
+    d.text.forEach(function (t) { html += "<p>" + esc(t) + "</p>"; });
+    if (d.list) html += "<ul>" + d.list.map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") + "</ul>";
+    if (d.after) html += '<p style="margin-top:8px">' + esc(d.after) + "</p>";
+    info.innerHTML = html;
+  }
+
+  function intro() {
+    info.innerHTML = '<p class="pj-eyebrow">Fordelingen</p><h4>Af hver 100 kr. fra kreditsalget</h4>' +
+      "<ul><li>50 kr. dækker ShenGaias produktion, certificering og dokumentation</li>" +
+      "<li>46,50 kr. går til landmænd og biomasseleverandører</li>" +
+      "<li>2,50 kr. går til lokalsamfundet omkring anlægget</li>" +
+      "<li>1 kr. går til distributøren</li></ul>" +
+      '<p class="pj-muted" style="margin-top:10px">Klik på en seddel eller en mønt for at læse mere.</p>';
+  }
+
+  var flap = root.querySelector(".pj-flap"), drawer = document.getElementById("pj-drawer");
+  root.querySelectorAll("[data-id]").forEach(function (b) {
+    if (b !== flap) b.setAttribute("aria-pressed", "false");
+    b.addEventListener("click", function () { select(b.getAttribute("data-id")); });
+  });
+  flap.addEventListener("click", function () {
+    var open = flap.getAttribute("aria-expanded") !== "true";
+    flap.setAttribute("aria-expanded", open ? "true" : "false");
+    drawer.hidden = !open;
+    document.getElementById("pj-grid").classList.toggle("pj-single", !open);
+  });
+  intro();
+})();
+</script>
+</div>

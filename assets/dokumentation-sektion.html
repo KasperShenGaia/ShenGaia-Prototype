@@ -1,0 +1,329 @@
+<!--
+  ShenGaia: sektion "Sådan dokumenterer vi" (MRV), syv trin fra palmeskal til pulje
+  Erstatter den nuværende <section id="dokumentation"> helt.
+  Bruger sidens egne CSS-variabler med fallback-farver.
+  Alle tal er et sammenhængende, fiktivt eksempel:
+  1.000 kg skaller -> 281 kg biokul -> 25 sække BBF (1.250 kg) -> 4 landmænd -> 0,60 t CO2 -> puljen.
+-->
+<section id="dokumentation" class="mrv">
+<style>
+.mrv {
+  --mv-ink: var(--ink, #2B2A22);
+  --mv-muted: var(--muted, #6A6656);
+  --mv-line: var(--line, #DDD6C2);
+  --mv-card: var(--card, #FFFDF7);
+  --mv-bg: var(--bg, #F6F1E4);
+  --mv-olive: var(--olive, #4B5230);
+  --mv-palm: var(--palm, #8FA05A);
+  --mv-sage: var(--sage, #B7C285);
+  --mv-indigo: var(--indigo, #2E294E);
+  --mv-radius: var(--radius, 12px);
+  color: var(--mv-ink);
+}
+.mrv *, .mrv *::before, .mrv *::after { box-sizing: border-box; }
+.mrv .mv-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 10px 20px; margin-top: 18px; }
+.mrv .mv-chip { display: inline-flex; align-items: center; gap: 8px; background: var(--mv-sage); color: var(--mv-olive); font-weight: 700; font-size: .85rem; padding: 6px 12px; border-radius: 99px; }
+.mrv .mv-chip i { width: 8px; height: 8px; border-radius: 50%; background: var(--mv-olive); display: inline-block; }
+.mrv .mv-chain { color: var(--mv-muted); font-size: .88rem; font-variant-numeric: tabular-nums; }
+
+/* trin-faner */
+.mrv .mv-tabs { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; margin-top: 14px; }
+@media (max-width: 860px) { .mrv .mv-tabs { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (max-width: 480px) { .mrv .mv-tabs { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.mrv .mv-tab { font: inherit; color: var(--mv-muted); background: var(--mv-card); border: 1px solid var(--mv-line); border-radius: 10px; padding: 10px 6px; cursor: pointer; display: grid; justify-items: center; gap: 4px; font-size: .84rem; transition: border-color .15s, color .15s; }
+.mrv .mv-tab b { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; background: var(--mv-bg); border: 1px solid var(--mv-line); font-size: .8rem; color: var(--mv-ink); }
+.mrv .mv-tab:hover { border-color: var(--mv-palm); color: var(--mv-ink); }
+.mrv .mv-tab.done b { background: var(--mv-sage); border-color: var(--mv-sage); }
+.mrv .mv-tab[aria-selected="true"] { border: 2px solid var(--mv-olive); color: var(--mv-ink); font-weight: 600; }
+.mrv .mv-tab[aria-selected="true"] b { background: var(--mv-olive); border-color: var(--mv-olive); color: #fff; }
+.mrv .mv-tab:focus-visible { outline: 2px dashed var(--mv-olive); outline-offset: 2px; }
+
+/* panel */
+.mrv .mv-panel { margin-top: 12px; background: var(--mv-card); border: 1px solid var(--mv-line); border-radius: var(--mv-radius); padding: 22px 24px; }
+.mrv .mv-step { font-size: .72rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--mv-muted); margin: 0; }
+.mrv .mv-panel h3 { margin: 2px 0 6px; font-size: 1.35rem; }
+.mrv .mv-desc { margin: 0 0 12px; max-width: 70ch; }
+.mrv .mv-why { background: var(--mv-bg); border-radius: 8px; padding: 10px 14px; margin: 0 0 18px; font-size: .95rem; }
+.mrv .mv-why b { color: var(--mv-olive); }
+.mrv .mv-cols { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 22px; }
+@media (max-width: 820px) { .mrv .mv-cols { grid-template-columns: minmax(0, 1fr); } }
+.mrv h4 { margin: 0 0 8px; font-size: .78rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--mv-muted); }
+.mrv table { width: 100%; border-collapse: collapse; font-size: .93rem; }
+.mrv td { padding: 7px 4px; border-bottom: 1px solid var(--mv-line); vertical-align: top; }
+.mrv td:first-child { color: var(--mv-muted); width: 46%; padding-right: 12px; }
+.mrv td:last-child { font-variant-numeric: tabular-nums; }
+.mrv td small { display: block; color: var(--mv-muted); font-size: .8rem; }
+.mrv tr.mv-total td { font-weight: 700; color: var(--mv-ink); border-top: 2px solid var(--mv-ink); border-bottom: 0; }
+.mrv .mv-evidence { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.mrv .mv-evidence li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 10px; align-items: start; font-size: .92rem; }
+.mrv .mv-type { font-size: .7rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; background: var(--mv-indigo); color: #fff; padding: 3px 7px; border-radius: 5px; white-space: nowrap; margin-top: 1px; }
+.mrv .mv-who { margin-top: 16px; display: grid; gap: 6px; font-size: .9rem; border-top: 1px solid var(--mv-line); padding-top: 12px; }
+.mrv .mv-who span { color: var(--mv-muted); }
+.mrv .mv-visual { margin-top: 16px; }
+.mrv .mv-visual svg { display: block; width: 100%; height: auto; border-radius: 8px; }
+.mrv .mv-visual figcaption { color: var(--mv-muted); font-size: .82rem; margin-top: 6px; }
+.mrv .mv-flag { display: inline-block; font-size: .72rem; font-weight: 700; color: var(--mv-olive); background: var(--mv-sage); border-radius: 4px; padding: 1px 6px; margin-left: 6px; vertical-align: 1px; }
+
+.mrv .mv-nav { display: flex; justify-content: space-between; gap: 10px; margin-top: 20px; }
+.mrv .mv-btn { font: inherit; font-weight: 600; border-radius: 10px; padding: 10px 16px; cursor: pointer; border: 1px solid var(--mv-line); background: var(--mv-card); color: var(--mv-ink); text-decoration: none; }
+.mrv .mv-btn.primary { background: var(--mv-olive); border-color: var(--mv-olive); color: #fff; }
+.mrv .mv-btn:disabled { opacity: .4; cursor: default; }
+.mrv .mv-btn:focus-visible { outline: 2px dashed var(--mv-olive); outline-offset: 2px; }
+.mrv .mv-foot { color: var(--mv-muted); font-size: .9rem; margin-top: 14px; max-width: 75ch; }
+@media (prefers-reduced-motion: reduce) { .mrv * { transition: none !important; } }
+</style>
+
+<div class="wrap">
+  <h2>Sådan dokumenterer vi</h2>
+  <p class="lead">En CO₂-kredit er kun så troværdig som dokumentationen bag den. Følg et parti fra palmeskal til udbetaling i puljen, og se, hvad vi måler i hvert trin, hvordan det bevises, og hvem der kontrollerer det.</p>
+
+  <div class="mv-head">
+    <span class="mv-chip"><i></i>Fiktivt eksempel · Parti SG-2027-001</span>
+    <span class="mv-chain">1.000 kg skaller → 281 kg biokul → 25 sække BBF → 4 landmænd → 0,60 t CO₂</span>
+  </div>
+
+  <div class="mv-tabs" role="tablist" aria-label="Trin i dokumentationen" id="mv-tabs"></div>
+  <div class="mv-panel" role="tabpanel" id="mv-panel" aria-live="polite"></div>
+
+  <p class="mv-foot">Eksemplet viser, hvordan det skal fungere i fuld drift. I pilotprojektet afprøver vi de samme trin i lille skala. På sigt kan det blive et digitalt system, som vi bygger selv eller sammen med en platform til dokumentation af CO₂-kreditter.</p>
+</div>
+
+<script>
+(function () {
+  var TEMP_SVG =
+    '<svg viewBox="0 0 420 150" role="img" aria-label="Temperaturkurve: stiger til ca. 550 grader og holdes i 20 minutter">' +
+    '<rect width="420" height="150" fill="#F6F1E4"/>' +
+    '<g stroke="#DDD6C2" stroke-width="1"><line x1="40" y1="20" x2="410" y2="20"/><line x1="40" y1="60" x2="410" y2="60"/><line x1="40" y1="100" x2="410" y2="100"/><line x1="40" y1="130" x2="410" y2="130"/></g>' +
+    '<g font-size="10" fill="#6A6656" text-anchor="end"><text x="34" y="24">600 °C</text><text x="34" y="64">400 °C</text><text x="34" y="104">200 °C</text><text x="34" y="134">0</text></g>' +
+    '<line x1="40" y1="31" x2="410" y2="31" stroke="#8FA05A" stroke-dasharray="4 4"/>' +
+    '<text x="408" y="28" font-size="10" fill="#4B5230" text-anchor="end">mål 550 °C</text>' +
+    '<polyline fill="none" stroke="#2E294E" stroke-width="2.5" stroke-linejoin="round" points="40,128 70,118 100,95 130,62 160,40 185,33 210,30 240,32 270,30 300,31 330,33 350,52 375,85 410,112"/>' +
+    '<rect x="185" y="140" width="145" height="4" fill="#4B5230"/>' +
+    '<text x="257" y="138" font-size="10" fill="#4B5230" text-anchor="middle">20 min over 500 °C</text>' +
+    '</svg>';
+
+  var PHOTO_SVG =
+    '<svg viewBox="0 0 420 220" role="img" aria-label="Illustration af et markfoto med GPS-position og tidsstempel">' +
+    '<rect width="420" height="220" fill="#CFE0E6"/>' +
+    '<rect y="95" width="420" height="125" fill="#9C7A4E"/>' +
+    '<g stroke="#5E7F2E" stroke-width="3" stroke-linecap="round">' +
+    '<path d="M30 160 l-8 -22 M30 160 l8 -24 M30 160 v-30"/><path d="M90 165 l-8 -22 M90 165 l8 -24 M90 165 v-30"/><path d="M150 170 l-8 -22 M150 170 l8 -24 M150 170 v-30"/>' +
+    '<path d="M330 160 l-8 -22 M330 160 l8 -24 M330 160 v-30"/><path d="M390 165 l-8 -22 M390 165 l8 -24 M390 165 v-30"/>' +
+    '<path d="M60 120 l-6 -16 M60 120 l6 -18 M60 120 v-22"/><path d="M140 118 l-6 -16 M140 118 l6 -18 M140 118 v-22"/><path d="M300 118 l-6 -16 M300 118 l6 -18 M300 118 v-22"/><path d="M370 120 l-6 -16 M370 120 l6 -18 M370 120 v-22"/>' +
+    '</g>' +
+    '<g><rect x="205" y="112" width="62" height="74" rx="8" fill="#F3EEDC" stroke="#8A7F62"/>' +
+    '<text x="236" y="140" font-size="11" font-weight="700" text-anchor="middle" fill="#4B5230">BBF</text>' +
+    '<rect x="221" y="148" width="30" height="30" fill="#fff" stroke="#2B2A22"/>' +
+    '<path d="M224 151h8v8h-8zM240 151h8v8h-8zM224 167h8v8h-8zM236 163h4v4h-4zM242 169h6v6h-6z" fill="#2B2A22"/></g>' +
+    '<rect y="190" width="420" height="30" fill="#000" fill-opacity=".62"/>' +
+    '<text x="12" y="209" font-size="11.5" fill="#fff" font-family="ui-monospace, Consolas, monospace">6,1964° N  6,7338° E   03.03.2027 08:14   L-031 · sæk SG-2027-001-03</text>' +
+    '</svg>';
+
+  var STEPS = [
+    { tab: "Indsamling", title: "Indsamling af biomasse",
+      desc: "Skaller fra palmekerner købes hos et kooperativ af palmeoliebønder og vejes ved modtagelsen.",
+      why: "Vi skal kunne vise, at biomassen er et restprodukt og ikke dyrket til formålet, hvor den kommer fra, og hvem der er blevet betalt for den.",
+      data: [
+        ["Parti-ID", "SG-2027-001"],
+        ["Leverandør", "Kooperativ A, Delta State<small>Leverandør-ID LEV-014, GPS-position på møllen registreret</small>"],
+        ["Biomasse", "Skaller fra palmekerner (restprodukt)"],
+        ["Vægt ved modtagelse", "1.000 kg"],
+        ["Fugtindhold", "12 %<small>Målt med fugtmåler på 5 prøver</small>"],
+        ["Tørvægt", "880 kg"],
+        ["Transport", "18 km med lastbil"],
+        ["Betaling til leverandør", "25.000 NGN via mobile money"],
+        ["Dato", "2. februar 2027"]
+      ],
+      evidence: [
+        ["Foto", "Vejeseddel fra brovægten"],
+        ["Erklæring", "Leverandørens erklæring om, at skallerne er et restprodukt"],
+        ["Kvittering", "Overførsel til kooperativet"]
+      ],
+      by: "ShenGaias modtager ved anlægget", check: "Uafhængigt verificeringsorgan ved stikprøve" },
+
+    { tab: "Pyrolyse", title: "Pyrolyse til biokul",
+      desc: "Skallerne omdannes til biokul ved høj temperatur og uden ilt. Gassen, der dannes, brændes af i flammen.",
+      why: "Temperatur og tid afgør, hvor stabilt kulstoffet bliver. Energiforbrug og eventuelle udslip af metan trækkes fra i regnskabet i trin 6.",
+      data: [
+        ["Batches", "B-0412 til B-0419"],
+        ["Temperatur", "Gennemsnit 550 °C, maks. 565 °C<small>Termoelement med datalogger, måling hvert minut</small>"],
+        ["Tid over 500 °C", "20 min pr. batch"],
+        ["Biomasse ind", "1.000 kg (880 kg tørvægt)"],
+        ["Biokul ud", "281 kg, vejet"],
+        ["Udbytte", "32 % af tørvægten"],
+        ["Energi til opstart", "4 liter diesel"],
+        ["Gas fra processen", "Brændt af i flammen"],
+        ["Dato", "5.–6. februar 2027"]
+      ],
+      evidence: [
+        ["Logfil", "Temperaturlog for hver batch"],
+        ["Foto", "Vejeseddel for biokullet"],
+        ["Video", "Kort optagelse af hver batch med tidsstempel"]
+      ],
+      visual: TEMP_SVG, caption: "Temperaturlog for batch B-0412 (illustration)",
+      by: "Driftsansvarlig ved anlægget", check: "Uafhængigt verificeringsorgan ved besøg og gennemgang af logfiler" },
+
+    { tab: "Analyse", title: "Analyse af biokullet",
+      desc: "En blandingsprøve fra partiet sendes til et akkrediteret laboratorium. En referenceprøve gemmes, så analysen kan gentages.",
+      why: "Analysen viser, hvor meget kulstof der er bundet, hvor stabilt det er, og at biokullet er sikkert at bruge på marken.",
+      data: [
+        ["Prøve", "Blandingsprøve af 10 delprøver"],
+        ["Organisk kulstof (Corg)", "78 %"],
+        ["H/Corg (molforhold)", "0,40 <span class=\"mv-flag\">Krav: under 0,7</span>"],
+        ["Aske", "9 %"],
+        ["Vand", "5 %"],
+        ["pH", "9,5"],
+        ["Tungmetaller (bly, cadmium, kviksølv, arsen m.fl.)", "Under grænseværdierne"],
+        ["PAH", "Under grænseværdien"],
+        ["Laboratorium", "Akkrediteret efter ISO 17025<small>Endeligt valg af laboratorium under afklaring</small>"]
+      ],
+      evidence: [
+        ["Certifikat", "Analysecertifikat nr. AN-2027-0153"],
+        ["Prøve", "Referenceprøve gemt og mærket med parti-ID"]
+      ],
+      by: "ShenGaia udtager prøven efter fast procedure", check: "Laboratoriet og det uafhængige verificeringsorgan" },
+
+    { tab: "Gødning", title: "Blanding til biokulbaseret gødning",
+      desc: "Biokullet blandes med urea, DAP og MOP til en granuleret gødning med samme næringsindhold som NPK 15-15-15.",
+      why: "Hver sæk får sit eget nummer og en QR-kode. Det er nøglen til at kunne følge biokullet helt ud på marken.",
+      data: [
+        ["Biokul", "281 kg (22,5 %)"],
+        ["DAP", "408 kg"],
+        ["Urea", "248 kg"],
+        ["MOP", "313 kg"],
+        ["Færdig gødning", "1.250 kg = 25 sække à 50 kg"],
+        ["Sækkenumre", "SG-2027-001-01 til -25, med QR-kode"],
+        ["Aftager", "Feraj Ventures"],
+        ["Leveret", "20. februar 2027, 25 sække"]
+      ],
+      evidence: [
+        ["Logfil", "Blandeprotokol med vægt af hver råvare"],
+        ["Underskrift", "Følgeseddel underskrevet af Feraj Ventures ved modtagelsen"]
+      ],
+      note: "Sække, der står på lager, giver ingen kredit. Først når udbringningen er bekræftet i trin 5, tæller biokullet med.",
+      by: "ShenGaias produktionsansvarlige", check: "Feraj Ventures kvitterer for modtagelsen" },
+
+    { tab: "Marken", title: "Udbringning på marken",
+      desc: "Feraj Ventures sælger de 25 sække til fire landmænd. Hver landmand bekræfter udbringningen med foto, og en del af markerne besøges af en uafhængig kontrollant.",
+      why: "Kreditten kræver, at biokullet faktisk ender i jorden. Fotoet med GPS og tidsstempel knytter sækkens nummer til en bestemt mark og dag.",
+      data: [
+        ["L-031", "7 sække · majs · 1,0 ha"],
+        ["L-044", "7 sække · kassava · 1,0 ha"],
+        ["L-052", "4 sække · majs · 0,6 ha"],
+        ["L-067", "7 sække · kassava · 1,0 ha"],
+        ["Eksempel: L-031", "Sække -01 til -07<small>Udbragt 3. marts 2027, placeret ved planterne og dækket med jord</small>"],
+        ["Markens afgrænsning", "GPS-polygon registreret ved første besøg"],
+        ["Stikprøve", "L-031 udvalgt og besøgt 12. marts 2027"]
+      ],
+      evidence: [
+        ["Foto", "3 fotos pr. landmand med GPS og tidsstempel: sække på marken, udbringning og den færdige mark"],
+        ["Underskrift", "Landmandens bekræftelse med underskrift eller tommelfingeraftryk, registreret i app af Feraj Ventures' sælger"],
+        ["Rapport", "Rapport fra stikprøvebesøg på 10 % af markerne"]
+      ],
+      visual: PHOTO_SVG, caption: "Sådan ser et dokumentationsfoto ud (illustration). Landmænd vises kun med anonymt ID.",
+      by: "Landmanden og Feraj Ventures' sælger", check: "Uafhængig kontrollant ved stikprøve" },
+
+    { tab: "CO₂-kredit", title: "Beregning og udstedelse af kredit",
+      desc: "Den bundne CO₂ beregnes ud fra analysen, og der trækkes fra for den del, der ikke holder, og for udledningen fra hele kæden.",
+      why: "Køberen skal kunne se præcis, hvilket parti, hvilke marker og hvilken beregning kreditten bygger på, og at den ikke kan sælges to gange.",
+      calc: [
+        ["Kulstof i biokullet", "281 kg × 78 % = 219 kg C"],
+        ["Omregnet til CO₂", "219 kg × 44/12 = 804 kg CO₂"],
+        ["Permanens: andel tilbage efter 100 år", "× 80 % = 643 kg<small>Ud fra H/Corg og jordtemperaturen. Faktoren følger den valgte standard</small>"],
+        ["Udledning fra kæden", "− 43 kg<small>Transport, diesel til opstart, metan og granulering</small>"],
+        ["Netto-CO₂-fjernelse", "600 kg = 0,60 t", true]
+      ],
+      data: [
+        ["Partiets bidrag", "0,60 t til udstedelse SG-2027-Q1<small>Kreditter udstedes i hele tons og samles fra flere partier</small>"],
+        ["Standard og register", "Under afklaring"],
+        ["Serienumre", "Tildeles af registret ved udstedelse"],
+        ["Køber", "Dansk virksomhed<small>Kreditten annulleres i registret i køberens navn, så den ikke kan sælges igen</small>"]
+      ],
+      evidence: [
+        ["Rapport", "Beregning med henvisning til trin 1–5"],
+        ["Erklæring", "Verificering fra uafhængigt verificeringsorgan inden udstedelse"],
+        ["Register", "Udstedelse og annullering i det offentlige register"]
+      ],
+      by: "ShenGaia beregner", check: "Uafhængigt verificeringsorgan og standardens register" },
+
+    { tab: "Puljen", title: "Fordeling til puljen",
+      desc: "Halvdelen af kreditindtægten går til puljen. Eksemplet viser direkte udbetaling, som er én af de modeller, vi overvejer.",
+      why: "Køberen kan se, at pengene er nået frem, og landmændene kan se, hvorfor de fik det beløb, de fik.",
+      data: [
+        ["Kreditindtægt fra partiet", "0,60 t × 1.000 kr. = 600 kr.<small>Fiktiv kreditpris</small>"],
+        ["Til puljen (50 %)", "300 kr."],
+        ["Landmænd og biomasseleverandører (93 %)", "279 kr.<small>4 landmænd for 25 bekræftede sække og Kooperativ A for 1 t biomasse</small>"],
+        ["Lokalsamfundet (5 %)", "15 kr."],
+        ["Distributør (2 %)", "6 kr."],
+        ["Udbetaling", "Samlet ved sæsonens afslutning via mobile money"]
+      ],
+      evidence: [
+        ["Faktura", "Faktura for kreditsalget med henvisning til udstedelsen i trin 6"],
+        ["Kvittering", "Kvittering for hver overførsel, med anonymt modtager-ID"],
+        ["Rapport", "Offentligt sæsonregnskab for puljen, revideret af en uafhængig part"]
+      ],
+      by: "Puljens forvalter", check: "Ekstern revisor, og alle kan se sæsonregnskabet" }
+  ];
+
+  var tabs = document.getElementById("mv-tabs"), panel = document.getElementById("mv-panel");
+  var current = 0;
+
+  STEPS.forEach(function (s, i) {
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "mv-tab"; b.setAttribute("role", "tab"); b.id = "mv-tab-" + i;
+    b.setAttribute("aria-controls", "mv-panel");
+    b.innerHTML = "<b>" + (i + 1) + "</b>" + s.tab;
+    b.addEventListener("click", function () { show(i); });
+    tabs.appendChild(b);
+  });
+
+  function rows(arr) {
+    return "<table>" + arr.map(function (r) {
+      return '<tr' + (r[2] ? ' class="mv-total"' : "") + "><td>" + r[0] + "</td><td>" + r[1] + "</td></tr>";
+    }).join("") + "</table>";
+  }
+
+  function show(i) {
+    current = i;
+    var s = STEPS[i];
+    tabs.querySelectorAll(".mv-tab").forEach(function (b, k) {
+      b.setAttribute("aria-selected", k === i ? "true" : "false");
+      b.tabIndex = k === i ? 0 : -1;
+      b.classList.toggle("done", k < i);
+    });
+    panel.setAttribute("aria-labelledby", "mv-tab-" + i);
+    var left = "";
+    if (s.calc) left += "<h4>Beregning</h4>" + rows(s.calc) + '<div style="height:18px"></div>';
+    left += "<h4>" + (s.calc ? "Udstedelse" : "Det registrerer vi") + "</h4>" + rows(s.data);
+    if (s.note) left += '<p class="mv-why" style="margin:14px 0 0">' + s.note + "</p>";
+
+    var right = "<h4>Bevis</h4><ul class=\"mv-evidence\">" + s.evidence.map(function (e) {
+      return '<li><span class="mv-type">' + e[0] + "</span><span>" + e[1] + "</span></li>";
+    }).join("") + "</ul>";
+    if (s.visual) right += '<figure class="mv-visual" style="margin:16px 0 0">' + s.visual + "<figcaption>" + s.caption + "</figcaption></figure>";
+    right += '<div class="mv-who"><div><span>Registreres af:</span> ' + s.by + '</div><div><span>Kontrolleres af:</span> ' + s.check + "</div></div>";
+
+    var last = i === STEPS.length - 1;
+    panel.innerHTML =
+      '<p class="mv-step">Trin ' + (i + 1) + " af " + STEPS.length + "</p><h3>" + s.title + "</h3>" +
+      '<p class="mv-desc">' + s.desc + "</p>" +
+      '<p class="mv-why"><b>Hvorfor det er vigtigt.</b> ' + s.why + "</p>" +
+      '<div class="mv-cols"><div>' + left + "</div><div>" + right + "</div></div>" +
+      '<div class="mv-nav"><button type="button" class="mv-btn" id="mv-prev"' + (i === 0 ? " disabled" : "") + ">← Forrige</button>" +
+      (last ? '<a class="mv-btn primary" href="#pilot">Se pilotprojektet →</a>' : '<button type="button" class="mv-btn primary" id="mv-next">Næste →</button>') + "</div>";
+    var p = document.getElementById("mv-prev"), n = document.getElementById("mv-next");
+    if (p) p.addEventListener("click", function () { show(i - 1); });
+    if (n) n.addEventListener("click", function () { show(i + 1); });
+  }
+
+  tabs.addEventListener("keydown", function (e) {
+    if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+    e.preventDefault();
+    var k = (current + (e.key === "ArrowRight" ? 1 : STEPS.length - 1)) % STEPS.length;
+    show(k); document.getElementById("mv-tab-" + k).focus();
+  });
+
+  show(0);
+})();
+</script>
+</section>

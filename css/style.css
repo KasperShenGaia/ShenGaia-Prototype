@@ -214,6 +214,25 @@ svg.has-sel .edge.on { stroke: var(--ink); stroke-width: 2.4; opacity: 1; }
   .net-panel { position: static; max-height: none; }
 }
 
+/* BBF-boks */
+.soil h3 { font-size: 1.15rem; margin-bottom: .4em; }
+.soil p + p { margin-top: .7em; }
+
+/* Næste skridt */
+.next-step { margin-top: 36px; background: var(--olive); color: #fff; border-radius: var(--radius); padding: 26px 28px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px; }
+.next-step > div { flex: 1 1 420px; }
+.next-step h3 { color: #fff; font-size: 1.5rem; margin-bottom: .3em; }
+.next-step p { margin: 0; }
+.next-kicker { text-transform: uppercase; letter-spacing: .1em; font-size: .78rem; font-weight: 700; color: var(--sage); margin-bottom: .3em !important; }
+.btn.light { background: #fff; color: var(--olive); }
+.btn.light:hover { background: var(--sage); color: var(--olive); }
+
+/* Privatliv */
+.privacy { margin-bottom: 14px; max-width: 760px; }
+.privacy summary { cursor: pointer; font-weight: 600; color: var(--olive); }
+.privacy p { margin: .6em 0 0; }
+.small a { color: var(--olive); }
+
 /* Telefon */
 @media (max-width: 760px) {
   body { font-size: 16px; }
