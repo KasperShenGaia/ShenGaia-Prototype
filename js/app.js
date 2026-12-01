@@ -140,19 +140,13 @@
     vaelg(0); start();
   })();
 
-  // Roller
-  const roller = document.getElementById("roller");
-  D.roller.forEach(r => {
-    const card = el("div", "role");
-    card.appendChild(el("h3", "", r.titel));
-    card.appendChild(el("p", "role-who", r.hvem));
-    card.appendChild(el("h4", "", "Bidrager med"));
-    card.appendChild(el("p", "", r.bidrager));
-    card.appendChild(el("h4", "", "Får"));
-    const ul = el("ul");
-    r.faar.forEach(f => ul.appendChild(el("li", "", f)));
-    card.appendChild(ul);
-    roller.appendChild(card);
+  // People, Planet, Profit
+  const ppp = document.getElementById("ppp");
+  if (ppp && D.ppp) D.ppp.forEach(p => {
+    const card = el("div", "ppp-card ppp-" + p.titel.toLowerCase());
+    card.appendChild(el("h4", "", p.titel));
+    card.appendChild(el("p", "", p.tekst));
+    ppp.appendChild(card);
   });
 
   // MRV-kæden
@@ -214,15 +208,4 @@
   });
   vis(0);
 
-  // Formular
-  const holder = document.getElementById("form-holder");
-  if (D.formUrl) {
-    const f = el("iframe");
-    f.src = D.formUrl;
-    f.title = "Din vurdering";
-    f.loading = "lazy";
-    holder.appendChild(f);
-  } else {
-    holder.appendChild(el("p", "placeholder", "Formularen kommer her, når Google Formen er oprettet."));
-  }
 })();

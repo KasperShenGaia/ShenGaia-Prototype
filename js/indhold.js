@@ -2,29 +2,32 @@
 // Alle tal i partiet er fiktive og kun til illustration.
 
 window.SHENGAIA = {
-  // Indsæt linket til Google Formen her (det fra "Send" -> "<>" -> src="..."). Tom = viser pladsholder.
-  formUrl: "",
-
   // Billeder i karrusellen øverst. Skift et billede ved at lægge filen i assets/billeder
-  // og rette "billede" herunder, fx "assets/billeder/palmekerner.jpg".
+  // og rette "billede" herunder, fx "assets/billeder/raavare.jpg".
   karrusel: [
     {
-      billede: "assets/billeder/palmekerner.svg",
-      alt: "Skaller fra palmekerner",
+      billede: "assets/billeder/raavare.svg",
+      alt: "Bunker af palmekerneskaller ved pyrolyseanlægget",
       titel: "Restprodukt bliver ressource",
-      tekst: "Skaller fra palmekerner, som i dag ikke bruges, bliver til biokul."
+      tekst: "Restprodukter fra palmeolieindustrien bruges til at lave biokul."
     },
     {
-      billede: "assets/billeder/biokul.svg",
-      alt: "Biokul på jorden",
+      billede: "assets/billeder/biokul-haender.svg",
+      alt: "Hænder der holder biokul over mørk jord",
+      titel: "Dokumenteret kvalitet",
+      tekst: "Hvert parti dokumenteres og testes for kvalitet og blandes med gødning til biokulbaseret gødning (BBF)."
+    },
+    {
+      billede: "assets/billeder/mark.svg",
+      alt: "Frodige afgrøder på en mark i Nigeria",
       titel: "Kulstof der bliver i jorden",
-      tekst: "Biokul binder kulstof i hundredvis af år, og hvert parti dokumenteres."
+      tekst: "Gødningen bruges i landbrugsjord, hvor kulstoffet bindes i hundreder af år og sælges som CO₂-kreditter."
     },
     {
-      billede: "assets/billeder/landbrug.svg",
-      alt: "Mark med majs i Nigeria",
-      titel: "Bedre jord for landmanden",
-      tekst: "Biokul hæver pH og holder på næring og vand i den sandede jord."
+      billede: "assets/billeder/landmaend.svg",
+      alt: "Lokale landmænd og operatører ved anlægget",
+      titel: "Værdi der bliver lokalt",
+      tekst: "Landmænd får del i omsætningen fra solgte CO₂-kreditter og gødning af høj kvalitet til deres marker."
     }
   ],
 
@@ -33,76 +36,48 @@ window.SHENGAIA = {
     {
       ikon: "palme",
       titel: "Palmeolieplantagen",
-      tekst: "Bønderne dyrker oliepalmer. Skallerne fra palmekernerne er et restprodukt, som de kan sælge til os."
+      tekst: "Bønderne dyrker oliepalmer. Der er mange restprodukter fra olieproduktionen, som de kan sælge til os og opnå ekstra indkomst."
     },
     {
       ikon: "saek",
       titel: "Indsamling",
-      tekst: "Skallerne indsamles og vejes hos bønderne, så hvert parti kan spores fra start."
+      tekst: "Biomassen opsamles hos landmændene, som er registreret i et register. Hvert parti spores helt fra kilden med type og mængde."
     },
     {
       ikon: "anlaeg",
       titel: "Pyrolyse",
-      tekst: "Skallerne opvarmes med meget lidt ilt. Det giver biokul, og gassen bruges som energi til anlægget."
+      tekst: "Biomassen omdannes til biokul og syngas i en pyrolyseproces. Biokullet bruges til at lave gødning, mens syngassen giver energi til processen."
     },
     {
       ikon: "biokul",
       titel: "Biokul og gødning",
-      tekst: "Biokullet blandes til gødning. Kulstoffet måles og kan sælges som CO₂-kredit til danske virksomheder."
+      tekst: "Biokullet blandes med gødning. Kulstoffet måles og kan sælges som CO₂-kredit til danske virksomheder."
     },
     {
       ikon: "lastbil",
       titel: "Distribution",
-      tekst: "Gødningen sælges gennem lokale distributører som Feraj Ventures. Indtægten fra kreditterne holder prisen nede."
+      tekst: "Gødningen sælges gennem lokale distributører som Feraj Ventures."
     },
     {
       ikon: "spire",
       titel: "Tilbage på marken",
-      tekst: "Gødningen spredes på bøndernes egne plantager. Jorden holder bedre på næring og vand, og kredsløbet starter forfra."
+      tekst: "Gødningen spredes på bøndernes egne plantager og sælges også til andre landmænd. En andel af indtægten fra CO₂-kreditterne går tilbage til landmændene i form af en pulje, der hjælper dem i deres erhverv."
     }
   ],
 
-  roller: [
+  // People, Planet, Profit
+  ppp: [
     {
-      id: "leverandor",
-      titel: "Leverandør af biomasse",
-      hvem: "Palmeoliebønder og møller i Delta State",
-      bidrager: "Skaller fra palmekerner, som i dag er et restprodukt.",
-      faar: [
-        "Betaling for biomassen",
-        "Adgang til biokul og gødning til egne marker",
-        "Andel i den lokale pulje"
-      ]
+      titel: "People",
+      tekst: "Ekstra indtægt for palmeoliebønder, lokale jobs og en fælles pulje fra kreditsalget, som landmændene får del i."
     },
     {
-      id: "aftager",
-      titel: "Aftager og distributør",
-      hvem: "Fx Feraj Ventures",
-      bidrager: "Aftager og sælger gødningen og hjælper med at spore den ud til marken.",
-      faar: [
-        "Et lokalt produkt der forbedrer jorden",
-        "En pris der holdes nede af indtægten fra kreditterne"
-      ]
+      titel: "Planet",
+      tekst: "Restbiomasse, der ellers brændes af, bliver til biokul, som binder kulstof i jorden i hundreder af år."
     },
     {
-      id: "kober",
-      titel: "Køber af CO₂-kreditter",
-      hvem: "Danske virksomheder med klimamål i Scope 3",
-      bidrager: "Køber kreditter for den CO₂, der bindes i jorden.",
-      faar: [
-        "Dokumenteret CO₂-fjernelse med fuld sporbarhed",
-        "En social effekt for landmændene, der kan fortælles og dokumenteres"
-      ]
-    },
-    {
-      id: "medfinansierer",
-      titel: "Medfinansierende virksomhed",
-      hvem: "Små danske virksomheder",
-      bidrager: "Fx 1.000 kr til et lille pyrolyseanlæg i et testprojekt.",
-      faar: [
-        "At være med fra starten og følge projektet tæt",
-        "Modellen og den skattemæssige behandling er under afklaring"
-      ]
+      titel: "Profit",
+      tekst: "To indtægter, biokulbaseret gødning og CO₂-kreditter, som sammen skal bære forretningen."
     }
   ],
 
@@ -112,7 +87,7 @@ window.SHENGAIA = {
       {
         titel: "Indsamling",
         tekst: "Skaller fra palmekerner indsamles hos et kooperativ af palmeoliebønder.",
-        hvorfor: "Viser at biomassen er et restprodukt og ikke tages fra skov eller fødevarer.",
+        hvorfor: "Vi dokumenterer hvor og af hvem biomassen er produceret, så vi kan stå inde for, hvordan folk bliver behandlet (governance), og for at der ikke er ryddet skov.",
         data: [
           ["Parti-ID", "SG-2027-001"],
           ["Leverandør", "Kooperativ A, Delta State"],
@@ -148,7 +123,7 @@ window.SHENGAIA = {
       },
       {
         titel: "Gødning",
-        tekst: "Biokullet blandes til gødning og leveres til distributøren.",
+        tekst: "Biokullet blandes med gødning og leveres til distributøren.",
         hvorfor: "Partiet følges videre, så det kan spores helt ud til den, der bruger det.",
         data: [
           ["Biokul i blandingen", "280 kg"],
@@ -159,8 +134,8 @@ window.SHENGAIA = {
       },
       {
         titel: "Marken",
-        tekst: "Gødningen bruges på marker hos palmeoliebønderne.",
-        hvorfor: "Kreditten kræver, at biokullet ender i jorden og ikke bliver brændt.",
+        tekst: "Gødningen bruges på marker hos palmeoliebønderne og hos andre landmænd.",
+        hvorfor: "Kreditten kræver, at biokullet ender i jorden.",
         data: [
           ["Bruger", "Bonde i Kooperativ A"],
           ["Areal", "2 ha"],

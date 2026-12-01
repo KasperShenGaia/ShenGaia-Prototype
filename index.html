@@ -30,9 +30,10 @@
     <div class="wrap hero-grid">
       <div class="hero-text">
         <p class="kicker">Partnerskabsoplæg</p>
-        <h1>Biokul der gør jorden bedre og binder CO₂</h1>
+        <h1>Biokul der binder CO₂ i jorden og støtter nigerianske landmænd</h1>
         <p class="lead">ShenGaia er en dansk-nigeriansk virksomhed, der laver biokul og biokulbaseret gødning af restprodukter fra palmeolieproduktionen i Nigeria.</p>
-        <a href="#kredslob" class="btn">Se kredsløbet</a>
+        <a href="#vurdering" class="btn">Giv din vurdering</a>
+        <p class="cta-note">Tager 3-5 minutter. Vi gemmer ingen navne eller mails.</p>
       </div>
       <div class="carousel" id="carousel" aria-roledescription="karrusel">
         <div class="slides" id="slides"></div>
@@ -67,16 +68,11 @@
 
       <div class="soil">
         <h4>Hvorfor biokul hjælper netop her</h4>
-        <p>Jorden i området er ofte sandet og sur, så næringen skylles væk. Biokul hæver jordens pH og holder på næring og fugt. Flere forskningsartikler peger i samme retning, og vi vil gerne undersøge det nærmere sammen med universiteter.</p>
+        <p>Jorden i området er ofte sandet og sur, så næringen skylles væk. Biokul hæver jordens pH og holder på næring og fugt. Flere forskningsartikler peger i samme retning, og vi vil gerne undersøge det nærmere sammen med universiteter. Indledende samtaler er startet.</p>
       </div>
 
-      <h3 class="flow-title">Værdikredsløbet</h3>
-      <ol class="flow value">
-        <li><strong>Dokumentation</strong><span>kulstoffet i hvert parti måles og spores</span></li>
-        <li><strong>CO₂-kreditter</strong><span>sælges til danske virksomheder</span></li>
-        <li><strong>Billigere gødning</strong><span>kreditindtægten holder prisen nede</span></li>
-        <li><strong>Lokal pulje</strong><span>10 % af indtægten investeres lokalt <em>(under afklaring)</em></span></li>
-      </ol>
+      <h3 class="flow-title">Hvor vi bidrager</h3>
+      <div class="ppp" id="ppp"></div>
     </div>
   </section>
 
@@ -84,8 +80,30 @@
   <section id="samarbejde" class="alt">
     <div class="wrap">
       <h2>Samarbejdsmodellen</h2>
-      <p class="lead">Vi bygger et konsortium, hvor hver partner bidrager med det, de allerede har, og får noget konkret igen. Find den rolle, der passer til jer.</p>
-      <div id="roller" class="roles"></div>
+      <p class="lead">Vi bygger et konsortium, hvor hver partner bidrager med det, de allerede har, og får noget konkret igen. Klik på en interessent for at se, hvad de bidrager med, og hvad de får.</p>
+      <div class="net-controls">
+        <div class="legend" aria-label="Forklaring">
+          <span><i class="lg-supply"></i>Forsyningskæde</span>
+          <span><i class="lg-market"></i>Kapital og marked</span>
+          <span><i class="lg-doc"></i>Dokumentation</span>
+          <span><i class="lg-society"></i>Samfund</span>
+        </div>
+        <label><input type="checkbox" id="toggle-inter" checked> Vis relationer mellem interessenter</label>
+      </div>
+      <div class="net-layout">
+        <div class="net-stage">
+          <svg id="net" viewBox="0 0 1000 800" role="img" aria-label="Netværk med ShenGaia i centrum og elleve interessenter omkring">
+            <defs>
+              <marker id="m-spoke" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrow-spoke" d="M0,0 L10,5 L0,10 z"/></marker>
+              <marker id="m-inter" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrow-inter" d="M0,0 L10,5 L0,10 z"/></marker>
+              <marker id="m-on" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrow-on" d="M0,0 L10,5 L0,10 z"/></marker>
+            </defs>
+            <g id="net-edges"></g>
+            <g id="net-nodes"></g>
+          </svg>
+        </div>
+        <aside class="net-panel" id="net-panel" aria-live="polite"></aside>
+      </div>
 
       <div class="split">
         <div>
@@ -94,7 +112,7 @@
         </div>
         <div>
           <h3>Næste skridt</h3>
-          <p>Hvis I kan se jer selv i en af rollerne, vil vi gerne tage en uforpligtende snak. Det kan føre til en hensigtserklæring eller deltagelse i et pilotprojekt.</p>
+          <p>Hvis I kan se jer selv i modellen, vil vi gerne tage en uforpligtende snak. Det kan føre til en hensigtserklæring eller deltagelse i et pilotprojekt.</p>
         </div>
       </div>
     </div>
@@ -124,12 +142,12 @@
   <section id="vurdering" class="alt">
     <div class="wrap">
       <h2>Din vurdering</h2>
-      <p class="lead">Det tager 3-5 minutter. Vi spørger til din rolle, hvilke data du vil se for at stole på en kredit, hvor troværdigt det samlede billede virker, og om modellen er interessant for jer.</p>
+      <p class="lead">Det tager 3-5 minutter. Fortæl os, hvad der skal til, før du stoler på modellen, og om den er interessant for jer.</p>
       <p class="small">Vi gemmer virksomhedsnavn, rolle og svar, men ingen navne på personer og ingen e-mails. Svarene bruges i vores bachelorprojekt og til at udvikle ShenGaia.</p>
       <div id="form-holder" class="form-holder">
-  <iframe src="https://docs.google.com/forms/d/e/1FAIpQLSdDsh_bLSvnPDylCSLQu-v_CzWkt_GbnIEuhc1jdxUJHhaByw/viewform?embedded=true"
-    style="width:100%;border:0;" height="1166" frameborder="0" marginheight="0" marginwidth="0">Indlæser…</iframe>
-</div>
+        <iframe src="https://docs.google.com/forms/d/e/1FAIpQLSdDsh_bLSvnPDylCSLQu-v_CzWkt_GbnIEuhc1jdxUJHhaByw/viewform?embedded=true"
+          title="Din vurdering" height="1166" frameborder="0" marginheight="0" marginwidth="0">Indlæser…</iframe>
+      </div>
     </div>
   </section>
 
@@ -143,5 +161,6 @@
 
 <script src="js/indhold.js"></script>
 <script src="js/app.js"></script>
+<script src="js/netvaerk.js"></script>
 </body>
 </html>
