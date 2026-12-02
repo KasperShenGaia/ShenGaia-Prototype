@@ -250,3 +250,53 @@ svg.has-sel .edge.on { stroke: var(--ink); stroke-width: 2.4; opacity: 1; }
   .stepper { grid-template-columns: repeat(3, 1fr); }
   .step-card { padding: 18px; }
 }
+
+/* ---------- Version 0.6 ---------- */
+
+/* Topbudskab */
+.hero-ask { font-weight: 700; color: var(--olive); font-size: 1.1rem; margin: 4px 0 16px; }
+
+/* Om os */
+.om-os { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.om-card { background: var(--card); border: 1px solid var(--line); border-top: 4px solid var(--palm); border-radius: var(--radius); padding: 18px 20px; display: flex; gap: 18px; align-items: center; }
+.om-card + .om-card { border-top-color: var(--indigo); }
+.om-foto { flex: none; width: 96px; height: 96px; }
+.om-card h4 { margin: 0 0 .3em; font-size: 1rem; text-transform: none; letter-spacing: 0; color: var(--olive); }
+.om-card p { margin: 0; }
+.om-kontakt { margin-top: 12px; color: var(--muted); font-size: .95rem; }
+.om-kontakt a { color: var(--olive); font-weight: 600; }
+@media (max-width: 760px) { .om-os { grid-template-columns: 1fr; } }
+
+/* Status i samarbejdsmodellen */
+.st-ic { width: 20px; height: 20px; flex: none; vertical-align: -5px; margin-right: 6px; }
+.net-status { display: flex; flex-wrap: wrap; gap: 6px 18px; align-items: center; justify-content: space-between; font-size: .9rem; color: var(--muted); margin: -4px 0 12px; }
+.net-status-sum { margin: 0; font-weight: 700; color: var(--ink); }
+.nbadge { pointer-events: none; }
+.net-panel .status { margin: 8px 0 4px; padding: 8px 10px; border-radius: 8px; font-size: .9rem; display: block; color: var(--ink); }
+.net-panel .status.st-aftale { background: #E3EEDD; }
+.net-panel .status.st-oploeb { background: #F5EBCF; }
+.net-panel .status.st-mangler { background: #F4DEDC; }
+.net-panel .status .st-ic { width: 18px; height: 18px; margin-right: 2px; }
+.net-panel .rel .st-ic { width: 16px; height: 16px; margin-right: 2px; vertical-align: -3px; }
+
+/* Samlet afslutning før formularen */
+#vurdering .next-step { margin: 0 0 16px; }
+.next-step h2 { color: #fff; font-size: 1.6rem; margin-bottom: .3em; }
+
+/* Pakker og måler i pilotsektionen */
+.pilot .pi-packs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 18px; }
+.pilot .pi-pack { background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.35); border-radius: 10px; padding: 14px 16px; }
+.pilot .pi-pack p { margin: 0; font-size: .92rem; }
+.pilot .pi-pack-amt { font-size: 1.5rem !important; font-weight: 800; font-variant-numeric: tabular-nums; }
+.pilot .pi-pack-name { color: var(--pi-sage); font-weight: 700; margin-bottom: 6px !important; }
+.pilot .pi-pack-note { margin: 8px 0 0; font-size: .88rem; opacity: .9; }
+.pilot .pi-fund-tag { font-size: .72rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; background: var(--pi-sage); color: var(--pi-olive); border-radius: 99px; padding: 3px 10px; }
+.pilot .pi-fund-tag[hidden] { display: none; }
+.pilot .pi-fund-partners { margin: 8px 0 0; font-size: 1.6rem; font-weight: 800; color: #fff; }
+.pilot .pi-fund-sub { margin: 0; font-size: .92rem; opacity: .9; }
+.pilot .pi-fund-total { margin: 8px 0 0; font-weight: 600; font-size: .95rem; }
+.pilot .pi-bar-ind { background: #fff; }
+.pilot .pi-bar-tilsagn { background: repeating-linear-gradient(45deg, rgba(255,255,255,.85) 0 4px, rgba(255,255,255,.35) 4px 8px); }
+.pilot .pi-fund-legend i.t { background: repeating-linear-gradient(45deg, rgba(255,255,255,.9) 0 2px, rgba(255,255,255,.35) 2px 4px); }
+.pilot .pi-fund-foot { margin: 8px 0 0; font-size: .85rem; opacity: .85; }
+@media (max-width: 760px) { .pilot .pi-packs { grid-template-columns: 1fr; } }
