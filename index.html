@@ -980,6 +980,7 @@
         <p class="pi-note" id="pi-missing"></p>
       </div>
 
+      <div class="pi-side">
       <div class="pi-card pi-transp">
         <h4>Gennemsigtighed</h4>
         <ul>
@@ -989,6 +990,19 @@
           <li>Alle partnere kan se kvitteringer og fakturaer.</li>
           <li>Udgifter fra bufferen står i regnskabet med beløb og begrundelse.</li>
         </ul>
+      </div>
+
+      <!-- MÅL: ret beløbene her, når universitetets budget er på plads -->
+      <div class="pi-card pi-goals">
+        <h4>Mål for finansieringen</h4>
+        <ol class="pi-goal-list">
+          <li><span class="pi-goal-amt">Grundmål · ca. 70.000 kr.</span>Piloten, som den er beskrevet her, med fire landmænd og 24 parceller. Når vi ikke grundmålet, opkræves ingen tilsagn.</li>
+          <li><span class="pi-goal-amt">Næste trin · ca. 100.000 kr.</span>Flere landmænd eller en ekstra afgrøde, så resultatet bliver mere troværdigt.</li>
+          <li><span class="pi-goal-amt">Trinnet efter · ca. 150.000 kr.</span>To sæsoner i stedet for én eller flere jordanalyser, så vi kan se, om effekten holder.</li>
+        </ol>
+        <p class="pi-goal-rest">Er der stadig penge tilbage efter forsøget, går de til universitetet og de landmænd, der har deltaget.</p>
+        <p class="pi-note">Beløbene er foreløbige, indtil universitetets budget er på plads.</p>
+      </div>
       </div>
     </div>
   </div>
@@ -1021,25 +1035,40 @@
       <div class="pi-pack">
         <p class="pi-pack-name">Bidragyder</p>
         <p class="pi-pack-amt">Fra 500 kr.</p>
-        <p>Navn på listen over partnere</p>
+        <ul>
+          <li>Navn på listen over partnere</li>
+        </ul>
       </div>
       <div class="pi-pack">
         <p class="pi-pack-name">Partner</p>
         <p class="pi-pack-amt">5.000 kr.</p>
-        <p>Det samme og logo på siden og i universitetets rapport</p>
+        <ul>
+          <li>Alt fra Bidragyder</li>
+          <li>Logo på siden</li>
+          <li>Logo i universitetets rapport</li>
+        </ul>
       </div>
       <div class="pi-pack">
         <p class="pi-pack-name">Pilotpartner</p>
         <p class="pi-pack-amt">20.000 kr.</p>
-        <p>Det samme og adgang til dokumentationen fra forsøget og en historie, I kan bruge i jeres egen kommunikation</p>
+        <ul>
+          <li>Alt fra Partner</li>
+          <li>Adgang til dokumentationen fra forsøget</li>
+          <li>En historie til jeres egen kommunikation</li>
+        </ul>
       </div>
       <div class="pi-pack">
         <p class="pi-pack-name">Hovedpartner</p>
         <p class="pi-pack-amt">50.000 kr.</p>
-        <p>Det samme og nævnt i rapporten, et møde med os og universitetet undervejs og førsteret til at købe CO₂-kreditter under markedspris</p>
+        <ul>
+          <li>Alt fra Pilotpartner</li>
+          <li>Nævnt i rapporten</li>
+          <li>Møde med os og universitetet undervejs</li>
+          <li>Førsteret til at købe CO₂-kreditter under markedspris</li>
+        </ul>
       </div>
     </div>
-    <p class="pi-pack-note">Andre beløb er også velkomne, og alle bidrag går til piloten som helhed. Et betinget tilsagn betyder, at I lover beløbet nu, men det opkræves først i februar 2027, og kun hvis vi når målet for piloten.</p>
+    <p class="pi-pack-note">Andre beløb er også velkomne, og alle bidrag går til piloten som helhed. Et betinget tilsagn betyder, at I lover beløbet nu, men det opkræves først i februar 2027, og kun hvis vi når grundmålet for piloten.</p>
     <div class="pi-cta">
       <a class="pi-btn" href="#vurdering">Vil I være med? Fortæl os hvordan</a>
       <span>I spørgeskemaet kan I vælge niveau, give en hensigtserklæring eller tilbyde sparring.</span>
@@ -1049,42 +1078,13 @@
       <a class="pi-btn pi-btn-ghost" href="#vurdering">Giv en støtteerklæring</a>
     </div>
 
-    <!-- FINANSIERING: alle tal er i kroner og må kun opdateres med rigtige tal, når siden går live.
-         data-maal = pilotens samlede pris. Lad den stå tom, indtil universitetets budget er på plads
-         data-egen = ShenGaias egen kapital (indbetalt)
-         data-indbetalt = indbetalt fra virksomheder (vises kun, når beløbet er over 0)
-         data-tilsagn = betingede tilsagn, lovet men ikke betalt
-         data-antal-tilsagn = antal virksomheder med betinget tilsagn
-         data-antal-hensigt = antal partnere med hensigtserklæring
-         data-partnermaal = hvor mange partnere vi søger
-         data-antal-stoette = antal støtteerklæringer (tæller ikke som partnere)
-         data-stoettemaal = mål for antal støtteerklæringer
-         data-opdateret = dato for sidste opdatering
-         data-fiktiv = "ja" så længe tallene er fiktive -->
-    <div class="pi-fund" id="pi-fund" data-maal="" data-egen="5000" data-indbetalt="0" data-tilsagn="15000"
-         data-antal-tilsagn="2" data-antal-hensigt="3" data-partnermaal="10" data-antal-stoette="8" data-stoettemaal="25"
-         data-opdateret="3. december 2026" data-fiktiv="ja">
-      <div class="pi-fund-head">
-        <h4>Finansiering af piloten</h4>
-        <span class="pi-fund-tag" id="pi-fund-tag" hidden>Fiktive tal</span>
-      </div>
-      <p class="pi-fund-partners" id="pi-fund-partners"></p>
-      <p class="pi-fund-sub" id="pi-fund-sub"></p>
-      <div class="pi-bar" id="pi-bar" hidden>
-        <span class="pi-bar-egen" id="pi-bar-egen"></span><span class="pi-bar-ind" id="pi-bar-ind"></span><span class="pi-bar-tilsagn" id="pi-bar-tilsagn"></span>
-      </div>
-      <p class="pi-fund-total" id="pi-fund-total"></p>
-      <div class="pi-fund-legend" id="pi-fund-legend"></div>
-      <p class="pi-fund-stoette" id="pi-fund-stoette"></p>
-      <p class="pi-fund-foot" id="pi-fund-foot"></p>
-    </div>
     <div class="pi-honest">
       <p><strong>Piloten udsteder ingen CO₂-kreditter.</strong> Den skal vise, at gødningen virker, og teste dokumentationen, før vi bygger et anlæg, der kan certificeres.</p>
     </div>
     <div class="pi-promises">
       <div>
         <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3.5 10h17M8 3v4M16 3v4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-        <p><strong>Tilsagn nu, betaling i februar 2027</strong>Vi indsamler ingen penge nu. Jeres tilsagn er betinget og opkræves først i februar 2027, og kun hvis vi har nået målet for piloten. Når vi ikke målet, betaler I ingenting.</p>
+        <p><strong>Tilsagn nu, betaling i februar 2027</strong>Vi indsamler ingen penge nu. Jeres tilsagn er betinget og opkræves først i februar 2027, og kun hvis vi har nået grundmålet for piloten. Når vi ikke grundmålet, betaler I ingenting.</p>
       </div>
       <div>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
@@ -1108,36 +1108,6 @@
   document.getElementById("pi-total").innerHTML = missing === cells.length
     ? '<span class="pi-pending">Afventer</span>'
     : kr(sum + buffer) + (missing ? " +" : "");
-  (function () {
-    var f = document.getElementById("pi-fund");
-    function n(a) { var v = parseFloat(String(f.getAttribute(a) || "").replace(/\./g, "").replace(",", ".")); return isNaN(v) ? null : v; }
-    function $(id) { return document.getElementById(id); }
-    var maal = n("data-maal"), egen = n("data-egen") || 0, ind = n("data-indbetalt") || 0, tils = n("data-tilsagn") || 0;
-    var aT = n("data-antal-tilsagn") || 0, aH = n("data-antal-hensigt") || 0, pMaal = n("data-partnermaal");
-    var aS = n("data-antal-stoette") || 0, sMaal = n("data-stoettemaal");
-    var partnere = aT + aH, samlet = egen + ind + tils;
-    if (f.getAttribute("data-fiktiv") === "ja") $("pi-fund-tag").hidden = false;
-    $("pi-fund-partners").textContent = partnere + (pMaal ? " af " + pMaal : "") + (partnere === 1 ? " partner" : " partnere") + " er med";
-    $("pi-fund-sub").textContent = aT + " med betinget tilsagn · " + aH + " med hensigtserklæring";
-    var legend = '<span><i class="e"></i>ShenGaias egen kapital, ' + kr(egen) + '</span>' +
-      (ind > 0 ? '<span><i class="b"></i>Indbetalt fra virksomheder, ' + kr(ind) + '</span>' : "") +
-      '<span><i class="t"></i>Betingede tilsagn, ' + kr(tils) + '</span>';
-    if (!maal) {
-      $("pi-fund-total").textContent = kr(samlet) + " er indbetalt eller lovet indtil videre. Målet offentliggøres, når universitetets budget er på plads.";
-    } else {
-      var pct = function (v) { return Math.min(100, v / maal * 100); };
-      $("pi-bar").hidden = false;
-      $("pi-bar-egen").style.width = pct(egen) + "%";
-      $("pi-bar-ind").style.width = Math.max(0, pct(egen + ind) - pct(egen)) + "%";
-      $("pi-bar-tilsagn").style.width = Math.max(0, pct(samlet) - pct(egen + ind)) + "%";
-      $("pi-fund-total").textContent = kr(samlet) + " af " + kr(maal) + " er indbetalt eller lovet (" + Math.round(pct(samlet)) + " %)";
-      legend += '<span>Mangler ' + kr(Math.max(0, maal - samlet)) + '</span>';
-    }
-    $("pi-fund-legend").innerHTML = legend;
-    $("pi-fund-stoette").textContent = "Derudover " + aS + (sMaal ? " af " + sMaal : "") + (aS === 1 ? " støtteerklæring" : " støtteerklæringer") + ".";
-    var d = f.getAttribute("data-opdateret");
-    $("pi-fund-foot").textContent = "Støtteerklæringer er uforpligtende og tæller hverken som partnere eller med i beløbet." + (d ? " Opdateret " + d + "." : "");
-  })();
   document.getElementById("pi-missing").textContent = missing
     ? missing + " af " + cells.length + " poster afventer endelige priser" + (missing === cells.length ? "." : ", så totalen er foreløbig.")
     : "Alle poster er opgjort.";
@@ -1156,7 +1126,7 @@
           <p>Giv os jeres vurdering. Den tager 3-5 minutter. Fortæl os, hvad der skal til, før I stoler på modellen, og om I kunne tænke jer at være med i pilotprojektet. Det er helt uforpligtende.</p>
         </div>
       </div>
-      <p class="small">Svarene bruges i vores bachelorprojekt og til at udvikle ShenGaia. Formularen beder ikke om navne eller mails. Vil I kontakte os, så skriv til <a href="mailto:Kontakt@ShenGaia.dk">Kontakt@ShenGaia.dk</a>. <a href="#privatliv">Læs hvordan vi behandler dine oplysninger</a>.</p>
+      <p class="small">Svarene bruges i vores bachelorprojekt og til at udvikle ShenGaia. Vil I være med i piloten eller give en støtteerklæring, beder vi om virksomhed, kontaktperson og mail, så vi kan vende tilbage. Ellers kan I svare uden navn. <a href="#privatliv">Læs hvordan vi behandler dine oplysninger</a>.</p>
       <div id="form-holder" class="form-holder">
         <iframe src="https://docs.google.com/forms/d/e/1FAIpQLSdiCsUyZTHyMi4YocOGOrkLm83eu4Kli_Z7nXkA2gINZJonng/viewform?embedded=true" title="Din vurdering" width="640" height="2022" frameborder="0" marginheight="0" marginwidth="0">Indlæser…</iframe>
       </div>
@@ -1170,8 +1140,8 @@
     <details id="privatliv" class="privacy">
       <summary>Privatliv og dine oplysninger</summary>
       <p>Bag siden står ShenGaia ved Kasper og Adam, som en del af et bachelorprojekt på UCL.</p>
-      <p>Vi gemmer de svar, du giver i formularen, herunder din rolle og eventuelt virksomhedsnavn. Formularen beder ikke om navne eller mails. Vi sender ikke nyhedsbreve og giver ikke oplysningerne videre.</p>
-      <p>Svarene ligger i Google Forms og Google Drev, som kun vi to har adgang til. Skriver du til os, sletter vi din mail, når projektet er afsluttet, og senest i 2027. Du kan altid bede os om at se eller slette dine oplysninger ved at skrive til <a href="mailto:Kontakt@ShenGaia.dk">Kontakt@ShenGaia.dk</a>.</p>
+      <p>Vi gemmer de svar, du giver i formularen, herunder din rolle og eventuelt virksomhedsnavn. Vil I være med i piloten eller give en støtteerklæring, gemmer vi også kontaktperson og mail. Jeres navn og logo vises kun på siden, hvis I har sagt ja til det. Vi sender ikke nyhedsbreve og giver ikke oplysningerne videre.</p>
+      <p>Svarene ligger i Google Forms og Google Drev, som kun vi to har adgang til. Mails og kontaktoplysninger sletter vi, når projektet er afsluttet, og senest i 2027. Du kan altid bede os om at se eller slette dine oplysninger ved at skrive til <a href="mailto:Kontakt@ShenGaia.dk">Kontakt@ShenGaia.dk</a>.</p>
     </details>
     <p>ShenGaia · Prototype til bachelorprojekt på UCL, Innovation og Entrepreneurskab · Udviklet med hjælp fra Claude (Anthropic)</p>
   </div>

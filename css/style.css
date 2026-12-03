@@ -316,3 +316,13 @@ svg.has-sel .edge.on { stroke: var(--ink); stroke-width: 2.4; opacity: 1; }
 .pilot .pi-btn.pi-btn-ghost:hover { background: rgba(255,255,255,.15); }
 .pilot .pi-fund-stoette { margin: 8px 0 0; font-size: .92rem; opacity: .9; }
 .net-panel .status.st-hensigt { background: #DDE7F1; }
+
+/* Version 0.6b: niveauer i punktform og mål for finansieringen */
+.pilot .pi-levels .pi-pack ul { margin: 0; padding-left: 1.1em; display: grid; gap: 3px; font-size: .9rem; }
+.pilot .pi-goals { margin-top: 16px; }
+.pilot .pi-goals h4 { margin: 0 0 8px; font-size: 1rem; }
+.pilot .pi-goal-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; font-size: .92rem; }
+.pilot .pi-goal-list li { border-left: 4px solid var(--sage, #B7C285); padding: 2px 0 2px 10px; }
+.pilot .pi-goal-list li:first-child { border-left-color: var(--olive, #4B5230); }
+.pilot .pi-goal-amt { display: block; font-weight: 700; color: var(--olive, #4B5230); }
+.pilot .pi-goal-rest { margin: 12px 0 0; font-size: .92rem; }
