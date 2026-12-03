@@ -1075,7 +1075,9 @@
     </div>
     <div class="pi-step">
       <p><strong>Ikke klar til at give et tilsagn endnu?</strong> Giv os en støtteerklæring. Den er gratis og uforpligtende og viser fonde og andre virksomheder, at der er opbakning til piloten. Den tæller ikke som partnerskab, men den er et godt første skridt.</p>
-      <a class="pi-btn pi-btn-ghost" href="#vurdering">Giv en støtteerklæring</a>
+      <!-- STØTTEERKLÆRING: indsæt linket til den korte Google Form i data-form (fx https://forms.gle/...).
+           Står feltet tomt, fører knappen ned til den lange vurdering i stedet. -->
+      <a class="pi-btn pi-btn-ghost" id="stoette-knap" href="#vurdering" data-form="">Giv en støtteerklæring</a>
     </div>
 
     <div class="pi-honest">
@@ -1094,6 +1096,11 @@
   </div>
 </div>
 <script>
+(function () {
+  var k = document.getElementById("stoette-knap");
+  var url = k && k.getAttribute("data-form");
+  if (url) { k.href = url; k.target = "_blank"; k.rel = "noopener"; }
+})();
 (function () {
   var cells = document.querySelectorAll("#pi-budget td[data-kr]");
   var sum = 0, missing = 0;
