@@ -41,7 +41,7 @@ window.SHENGAIA = {
     {
       ikon: "saek",
       titel: "Indsamling",
-      tekst: "Biomassen skal opsamles hos landmændene, som bliver registreret i et register. Hvert parti skal spores helt fra kilden med type og mængde."
+      tekst: "Vi henter biomassen hos landmændene. Hvert parti registreres med type, mængde og hvor det kommer fra."
     },
     {
       ikon: "anlaeg",

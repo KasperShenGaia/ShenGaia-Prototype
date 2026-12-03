@@ -1,7 +1,7 @@
 // Samarbejdsmodellen som netværk. Bygget på Adams udkast ("ShenGaia samarbejdsmodel.html").
 // Ret tekster i NETVAERK herunder. Relationer mellem interessenter ligger i "relationer".
 // both: true betyder en gensidig relation (pil i begge ender).
-// status: "aftale", "opløb" eller "mangler". statustekst står øverst i infoboksen.
+// status: "aftale", "hensigt" (hensigtserklæring), "opløb" eller "mangler". statustekst står øverst i infoboksen.
 // Interessenter uden status (fx Global befolkning) får intet mærke.
 
 window.NETVAERK = {
@@ -21,7 +21,7 @@ window.NETVAERK = {
     { id: "inv", status: "mangler", statustekst: "Ingen investorer endnu.",
       navn: "Investorer", linjer: ["Investorer"], gruppe: "market",
       sub: "Kapital til at bygge og skalere anlægget",
-      bidrager: ["Kapital til etablering af anlægget (cirka 7,1 mio. kr. i budget v2.11)", "Eventuelt netværk og forretningserfaring"],
+      bidrager: ["Kapital til etablering af anlægget", "Eventuelt netværk og forretningserfaring"],
       fordel: ["Gør det muligt at skalere fra pilot til fuld produktion og dermed lagre mere CO₂"],
       faar: ["Afkast og ejerandel i en virksomhed med to indtægtsstrømme, BBF og CO₂-kreditter", "Klimaeffekt og social effekt, som de kan rapportere (impact)"] },
 
@@ -42,22 +42,22 @@ window.NETVAERK = {
     { id: "cert", status: "mangler", statustekst: "Certificeringen er ikke begyndt.",
       navn: "Certificeringsorganer", linjer: ["Certificerings-", "organer"], gruppe: "doc",
       sub: "Fx Puro.earth eller Rainbow Standard",
-      bidrager: ["Verificering af, at biokullet lagrer kulstof permanent, og af hvor meget, ud fra blandt andet H/Corg-forhold og sporing", "Udstedelse af de CO₂-kreditter, der kan sælges"],
+      bidrager: ["Verificering af permanent kulstoflagring og mængde i biokul via bl.a. H/Corg-forhold og sporing", "Udstedelse af de CO₂-kreditter, der kan sælges"],
       fordel: ["Sikrer, at kreditterne er reelle og ikke greenwashing"],
       faar: ["Betaling for certificering og verificering"] },
 
-    { id: "bio", status: "mangler", statustekst: "Ingen aftale endnu. Det afhænger af, hvor vi placerer produktionen.",
+    { id: "bio", status: "opløb", statustekst: "Vi er i kontakt med flere landmænd. Ingen aftale endnu.",
       navn: "Leverandører af biomasse", linjer: ["Leverandører", "af biomasse"], gruppe: "supply",
       sub: "Hovedsageligt palmeoliebønder og -møller",
-      bidrager: ["Biomasse til biokul, som normalt er et restprodukt og bliver brændt af", "Sporing af biomassen til dokumentation for CO₂-kreditter"],
+      bidrager: ["Biomasse til biokul", "Sporing af biomassen til dokumentation for CO₂-kreditter"],
       fordel: ["Når biomassen bliver til biokul, fastlåses kulstoffet, så det ikke vender tilbage til kulstofkredsløbet"],
       faar: ["Ekstra indtægt fra biomasse, der normalt bliver set som affald", "Adgang til BBF på egne marker og plantager", "En andel af puljen fra salget af CO₂-kreditter"] },
 
-    { id: "lokal", navn: "Lokalsamfundet omkring anlægget", linjer: ["Lokalsamfundet", "om anlægget"], gruppe: "society",
+    { id: "lokal", status: "opløb", navn: "Lokalsamfundet omkring anlægget", linjer: ["Lokalsamfundet", "om anlægget"], gruppe: "society",
       sub: "Naboer og arbejdskraft ved produktionen",
       bidrager: ["Arbejdskraft", "Accept af anlægget, altså en social licens til at drive det"],
       fordel: ["Mindre røg fra afbrænding af restbiomasse", "Lokale arbejdspladser"],
-      faar: ["Jobs og indkomst", "En andel af puljen (5 % i det nuværende budget)"] },
+      faar: ["Jobs og indkomst", "En andel af puljen"] },
 
     { id: "pool", status: "mangler", statustekst: "Landmændene skal selv have indflydelse på, hvordan pengene bruges. Detaljerne er ikke på plads.",
       navn: "Lokal landmandspulje", linjer: ["Lokal", "landmandspulje"], gruppe: "society",
@@ -66,44 +66,44 @@ window.NETVAERK = {
       fordel: ["Sikrer, at en del af værdien fra kreditterne ender lokalt, og at det sker gennemsigtigt"],
       faar: ["Midler at fordele", "En rolle og stemme i projektet"] },
 
-    { id: "bbf", status: "mangler", statustekst: "Ingen landmand har prøvet gødningen endnu. Det tester piloten.",
+    { id: "bbf", status: "opløb", statustekst: "Vi har indledende samtaler med landmænd, og Feraj Ventures har skrevet under på, at de vil aftage BBF og sælge det videre.",
       navn: "Købere af BBF", linjer: ["Købere af BBF"], gruppe: "supply",
       sub: "Landmænd i og omkring Asaba",
       bidrager: ["Fordeling af biokullet på deres marker", "Sporing af biokullet til dokumentation for CO₂-kreditter"],
       fordel: ["Biokullet lagres i jorden i hundreder til tusinder af år"],
       faar: ["Adgang til BBF af stabil og høj kvalitet til konkurrencedygtige priser", "En andel af puljen fra salget af CO₂-kreditter"] },
 
-    { id: "feraj", status: "aftale", statustekst: "Hensigtserklæring underskrevet.",
+    { id: "feraj", status: "hensigt", statustekst: "Hensigtserklæring underskrevet.",
       navn: "Distributør", linjer: ["Distributør"], gruppe: "supply",
       sub: "Feraj Ventures, aftager og distributør",
       bidrager: ["Køber BBF af ShenGaia og sælger det videre gennem sit eksisterende net af forhandlere og landmænd", "Lokalkendskab til priser, landmændenes praksis og efterspørgsel", "Kontakt til landmænd, blandt andet til pilotforsøget", "Hjælp til at spore, hvor BBF ender, så det kan dokumenteres over for certificeringsorganet"],
-      fordel: ["Landmændene kan købe BBF der, hvor de allerede handler, og ShenGaia slipper for at bygge sin egen salgskanal op"],
+      fordel: ["Landmændene kan købe BBF der, hvor de allerede handler, og ShenGaia kan bruge en salgskanal, der allerede findes"],
       faar: ["Et nyt produkt i sortimentet med indtjening pr. sæk", "En andel af puljen fra salget af CO₂-kreditter", "Et produkt, der kan skille sig ud fra konkurrenternes"] },
 
-    { id: "uni", status: "opløb", statustekst: "I dialog. Hensigtserklæring er anmodet om.",
+    { id: "uni", status: "hensigt", statustekst: "Hensigtserklæring underskrevet af Dr. Gabriel Ibeh, Dennis Osadebay University (DOU).",
       navn: "Universiteter", linjer: ["Universiteter"], gruppe: "doc",
-      sub: "Et nigeriansk universitet",
+      sub: "Dennis Osadebay University (DOU), Asaba",
       bidrager: ["Uafhængigt feltstudie af, om BBF klarer sig mindst lige så godt som konventionel NPK 15-15-15", "Analyser af jord og biokul", "Erfaring med at søge fonde i udlandet"],
       fordel: ["Troværdig, uafhængig dokumentation, som kreditkøbere, investorer og landmænd kan stole på"],
       faar: ["Finansieret forskning og mulighed for at publicere frit", "Praksisnært samarbejde, eventuelt med studerende"] },
 
-    { id: "raad", status: "opløb", statustekst: "Skriftligt svar modtaget.",
+    { id: "raad", status: "aftale", statustekst: "Igangværende samarbejde.",
       navn: "Rådgivere", linjer: ["Rådgivere"], gruppe: "doc",
-      sub: "Ecologistics Integrated Services, rådgiver i Nigeria",
-      bidrager: ["Rådgivning om lokale forhold, regler og praktisk opstart i Nigeria"],
-      fordel: ["Mindsker risikoen for fejl, som er svære at se fra Danmark"],
-      faar: ["Betaling for rådgivning", "Mulighed for et længere samarbejde, når projektet vokser"] },
+      sub: "Ecologistics Integrated Services i Nigeria og FutureComm i Danmark",
+      bidrager: ["Rådgivning om lokale forhold, regler og praktisk opstart i Nigeria", "Rådgivning om samarbejdsmodeller og forretningsudvikling i Danmark"],
+      fordel: ["Mindsker risikoen for fejl"],
+      faar: ["Mulighed for et længere samarbejde, når projektet vokser"] },
 
     { id: "medfin", status: "mangler", statustekst: "Det er det, oplægget søger.",
       navn: "Medfinansierende virksomheder", linjer: ["Medfinansierende", "virksomheder"], gruppe: "market",
       sub: "Virksomheder, der støtter pilotforsøget",
       bidrager: ["Midler til pilotforsøget og universitetsstudiet", "Feedback på, om konceptet er troværdigt set med en kreditkøbers øjne"],
-      fordel: ["Gør det muligt at dokumentere uafhængigt, at BBF virker, før der bygges i stor skala"],
-      faar: ["Tidlig indsigt i og indflydelse på et projekt, de måske senere køber kreditter fra", "Adgang til resultaterne fra studiet"] }
+      fordel: ["Gør det muligt at dokumentere uafhængigt, at forretningsmodellen virker, før der bygges i stor skala"],
+      faar: ["Tidlig indsigt i og indflydelse på projektet", "Adgang til resultaterne fra pilotprojektet", "Mulighed for forhåndskøbsaftaler af CO₂-kreditter til under markedspris"] }
   ],
 
   relationer: [
-    { a: "bio", b: "bbf", both: true, tekst: "Overlap. Palmeoliebønder får også adgang til BBF på egne marker" },
+    { a: "bio", b: "bbf", both: true, tekst: "Overlap. Palmeoliebønder får også adgang til BBF på egne plantager" },
     { a: "bio", b: "cert", tekst: "Sporing af biomassens oprindelse" },
     { a: "feraj", b: "bbf", tekst: "Sælger BBF til dem. De kender og stoler på forhandleren" },
     { a: "feraj", b: "uni", tekst: "Finder landmænd og leverer konkurrentens gødning til piloten" },
@@ -116,7 +116,7 @@ window.NETVAERK = {
     { a: "uni", b: "inv", tekst: "Uafhængig dokumentation skaber tillid" },
     { a: "uni", b: "bbf", tekst: "Uafhængig dokumentation skaber tillid" },
     { a: "medfin", b: "uni", tekst: "Finansierer studiet" },
-    { a: "medfin", b: "co2", both: true, tekst: "Ofte de samme virksomheder, så de kan rykke fra den ene rolle til den anden" },
+    { a: "medfin", b: "co2", both: true, tekst: "Mulighed for overlap. Medfinansierende virksomheder kan blive potentielle kreditkøbere" },
     { a: "co2", b: "pool", tekst: "Kreditsalget finansierer puljen" },
     { a: "co2", b: "inv", tekst: "Langsigtede købsaftaler gør det lettere at skaffe kapital" },
     { a: "co2", b: "global", tekst: "Klimaeffekten" }
@@ -172,9 +172,10 @@ window.NETVAERK = {
     if (e.both) e.path.setAttribute("marker-start", "url(#m-inter)");
   });
 
-  // Statusmærke: ✓ aftale (grøn), ◐ i opløbet (gul), ○ mangler (rød)
+  // Statusmærke: ✓ aftale (grøn), ≡ hensigtserklæring (blå), ◐ i opløbet (gul), ○ mangler (rød)
   const STATUS = {
     aftale:  { navn: "Aftale",     farve: "#3E7B3A" },
+    hensigt: { navn: "Hensigtserklæring", farve: "#2E5E8A" },
     "opløb": { navn: "I opløbet",  farve: "#B8860B" },
     mangler: { navn: "Mangler",    farve: "#B3261E" }
   };
@@ -184,6 +185,7 @@ window.NETVAERK = {
     if (st === "aftale") mk("path", { d: "M-6,0 L-2,4.5 L6,-4.5", fill: "none", stroke: "#fff", "stroke-width": 2.8, "stroke-linecap": "round", "stroke-linejoin": "round" }, b);
     if (st === "opløb") { mk("circle", { r: 6.5, fill: "none", stroke: "#fff", "stroke-width": 2 }, b); mk("path", { d: "M0,-6.5 A6.5,6.5 0 0 0 0,6.5 Z", fill: "#fff" }, b); }
     if (st === "mangler") mk("circle", { r: 6, fill: "none", stroke: "#fff", "stroke-width": 2.4 }, b);
+    if (st === "hensigt") mk("path", { d: "M-5.5,-4.5 H5.5 M-5.5,0 H5.5 M-5.5,4.5 H2", fill: "none", stroke: "#fff", "stroke-width": 2.2, "stroke-linecap": "round" }, b);
     return b;
   }
   // Samme mærke som lille ikon i infoboksen og listen
@@ -191,7 +193,8 @@ window.NETVAERK = {
     const k = st === "opløb" ? "oploeb" : st;
     const indre = { aftale: '<path d="M-6,0 L-2,4.5 L6,-4.5" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>',
       oploeb: '<circle r="6.5" fill="none" stroke="#fff" stroke-width="2"/><path d="M0,-6.5 A6.5,6.5 0 0 0 0,6.5 Z" fill="#fff"/>',
-      mangler: '<circle r="6" fill="none" stroke="#fff" stroke-width="2.4"/>' }[k];
+      mangler: '<circle r="6" fill="none" stroke="#fff" stroke-width="2.4"/>',
+      hensigt: '<path d="M-5.5,-4.5 H5.5 M-5.5,0 H5.5 M-5.5,4.5 H2" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>' }[k];
     return `<svg class="st-ic" viewBox="-14 -14 28 28" role="img" aria-label="${STATUS[st].navn}"><circle r="13" fill="${STATUS[st].farve}"/>${indre}</svg>`;
   };
 
@@ -283,8 +286,8 @@ window.NETVAERK = {
   const sum = document.getElementById("net-status-sum");
   if (sum) {
     const t = k => NODES.filter(n => n.status === k).length;
-    const a = t("aftale"), o = t("opløb"), m = t("mangler");
-    sum.textContent = `${a} ${a === 1 ? "aftale" : "aftaler"} · ${o} i opløbet · ${m} mangler`;
+    const a = t("aftale"), hs = t("hensigt"), o = t("opløb"), m = t("mangler");
+    sum.textContent = `${a} ${a === 1 ? "aftale" : "aftaler"} · ${hs} ${hs === 1 ? "hensigtserklæring" : "hensigtserklæringer"} · ${o} i opløbet · ${m} mangler`;
   }
 
   renderCenter();

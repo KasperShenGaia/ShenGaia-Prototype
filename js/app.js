@@ -137,7 +137,19 @@
     document.getElementById("cycle-prev").addEventListener("click", () => { korer = false; vaelg(aktivK - 1); start(); });
     document.getElementById("cycle-next").addEventListener("click", () => { korer = false; vaelg(aktivK + 1); start(); });
     play.addEventListener("click", () => { korer = !korer; start(); });
+    // Fast højde på tekstboksen, så den ikke flytter sig, når man skifter fase
+    const panelBoks = document.querySelector(".cycle-panel");
+    function fastHoejde() {
+      panelBoks.style.minHeight = "";
+      let max = 0;
+      F.forEach(f => { tTitle.textContent = f.titel; tText.textContent = f.tekst; max = Math.max(max, panelBoks.offsetHeight); });
+      panelBoks.style.minHeight = max + "px";
+      tTitle.textContent = F[aktivK].titel; tText.textContent = F[aktivK].tekst;
+    }
     vaelg(0); start();
+    fastHoejde();
+    window.addEventListener("resize", fastHoejde);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fastHoejde);
   })();
 
   // People, Planet, Profit

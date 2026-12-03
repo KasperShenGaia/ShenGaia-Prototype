@@ -142,10 +142,10 @@ footer { padding: 28px 0; font-size: .85rem; color: var(--muted); border-top: 1p
 .node:hover .node-bg, .node:focus .node-bg { stroke: var(--olive); }
 .mid-1, .mid-2 { font-size: 20px; font-weight: 700; fill: var(--olive); }
 .mid-2 { fill: var(--palm); }
-.cycle-panel { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; min-height: 240px; }
+.cycle-panel { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; min-height: 240px; display: flex; flex-direction: column; }
 .cycle-count { font-size: .8rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin-bottom: .3em; }
 .cycle-panel h3 { font-size: 1.4rem; }
-.cycle-ctrl { display: flex; gap: 8px; margin-top: 8px; }
+.cycle-ctrl { display: flex; gap: 8px; margin-top: auto; padding-top: 8px; }
 .cycle-ctrl .btn { padding: 8px 14px; }
 
 /* Hero CTA */
@@ -300,3 +300,19 @@ svg.has-sel .edge.on { stroke: var(--ink); stroke-width: 2.4; opacity: 1; }
 .pilot .pi-fund-legend i.t { background: repeating-linear-gradient(45deg, rgba(255,255,255,.9) 0 2px, rgba(255,255,255,.35) 2px 4px); }
 .pilot .pi-fund-foot { margin: 8px 0 0; font-size: .85rem; opacity: .85; }
 @media (max-width: 760px) { .pilot .pi-packs { grid-template-columns: 1fr; } }
+
+/* Version 0.7: partnerniveauer, støtteerklæring som første skridt, ny status */
+.pilot .pi-ask-intro { margin: 4px 0 0; max-width: 70ch; opacity: .95; }
+.pilot .pi-ask-grid.pi-ask-two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 820px) { .pilot .pi-ask-grid.pi-ask-two { grid-template-columns: minmax(0, 1fr); } }
+.pilot .pi-packs.pi-levels { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (max-width: 900px) { .pilot .pi-packs.pi-levels { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .pilot .pi-packs.pi-levels { grid-template-columns: minmax(0, 1fr); } }
+.pilot .pi-levels .pi-pack-name { margin-bottom: 2px !important; }
+.pilot .pi-levels .pi-pack-amt { margin-bottom: 6px !important; }
+.pilot .pi-step { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; justify-content: space-between; border: 1px dashed rgba(255,255,255,.5); border-radius: 10px; padding: 12px 14px; }
+.pilot .pi-step p { margin: 0; font-size: .92rem; flex: 1 1 320px; }
+.pilot .pi-btn.pi-btn-ghost { background: transparent; color: #fff; border: 1px solid rgba(255,255,255,.75); }
+.pilot .pi-btn.pi-btn-ghost:hover { background: rgba(255,255,255,.15); }
+.pilot .pi-fund-stoette { margin: 8px 0 0; font-size: .92rem; opacity: .9; }
+.net-panel .status.st-hensigt { background: #DDE7F1; }
