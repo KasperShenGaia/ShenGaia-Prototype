@@ -260,14 +260,14 @@ h2{color:var(--olive);font-size:2rem;margin:0 0 8px}
   const REL = [
     { fra: "uni",  til: "cert", tekst: "data" },
     { fra: "pol",  til: "cert", tekst: "rammer" },
-    { fra: "uni",  til: "inv",  tekst: "troværdighed" },
+    { fra: "uni",  til: "inv",  tekst: "troværdighed", t: 0.25 },   // tekst tættere på Universitet
     { fra: "raad", til: "inv",  tekst: "netværk" },
     { fra: "raad", til: "ngo",  tekst: "netværk", min: 105 },      // mindre bue over ShenGaia
     { fra: "raad", til: "pol",  tekst: "netværk og indflydelse" },
     { fra: "raad", til: "med",  tekst: "netværk", t: 0.72 },       // tekst tættere på Medier
     { fra: "med",  til: "uni",  tekst: "synlighed" },
     { fra: "med",  til: "glob", tekst: "indflydelse" },
-    { fra: "med",  til: "inv",  tekst: "troværdighed" },
+    { fra: "med",  til: "inv",  tekst: "troværdighed", t: 0.25 },   // tekst tættere på Medier
     { fra: "med",  til: "pol",  tekst: "indflydelse" },
     { fra: "ngo",  til: "pol",  tekst: "indflydelse" },
     { fra: "glob", til: "pol",  tekst: "indflydelse", t: 0.3 }     // tekst tættere på Global befolkning
@@ -414,7 +414,7 @@ h2{color:var(--olive);font-size:2rem;margin:0 0 8px}
     omos.hidden = false;
     box.querySelector(".sm-stoetter").hidden = true;
     fyld(box.querySelector(".sm-modtaget ul"), ["Viden og kompetencer", "Rammer og legitimitet", "Kapital", "Opbakning og synlighed"]);
-    fyld(box.querySelector(".sm-bidraget ul"), ["Et konkret projekt med dokumenteret effekt", "Åbenhed om, hvad der virker, og hvad der mangler"]);
+    fyld(box.querySelector(".sm-bidraget ul"), ["Egne kompetencer og erfaring", "Et konkret projekt med dokumenteret effekt", "Åbenhed om, hvad der virker, og hvad der mangler"]);
     box.querySelector(".sm-modtaget").style.borderLeftColor = "#3C1518";
     box.querySelector(".sm-bidraget").style.borderLeftColor = "#7FA34A";
     aabn();

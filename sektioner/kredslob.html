@@ -55,6 +55,17 @@ h2{color:var(--olive);font-size:2rem;margin:0 0 8px}
 .vk-mrv p{margin:0;line-height:1.5;max-width:640px;font-weight:700;font-size:1.05rem;color:var(--ink)}
 .vk-mrv-knap{font:inherit;cursor:pointer;border:0;background:var(--olive);color:#fff;font-weight:600;font-size:.95rem;padding:10px 18px;border-radius:8px;white-space:nowrap}
 .vk-mrv-knap:hover{background:#3a4025}
+/* Knappen til dokumentationen pulserer, indtil man har klikket på den */
+.vk-mrv-knap{position:relative;animation:vk-puls 1.8s ease-out infinite}
+.vk-mrv-knap.set{animation:none}
+@keyframes vk-puls{0%{box-shadow:0 0 0 0 rgba(143,160,90,.7)}70%{box-shadow:0 0 0 14px rgba(143,160,90,0)}100%{box-shadow:0 0 0 0 rgba(143,160,90,0)}}
+.vk-mrv-pil{display:inline-block;color:var(--palm);font-weight:700;font-size:1.2rem;animation:vk-pil 1.2s ease-in-out infinite alternate}
+.vk-mrv-pil.h{animation-name:vk-pil-h}
+@keyframes vk-pil{to{transform:translateX(6px)}}
+@keyframes vk-pil-h{to{transform:translateX(-6px)}}
+.vk-mrv-raekke{display:flex;align-items:center;gap:12px}
+.vk-mrv-raekke.set .vk-mrv-pil{visibility:hidden}
+@media (prefers-reduced-motion:reduce){.vk-mrv-knap,.vk-mrv-pil{animation:none}}
 /* Dokumentationen folder sig ud på samme måde som kredsløbs-panelet */
 .vk-dok-box{margin:14px 6px 4px;padding:18px 0 0;border-top:1px solid var(--line)}
 .vk-dok-box > h3{margin:0 0 6px;color:var(--olive);font-size:1.4rem}
@@ -120,7 +131,7 @@ h2{color:var(--olive);font-size:2rem;margin:0 0 8px}
 <section id="vaerdikaede">
 <div class="wrap">
   <h2>Værdikæden</h2>
-  <p class="lead">[Indledende tekst kommer]</p>
+  <p class="lead">Værdikæden viser, hvem der skaber værdi, og hvordan værdibidragene fordeler sig. Udgangspunktet er kredsløbet i Nigeria, hvor restprodukter fra palmeolieproduktionen bliver til biokul og gødning, som føres tilbage til markerne. ShenGaia står i midten og forbinder kredsløbet med to værdikæder, en i Danmark og en i Nigeria. Pilenes farve viser, hvor værdien kommer fra. Klik på kredsløbet, ShenGaia eller kæderne for at se, hvad hvert led bidrager med og får ud af samarbejdet.</p>
 
   <div class="vk">
   <ul class="vk-legend" aria-label="Forklaring til pilene">
@@ -163,6 +174,7 @@ h2{color:var(--olive);font-size:2rem;margin:0 0 8px}
     <g class="node vk-sg" id="vk-sg" role="button" tabindex="0" aria-label="ShenGaia. Klik for at se ShenGaias rolle">
       <circle cx="410" cy="280" r="50" fill="#3C1518"/>
       <text x="410" y="285" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">ShenGaia</text>
+      <text class="vk-hint" x="410" y="350" text-anchor="middle" font-size="12" fill="#6A6656">Klik for at se rollen</text>
     </g>
     </g><!-- /vk-klynge -->
 
@@ -212,7 +224,11 @@ h2{color:var(--olive);font-size:2rem;margin:0 0 8px}
       </div>
       <div class="vk-mrv">
         <p>Hele processen måles, rapporteres og verificeres, så vores CO₂-kreditter kan leve op til de strengeste krav til troværdighed.</p>
-        <button type="button" class="vk-mrv-knap" id="vk-dok-knap" aria-expanded="false" aria-controls="vk-dok">Se hvordan vi dokumenterer her</button>
+        <div class="vk-mrv-raekke" id="vk-mrv-raekke">
+          <span class="vk-mrv-pil" aria-hidden="true">→</span>
+          <button type="button" class="vk-mrv-knap" id="vk-dok-knap" aria-expanded="false" aria-controls="vk-dok">Se hvordan vi dokumenterer her</button>
+          <span class="vk-mrv-pil h" aria-hidden="true">←</span>
+        </div>
       </div>
 <div class="vk-panel" id="vk-dok" aria-hidden="true">
   <div class="vk-inner">
@@ -1042,7 +1058,11 @@ h2{color:var(--olive);font-size:2rem;margin:0 0 8px}
     knap.textContent = aaben ? "Skjul dokumentationen" : tekst;
     if (aaben) setTimeout(function () { dok.scrollIntoView({ behavior: "smooth", block: "start" }); }, 250);
   }
-  knap.addEventListener("click", function () { saet(!dok.classList.contains("open")); });
+  knap.addEventListener("click", function () {
+    knap.classList.add("set");
+    document.getElementById("vk-mrv-raekke").classList.add("set");
+    saet(!dok.classList.contains("open"));
+  });
   window.vkLukDok = function () { saet(false); };
   // Lukkes kredsløbs-panelet, lukkes dokumentationen også.
   document.querySelector("#vk-panel .vk-luk").addEventListener("click", function () { saet(false); });

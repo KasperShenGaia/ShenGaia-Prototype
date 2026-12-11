@@ -171,7 +171,7 @@ h2{font-size:30px;color:var(--olive);text-align:center;margin:6px 0 10px;line-he
   const afslut=document.getElementById('afslut');
   function opdater(){
     const n=kort.filter(k=>k.classList.contains('vendt')).length;
-    afslut.classList.toggle('vis',n===kort.length);
+    afslut.classList.toggle('vis',n>0);
     alle.textContent=n===kort.length?'Vis problemerne igen':'Vis alle vores svar';
   }
   kort.forEach(k=>k.addEventListener('click',()=>{

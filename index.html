@@ -16,6 +16,11 @@ header{position:sticky;top:0;z-index:10;background:rgba(246,241,228,.94);backdro
 .bar{max-width:1240px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:20px}
 .logo{font-weight:800;font-size:20px;color:var(--olive);text-decoration:none;letter-spacing:-.01em;flex:none}
 .logo span{color:var(--palm)}
+.logo img{display:block;height:40px;width:auto}
+@media (max-width:760px){.logo img{height:32px}}
+nav a.fb{color:var(--muted);display:inline-flex;align-items:center;gap:5px}
+nav a.fb:hover{color:var(--olive)}
+.fodlogo{display:block;height:56px;width:auto;margin:0 auto 10px}
 nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;flex:1}
 nav::-webkit-scrollbar{display:none}
 nav a{flex:none;color:var(--ink);text-decoration:none;font-size:15px;padding:8px 12px;border-radius:99px;transition:background .2s,color .2s}
@@ -44,7 +49,7 @@ footer b{color:var(--olive)}
 <body>
 <header>
   <div class="bar">
-    <a class="logo" href="#vision">Shen<span>Gaia</span></a>
+    <a class="logo" href="#vision"><img src="assets/shengaia-logo%202.0.svg" alt="ShenGaia"></a>
     <nav id="menu" aria-label="Sektioner"></nav>
     <label class="noter" title="Vis de stiplede noter til prototypen"><input type="checkbox" id="noter"> <span>Vis noter</span></label>
   </div>
@@ -59,6 +64,7 @@ footer b{color:var(--olive)}
     <p>Vi gemmer de svar, du giver i formularen, herunder din rolle og eventuelt virksomhedsnavn. Vil I være med i piloten eller give en støtteerklæring, gemmer vi også kontaktperson og mail. Jeres navn og logo vises kun på siden, hvis I har sagt ja til det. Vi sender ikke nyhedsbreve og giver ikke oplysningerne videre.</p>
     <p>Svarene ligger i Google Forms og Google Drev, som kun vi to har adgang til. Mails og kontaktoplysninger sletter vi, når projektet er afsluttet, og senest i 2027. Du kan altid bede os om at se eller slette dine oplysninger ved at skrive til <a href="mailto:Kontakt@ShenGaia.dk">Kontakt@ShenGaia.dk</a>.</p>
   </details>
+  <img class="fodlogo" src="assets/shengaia-logo%202.0.svg" alt="ShenGaia">
   <p><b>ShenGaia</b> · Kontakt@ShenGaia.dk</p>
   <p>Prototype til et bachelorprojekt på UCL. Tal og modeller er under udvikling.</p>
 </footer>
@@ -91,6 +97,16 @@ SEKTIONER.forEach(s => {
     menu.appendChild(a);
   }
 });
+
+// Link til spørgeskema 0.5 til højre for "Vær med"
+{
+  const fb = document.createElement('a');
+  fb.className = 'fb';
+  fb.href = 'https://docs.google.com/forms/d/e/1FAIpQLSfjt-e-4opDrOD0jPbuD-hLNwBkIwypTgaVoe9qJ69iNxeAKg/viewform';
+  fb.target = '_blank'; fb.rel = 'noopener';
+  fb.textContent = 'Giv feedback ↗';
+  menu.appendChild(fb);
+}
 
 // Sektionerne sender beskeder: deres højde, og links der peger på en anden sektion
 const ALIAS = { vurdering: 'vaer-med', stoetteerklaering: 'vaer-med' };
