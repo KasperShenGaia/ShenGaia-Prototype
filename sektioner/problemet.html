@@ -50,8 +50,15 @@ h2{font-size:30px;color:var(--olive);text-align:center;margin:6px 0 10px;line-he
 .tip:hover .tt{opacity:1}
 
 .bund{margin-top:30px;text-align:center;min-height:52px}
-.alle{background:none;border:1.5px solid var(--olive);color:var(--olive);border-radius:999px;padding:8px 18px;font:inherit;font-size:14px;font-weight:600;cursor:pointer;transition:background .2s,color .2s}
-.alle:hover{background:var(--olive);color:#fff}
+.alle{display:inline-flex;align-items:center;gap:10px;background:var(--olive);border:0;color:#fff;border-radius:999px;padding:13px 26px;font:inherit;font-size:16px;font-weight:700;cursor:pointer;box-shadow:0 6px 18px rgba(75,82,48,.25);transition:background .2s,transform .2s;animation:alle-puls 2s ease-out infinite}
+.alle:hover{background:#3B4126;transform:translateY(-2px)}
+.alle:focus-visible{outline:3px solid var(--palm);outline-offset:3px}
+.alle.set{animation:none;background:none;color:var(--olive);border:1.5px solid var(--olive);box-shadow:none;padding:9px 20px;font-size:14px}
+.alle.set:hover{background:var(--olive);color:#fff}
+.alle svg{width:18px;height:18px}
+.alle.set svg{display:none}
+@keyframes alle-puls{0%{box-shadow:0 6px 18px rgba(75,82,48,.25),0 0 0 0 rgba(143,160,90,.65)}70%{box-shadow:0 6px 18px rgba(75,82,48,.25),0 0 0 14px rgba(143,160,90,0)}100%{box-shadow:0 6px 18px rgba(75,82,48,.25),0 0 0 0 rgba(143,160,90,0)}}
+@media (prefers-reduced-motion:reduce){.alle{animation:none}}
 .afslut{font-size:17px;color:var(--olive);font-weight:600;max-width:640px;margin:0 auto;opacity:0;transform:translateY(8px);transition:opacity .6s,transform .6s;height:0;overflow:hidden}
 .afslut.vis{opacity:1;transform:none;height:auto;margin-top:14px}
 .note{font-size:12px;color:var(--muted);text-align:center;margin-top:18px}
@@ -121,7 +128,7 @@ h2{font-size:30px;color:var(--olive);text-align:center;margin:6px 0 10px;line-he
             <circle cx="44" cy="28" r="6" fill="#E8C66A" stroke="#B8902E" stroke-width="2"/>
           </svg>
           <h3>Værdien bliver hos landmændene</h3>
-          <p>Halvdelen af overskuddet fra CO₂-kreditterne går til en pulje, der kommer landmændene og lokalsamfundet til gode. Fordelingen er åben, så alle kan se, hvor pengene går hen.</p>
+          <p>Halvdelen af indtægten fra CO₂-kreditterne går til en pulje, der kommer landmændene og lokalsamfundet til gode. Fordelingen er åben, så alle kan se, hvor pengene går hen.</p>
           <div class="vend"><svg viewBox="0 0 16 16"><path d="M13 8H4M7 4L3 8l4 4" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>Tilbage til problemet</div>
         </div>
       </div>
@@ -158,7 +165,7 @@ h2{font-size:30px;color:var(--olive);text-align:center;margin:6px 0 10px;line-he
   </div>
 
   <div class="bund">
-    <button class="alle" id="alle">Vis alle vores svar</button>
+    <button class="alle" id="alle"><span>Vis alle vores svar</span><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9h11M10 4l5 5-5 5" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     <p class="afslut" id="afslut">Det er tre problemer, der hænger sammen, og derfor løser vi dem i én model. Længere nede kan I se, hvordan det hele hænger sammen.</p>
   </div>
   <p class="note"><span class="stjerne" style="color:#B8902E">*</span> Testes i pilotprojektet</p>
@@ -172,7 +179,8 @@ h2{font-size:30px;color:var(--olive);text-align:center;margin:6px 0 10px;line-he
   function opdater(){
     const n=kort.filter(k=>k.classList.contains('vendt')).length;
     afslut.classList.toggle('vis',n>0);
-    alle.textContent=n===kort.length?'Vis problemerne igen':'Vis alle vores svar';
+    alle.querySelector('span').textContent=n===kort.length?'Vis problemerne igen':'Vis alle vores svar';
+    if(n>0) alle.classList.add('set');
   }
   kort.forEach(k=>k.addEventListener('click',()=>{
     const v=k.classList.toggle('vendt');

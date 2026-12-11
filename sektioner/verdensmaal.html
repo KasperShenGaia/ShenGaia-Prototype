@@ -134,6 +134,10 @@ h2{color:var(--olive);font-size:2rem;margin:0 0 8px}
 .m8-pil.p2{right:22%;top:50%;transform:translate(50%,-50%) rotate(90deg)}
 .m8-pil.p3{left:50%;bottom:22%;transform:translate(-50%,50%) rotate(180deg)}
 .m8-pil.p4{left:22%;top:50%;transform:translate(-50%,-50%) rotate(270deg)}
+/* Pilene skubber sig frem en ad gangen, så bevægelsen går rundt */
+.m8-pil i{display:inline-block;font-style:normal;animation:m8-rundt 2.4s ease-in-out infinite;opacity:.35}
+.m8-pil.p2 i{animation-delay:.6s}.m8-pil.p3 i{animation-delay:1.2s}.m8-pil.p4 i{animation-delay:1.8s}
+@keyframes m8-rundt{0%,100%{opacity:.35;transform:translateX(-3px)}12%{opacity:1;transform:translateX(5px) scale(1.25)}30%{opacity:.35;transform:translateX(-3px)}}
 @media (max-width:520px){.m8{grid-template-columns:minmax(0,1fr);gap:12px}.m8-midt,.m8-pil{display:none}}
 /* Pengestakken vokser */
 .m8-seddel{opacity:0;animation:m8-stak 6s ease-out infinite}
@@ -302,7 +306,7 @@ h2{color:var(--olive);font-size:2rem;margin:0 0 8px}
   <div class="m8-kort">
     <svg viewBox="0 0 170 96" aria-hidden="true">
       <g class="m8-handel">
-        <path d="M8 70 C20 60 34 58 46 62 L58 62 C62 62 62 68 58 68 L46 68" fill="#C68B59" stroke="#8A5A3C" stroke-width="1.4" stroke-linejoin="round"/>
+        <path d="M8 70 C20 60 34 58 46 62 L58 62 C62 62 62 68 58 68 L46 68" fill="#8A5A3C" stroke="#5E3B24" stroke-width="1.4" stroke-linejoin="round"/>
         <path d="M162 70 C150 60 136 58 124 62 L112 62 C108 62 108 68 112 68 L124 68" fill="#8A5A3C" stroke="#5E3B24" stroke-width="1.4" stroke-linejoin="round"/>
         <g class="m8-pose">
           <path d="M44 40 q8 -14 16 0" fill="none" stroke="#7A5A30" stroke-width="2.2"/>
@@ -334,7 +338,7 @@ h2{color:var(--olive);font-size:2rem;margin:0 0 8px}
         <rect x="124" y="58" width="24" height="16" rx="3" fill="#2B2A22"/><circle cx="136" cy="66" r="5" fill="#6A6656" stroke="#DDD6C2"/><rect x="141" y="55" width="5" height="4" rx="1" fill="#2B2A22"/>
       </g>
     </svg>
-    <b>Flere og bedre job</b><span>håndværkere, bagere, fotografer</span>
+    <b>Flere og bedre job</b><span>nye muligheder opstår lokalt</span>
   </div>
   <div class="m8-kort">
     <svg viewBox="0 0 170 96" aria-hidden="true">
@@ -348,10 +352,10 @@ h2{color:var(--olive);font-size:2rem;margin:0 0 8px}
     </svg>
     <b>Flere kunder</b><span>til lokale virksomheder</span>
   </div>
-  <span class="m8-pil p1" aria-hidden="true">→</span>
-  <span class="m8-pil p2" aria-hidden="true">→</span>
-  <span class="m8-pil p3" aria-hidden="true">→</span>
-  <span class="m8-pil p4" aria-hidden="true">→</span>
+  <span class="m8-pil p1" aria-hidden="true"><i>→</i></span>
+  <span class="m8-pil p2" aria-hidden="true"><i>→</i></span>
+  <span class="m8-pil p3" aria-hidden="true"><i>→</i></span>
+  <span class="m8-pil p4" aria-hidden="true"><i>→</i></span>
   <div class="m8-midt">Gevinst<br>på alle led</div>
 </div>
 </template>
