@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ShenGaia – Problemet og det tilbyder vi</title>
+<style>
+:root{
+  --olive:#4B5230; --palm:#8FA05A; --sage:#C9D1A8; --mahogany:#3C1518;
+  --bg:#F6F1E4; --card:#FFFDF7; --line:#DDD6C2; --ink:#2B2A22; --muted:#6A6656;
+  --rod:#9A4A3A; --rodlys:#F4E4DC;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:"Segoe UI",system-ui,-apple-system,sans-serif;line-height:1.5}
+.sek{max-width:1040px;margin:0 auto;padding:56px 20px 64px}
+.eyebrow{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--palm);font-weight:600;text-align:center}
+h2{font-size:30px;color:var(--olive);text-align:center;margin:6px 0 10px;line-height:1.2}
+.intro{max-width:620px;margin:0 auto 10px;text-align:center;color:var(--muted);font-size:16px}
+.hint{text-align:center;font-size:13px;color:var(--muted);margin-bottom:28px}
+.hint b{color:var(--olive)}
+
+.gitter{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+@media (max-width:820px){.gitter{grid-template-columns:1fr;max-width:420px;margin:0 auto}}
+
+.kort{perspective:1200px;cursor:pointer;height:340px;border:0;background:none;text-align:left;font:inherit;color:inherit;width:100%}
+.kort:focus-visible{outline:3px solid var(--palm);outline-offset:4px;border-radius:16px}
+.inder{position:relative;width:100%;height:100%;transition:transform .7s cubic-bezier(.3,.7,.2,1);transform-style:preserve-3d}
+.kort.vendt .inder{transform:rotateY(180deg)}
+.side{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:16px;padding:24px 22px 20px;display:flex;flex-direction:column}
+.for{background:var(--card);border:1.5px solid var(--line);box-shadow:0 2px 10px rgba(60,21,24,.06)}
+.kort:hover .for{border-color:#C9A99C}
+.bag{background:var(--olive);color:#F6F1E4;transform:rotateY(180deg);box-shadow:0 6px 22px rgba(75,82,48,.25)}
+.mark{font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.for .mark{color:var(--rod)}
+.bag .mark{color:var(--sage)}
+.ikon{width:62px;height:62px;margin-bottom:14px;flex:none}
+.side h3{font-size:21px;line-height:1.25;margin-bottom:8px}
+.for h3{color:var(--mahogany)}
+.bag h3{color:#fff}
+.side p{font-size:14.5px}
+.for p{color:var(--muted)}
+.bag p{color:#E9ECD9}
+.vend{margin-top:auto;font-size:12.5px;display:flex;align-items:center;gap:6px;padding-top:10px}
+.for .vend{color:var(--olive);font-weight:600}
+.bag .vend{color:var(--sage)}
+.vend svg{width:15px;height:15px}
+.stjerne{color:#F0C98A;font-weight:700}
+.tip{position:relative;display:inline-block}
+.tip .tt{position:absolute;bottom:130%;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;font-size:12px;padding:4px 8px;border-radius:6px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .15s}
+.tip:hover .tt{opacity:1}
+
+.bund{margin-top:30px;text-align:center;min-height:52px}
+.alle{background:none;border:1.5px solid var(--olive);color:var(--olive);border-radius:999px;padding:8px 18px;font:inherit;font-size:14px;font-weight:600;cursor:pointer;transition:background .2s,color .2s}
+.alle:hover{background:var(--olive);color:#fff}
+.afslut{font-size:17px;color:var(--olive);font-weight:600;max-width:640px;margin:0 auto;opacity:0;transform:translateY(8px);transition:opacity .6s,transform .6s;height:0;overflow:hidden}
+.afslut.vis{opacity:1;transform:none;height:auto;margin-top:14px}
+.note{font-size:12px;color:var(--muted);text-align:center;margin-top:18px}
+@media (prefers-reduced-motion:reduce){.inder{transition:none}}
+</style>
+</head>
+<body>
+<section class="sek" id="problemet">
+  <p class="eyebrow">Problemet</p>
+  <h2>Tre problemer, vi vil løse sammen</h2>
+  <p class="intro">Landbruget i Nigeria og klimamarkedet hænger sammen på måder, der ikke virker for hverken jorden, landmændene eller dem, der betaler for klimaindsatsen.</p>
+  <p class="hint">Klik på et problem for at se, <b>hvad vi tilbyder</b>.</p>
+
+  <div class="gitter">
+    <!-- 1 -->
+    <button class="kort" aria-pressed="false" aria-label="Problem: Jorden er udpint. Klik for at se løsningen.">
+      <div class="inder">
+        <div class="side for">
+          <div class="mark">Problem 1</div>
+          <svg class="ikon" viewBox="0 0 64 64" aria-hidden="true">
+            <rect x="4" y="34" width="56" height="24" rx="4" fill="#D9B99A"/>
+            <path d="M14 34 l5 8 -4 6 3 8 M34 34 l-3 7 5 5 -2 10 M50 34 l4 9 -5 5 3 8" stroke="#8A5A3C" stroke-width="2" fill="none" stroke-linecap="round"/>
+            <path d="M32 34 V20" stroke="#A89A6A" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M32 24 q-8 -2 -10 4 q6 2 10 -2" fill="#C8B98A"/>
+            <circle cx="50" cy="12" r="6" fill="#F0A050"/>
+          </svg>
+          <h3>Jorden er udpint</h3>
+          <p>Mange småbønder dyrker jord, der har mistet sin næring. Høsten bliver mindre, og kunstgødningen mister sin effektivitet over tid.</p>
+          <div class="vend"><svg viewBox="0 0 16 16"><path d="M3 8h9M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>Se vores svar</div>
+        </div>
+        <div class="side bag">
+          <div class="mark">Det tilbyder vi</div>
+          <svg class="ikon" viewBox="0 0 64 64" aria-hidden="true">
+            <rect x="4" y="34" width="56" height="24" rx="4" fill="#5C4330"/>
+            <circle cx="16" cy="44" r="2" fill="#1E1A16"/><circle cx="28" cy="50" r="2" fill="#1E1A16"/><circle cx="42" cy="44" r="2" fill="#1E1A16"/><circle cx="52" cy="52" r="2" fill="#1E1A16"/>
+            <path d="M32 34 V14" stroke="#A9C46A" stroke-width="3" stroke-linecap="round"/>
+            <path d="M32 22 q-12 -4 -14 6 q9 3 14 -3 M32 18 q12 -5 14 5 q-9 3 -14 -2" fill="#A9C46A"/>
+          </svg>
+          <h3>Sund jord og bedre høst</h3>
+          <p>Vores biokulgødning (BBF) laves af landbrugets egne restprodukter. Den giver jorden næring og hjælper den med at holde på både vand og næring, så høsten kan blive større<span class="tip"><span class="stjerne">*</span><span class="tt">Testes i pilotprojektet</span></span>.</p>
+          <div class="vend"><svg viewBox="0 0 16 16"><path d="M13 8H4M7 4L3 8l4 4" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>Tilbage til problemet</div>
+        </div>
+      </div>
+    </button>
+
+    <!-- 2 -->
+    <button class="kort" aria-pressed="false" aria-label="Problem: Pengene når ikke frem. Klik for at se løsningen.">
+      <div class="inder">
+        <div class="side for">
+          <div class="mark">Problem 2</div>
+          <svg class="ikon" viewBox="0 0 64 64" aria-hidden="true">
+            <circle cx="14" cy="46" r="8" fill="#E8C66A" stroke="#B8902E" stroke-width="2"/>
+            <circle cx="30" cy="34" r="7" fill="#E8C66A" stroke="#B8902E" stroke-width="2" opacity=".75"/>
+            <circle cx="44" cy="22" r="6" fill="#E8C66A" stroke="#B8902E" stroke-width="2" opacity=".5"/>
+            <circle cx="55" cy="12" r="5" fill="#E8C66A" stroke="#B8902E" stroke-width="2" opacity=".28"/>
+            <path d="M6 60 h22" stroke="#8A5A3C" stroke-width="2.5" stroke-linecap="round"/>
+          </svg>
+          <h3>Pengene når ikke frem</h3>
+          <p>Når der handles med klimaindsatser, ender værdien ofte langt fra de landmænd, der udfører arbejdet på jorden.</p>
+          <div class="vend"><svg viewBox="0 0 16 16"><path d="M3 8h9M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>Se vores svar</div>
+        </div>
+        <div class="side bag">
+          <div class="mark">Det tilbyder vi</div>
+          <svg class="ikon" viewBox="0 0 64 64" aria-hidden="true">
+            <path d="M8 46 q10 -6 22 -2 l14 0 q4 0 4 4 q0 4 -4 4 h-12 M8 58 h30 l18 -10 q4 -3 1 -6 q-3 -2 -7 1 l-8 5" stroke="#E9ECD9" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="30" cy="22" r="8" fill="#E8C66A" stroke="#B8902E" stroke-width="2"/>
+            <circle cx="44" cy="28" r="6" fill="#E8C66A" stroke="#B8902E" stroke-width="2"/>
+          </svg>
+          <h3>Værdien bliver hos landmændene</h3>
+          <p>Halvdelen af overskuddet fra CO₂-kreditterne går til en pulje, der kommer landmændene og lokalsamfundet til gode. Fordelingen er åben, så alle kan se, hvor pengene går hen.</p>
+          <div class="vend"><svg viewBox="0 0 16 16"><path d="M13 8H4M7 4L3 8l4 4" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>Tilbage til problemet</div>
+        </div>
+      </div>
+    </button>
+
+    <!-- 3 -->
+    <button class="kort" aria-pressed="false" aria-label="Problem: Svært at stole på klimaprojekter. Klik for at se løsningen.">
+      <div class="inder">
+        <div class="side for">
+          <div class="mark">Problem 3</div>
+          <svg class="ikon" viewBox="0 0 64 64" aria-hidden="true">
+            <path d="M20 40 a12 12 0 0 1 2 -23 a15 15 0 0 1 27 4 a10 10 0 0 1 -1 19 z" fill="#D7D2C4" stroke="#A39E8E" stroke-width="2"/>
+            <text x="34" y="35" text-anchor="middle" font-size="18" font-weight="700" fill="#9A4A3A" font-family="Segoe UI, sans-serif">?</text>
+            <path d="M18 50 l6 6 M24 50 l-6 6 M40 50 l6 6 M46 50 l-6 6" stroke="#9A4A3A" stroke-width="2.2" stroke-linecap="round"/>
+          </svg>
+          <h3>Svært at stole på klimaprojekter</h3>
+          <p>Mange klimaprojekter er blevet kritiseret for at love mere, end de kan dokumentere. Det gør det svært at vide, hvad man egentlig støtter.</p>
+          <div class="vend"><svg viewBox="0 0 16 16"><path d="M3 8h9M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>Se vores svar</div>
+        </div>
+        <div class="side bag">
+          <div class="mark">Det tilbyder vi</div>
+          <svg class="ikon" viewBox="0 0 64 64" aria-hidden="true">
+            <rect x="12" y="8" width="40" height="50" rx="5" fill="#F6F1E4"/>
+            <path d="M20 22 h24 M20 30 h24 M20 38 h14" stroke="#8FA05A" stroke-width="2.5" stroke-linecap="round"/>
+            <circle cx="46" cy="48" r="10" fill="#A9C46A"/>
+            <path d="M41 48 l4 4 7 -8" stroke="#2F3A1A" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <h3>Klimaeffekt I kan følge</h3>
+          <p>Hele processen måles, rapporteres og verificeres, så vores CO₂-kreditter kan leve op til de strengeste krav til troværdighed. I kan selv følge med i dokumentationen.</p>
+          <div class="vend"><svg viewBox="0 0 16 16"><path d="M13 8H4M7 4L3 8l4 4" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>Tilbage til problemet</div>
+        </div>
+      </div>
+    </button>
+  </div>
+
+  <div class="bund">
+    <button class="alle" id="alle">Vis alle vores svar</button>
+    <p class="afslut" id="afslut">Det er tre problemer, der hænger sammen, og derfor løser vi dem i én model. Længere nede kan I se, hvordan det hele hænger sammen.</p>
+  </div>
+  <p class="note"><span class="stjerne" style="color:#B8902E">*</span> Testes i pilotprojektet</p>
+</section>
+
+<script>
+(function(){
+  const kort=[...document.querySelectorAll('.kort')];
+  const alle=document.getElementById('alle');
+  const afslut=document.getElementById('afslut');
+  function opdater(){
+    const n=kort.filter(k=>k.classList.contains('vendt')).length;
+    afslut.classList.toggle('vis',n===kort.length);
+    alle.textContent=n===kort.length?'Vis problemerne igen':'Vis alle vores svar';
+  }
+  kort.forEach(k=>k.addEventListener('click',()=>{
+    const v=k.classList.toggle('vendt');
+    k.setAttribute('aria-pressed',v);
+    opdater();
+  }));
+  alle.addEventListener('click',()=>{
+    const alleVendt=kort.every(k=>k.classList.contains('vendt'));
+    kort.forEach((k,i)=>setTimeout(()=>{
+      k.classList.toggle('vendt',!alleVendt);
+      k.setAttribute('aria-pressed',!alleVendt);
+      opdater();
+    },i*150));
+  });
+})();
+</script>
+<script>(function(){
+var st=document.createElement('style');
+st.textContent='html,body{height:auto!important;min-height:0!important;overflow:hidden!important}body{display:flow-root}html.skjul-noter .proto,html.skjul-noter .sm-proto{display:none!important}';
+document.head.appendChild(st);
+document.documentElement.classList.add('skjul-noter');
+function send(){var b=document.body,cs=getComputedStyle(b);parent.postMessage({sg:'hoejde',h:Math.ceil(b.getBoundingClientRect().height+parseFloat(cs.marginTop)+parseFloat(cs.marginBottom))},'*');}
+new ResizeObserver(send).observe(document.body);addEventListener('load',send);send();
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a)return;var id=a.getAttribute('href').slice(1);if(!id||document.getElementById(id))return;e.preventDefault();parent.postMessage({sg:'gaa',id:id},'*');});
+addEventListener('message',function(e){if(e.data&&e.data.sg==='noter'){document.documentElement.classList.toggle('skjul-noter',!e.data.vis);send();}});
+})();</script></body>
+</html>

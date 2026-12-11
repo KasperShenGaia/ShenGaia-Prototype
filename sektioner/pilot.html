@@ -1,0 +1,329 @@
+<!DOCTYPE html><html lang="da"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--olive:#4B5230;--palm:#8FA05A;--sage:#B7C285;--mahogany:#3C1518;--indigo:#2E294E;--bg:#F6F1E4;--card:#FFFDF7;--line:#DDD6C2;--ink:#2B2A22;--muted:#6A6656;--radius:12px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",system-ui,Arial,sans-serif;line-height:1.5}
+.wrap{max-width:1180px;margin:0 auto;padding:56px 24px}
+h2{color:var(--olive);font-size:2rem;margin:0 0 8px}
+.lead{color:var(--muted);max-width:760px;line-height:1.5;margin:0}
+</style></head><body><!--
+  ShenGaia: sektion om pilotprojektet
+  Indsæt hele <section> som en ny sektion mellem #dokumentation og #vurdering.
+  Tilføj også et menupunkt: <a href="#pilot">Pilotprojekt</a>
+  Sektionerne skifter baggrund (alt / ikke alt). Hvis #vurdering har class="alt",
+  så fjern "alt" fra den eller fra denne sektion, så baggrundene stadig skifter.
+  Bruger sidens egne CSS-variabler med fallback-farver.
+-->
+<section id="pilot" class="alt pilot">
+<style>
+.pilot {
+  --pi-ink: var(--ink, #2B2A22);
+  --pi-muted: var(--muted, #6A6656);
+  --pi-line: var(--line, #DDD6C2);
+  --pi-card: var(--card, #FFFDF7);
+  --pi-olive: var(--olive, #4B5230);
+  --pi-palm: var(--palm, #8FA05A);
+  --pi-sage: var(--sage, #B7C285);
+  --pi-indigo: var(--indigo, #2E294E);
+  --pi-radius: var(--radius, 12px);
+  color: var(--pi-ink);
+}
+.pilot *, .pilot *::before, .pilot *::after { box-sizing: border-box; }
+.pilot .pi-card { background: var(--pi-card); border: 1px solid var(--pi-line); border-radius: var(--pi-radius); padding: 20px 22px; min-width: 0; }
+.pilot h3 { margin: 0 0 8px; }
+.pilot p { margin: 0 0 10px; }
+.pilot ul { margin: 0; padding-left: 1.1em; display: grid; gap: 5px; }
+.pilot .pi-eyebrow { font-size: .72rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--pi-muted); margin: 0 0 4px; }
+.pilot .pi-block { margin-top: 28px; }
+
+/* overblik: en rolig linje under indledningen */
+.pilot .pi-meta { display: flex; flex-wrap: wrap; margin: 18px 0 0; padding: 12px 0; border-top: 1px solid var(--pi-line); border-bottom: 1px solid var(--pi-line); row-gap: 10px; }
+.pilot .pi-meta > div { padding: 0 22px; border-left: 1px solid var(--pi-line); }
+.pilot .pi-meta > div:first-child { padding-left: 0; border-left: 0; }
+.pilot .pi-meta dt { font-size: .72rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--pi-muted); }
+.pilot .pi-meta dd { margin: 2px 0 0; font-weight: 600; }
+@media (max-width: 720px) {
+  .pilot .pi-meta { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 16px; }
+  .pilot .pi-meta > div { padding: 0; border-left: 0; }
+}
+
+/* budget */
+.pilot .pi-budget { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+@media (max-width: 820px) { .pilot .pi-budget { grid-template-columns: minmax(0, 1fr); } }
+.pilot .pi-table-wrap { overflow-x: auto; }
+.pilot table { width: 100%; border-collapse: collapse; font-size: .93rem; }
+.pilot th, .pilot td { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--pi-line); vertical-align: top; }
+.pilot th { font-size: .72rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--pi-muted); }
+.pilot td.pi-num, .pilot th.pi-num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.pilot tr.pi-group td { font-weight: 700; color: var(--pi-olive); padding-top: 14px; border-bottom: 0; }
+.pilot tr.pi-sum td { font-weight: 700; border-bottom: 0; border-top: 2px solid var(--pi-ink); font-size: 1rem; }
+.pilot .pi-pending { color: var(--pi-muted); font-style: italic; }
+.pilot .pi-sub { display: block; color: var(--pi-muted); font-size: .84rem; }
+.pilot .pi-transp h4 { margin: 0 0 8px; font-size: 1rem; }
+.pilot .pi-transp ul { font-size: .92rem; }
+
+/* spørgsmål + forsøgsplan */
+.pilot .pi-two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; }
+@media (max-width: 820px) { .pilot .pi-two { grid-template-columns: minmax(0, 1fr); } }
+.pilot .pi-question { font-size: 1.08rem; font-weight: 600; border-left: 4px solid var(--pi-palm); padding: 2px 0 2px 12px; margin: 4px 0 14px; }
+.pilot .pi-plan svg { display: block; width: 100%; max-width: 420px; height: auto; margin: 6px auto 0; }
+.pilot .pi-legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: .88rem; margin-top: 10px; justify-content: center; }
+.pilot .pi-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.pilot .pi-legend i { width: 14px; height: 14px; border-radius: 3px; display: inline-block; border: 1px solid rgba(0,0,0,.15); }
+.pilot .pi-caption { color: var(--pi-muted); font-size: .86rem; margin-top: 10px; text-align: center; }
+
+/* tidsplan */
+.pilot .pi-time { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; }
+@media (max-width: 900px) { .pilot .pi-time { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 480px) { .pilot .pi-time { grid-template-columns: minmax(0, 1fr); } }
+.pilot .pi-time li { background: var(--pi-card); border: 1px solid var(--pi-line); border-top: 4px solid var(--pi-sage); border-radius: 10px; padding: 12px 14px; font-size: .9rem; }
+.pilot .pi-time li.now { border-top-color: var(--pi-olive); }
+.pilot .pi-time time { display: block; font-weight: 700; margin-bottom: 4px; font-size: .85rem; color: var(--pi-olive); }
+.pilot .pi-note { color: var(--pi-muted); font-size: .88rem; margin-top: 10px; }
+
+/* roller */
+.pilot .pi-roles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 900px) { .pilot .pi-roles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 480px) { .pilot .pi-roles { grid-template-columns: minmax(0, 1fr); } }
+.pilot .pi-roles h4 { margin: 0 0 6px; font-size: 1rem; }
+.pilot .pi-roles p { font-size: .9rem; margin: 0; }
+
+/* bidrag */
+.pilot .pi-ask { background: var(--pi-olive); color: #fff; border-radius: var(--pi-radius); padding: 24px 24px 22px; }
+.pilot .pi-ask h3 { color: #fff; font-size: 1.4rem; }
+.pilot .pi-ask .pi-eyebrow { color: var(--pi-sage); }
+.pilot .pi-ask-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 14px; }
+@media (max-width: 820px) { .pilot .pi-ask-grid { grid-template-columns: minmax(0, 1fr); } }
+.pilot .pi-ask h4 { margin: 0 0 6px; font-size: 1rem; color: var(--pi-sage); }
+.pilot .pi-ask ul { font-size: .93rem; }
+.pilot .pi-honest { margin-top: 18px; background: rgba(255,255,255,.1); border-radius: 10px; padding: 12px 14px; font-size: .92rem; }
+.pilot .pi-honest p { margin: 0; }
+.pilot .pi-promises { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; margin-top: 12px; }
+@media (max-width: 720px) { .pilot .pi-promises { grid-template-columns: minmax(0, 1fr); } }
+.pilot .pi-promises > div { display: flex; gap: 12px; align-items: flex-start; border: 1px solid rgba(255,255,255,.35); border-radius: 10px; padding: 12px 14px; }
+.pilot .pi-promises svg { flex: none; width: 24px; height: 24px; color: var(--pi-sage); margin-top: 2px; }
+.pilot .pi-promises p { margin: 0; font-size: .92rem; }
+.pilot .pi-promises strong { display: block; font-size: 1rem; margin-bottom: 2px; }
+.pilot .pi-cta { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; margin-top: 18px; }
+.pilot .pi-btn { display: inline-block; background: #fff; color: var(--pi-olive); font-weight: 700; text-decoration: none; padding: 11px 18px; border-radius: 10px; }
+.pilot .pi-btn:hover { background: var(--pi-sage); }
+.pilot .pi-btn:focus-visible { outline: 2px dashed #fff; outline-offset: 3px; }
+.pilot .pi-cta span { font-size: .9rem; opacity: .9; }
+</style>
+
+<div class="wrap">
+  <h2>Pilotprojektet</h2>
+  <p class="lead">Før vi bygger et anlæg, vil vi validere forretningsmodellen i lille skala. Et uafhængigt feltforsøg skal vise, at gødningen virker, og give os den troværdighed, der skal til for at komme ind på det nigerianske gødningsmarked. Det er det, vi søger partnere til.</p>
+
+  <dl class="pi-meta">
+    <div><dt>Hvor</dt><dd>Asaba, Delta State, Nigeria</dd></div>
+    <div><dt>Hvornår</dt><dd>Regnsæsonen 2027</dd></div>
+    <div><dt>Hvem</dt><dd>4 landmænd og et nigeriansk universitet</dd></div>
+    <div><dt>Omfang</dt><dd>24 forsøgsparceller, 2.400 m² i alt</dd></div>
+  </dl>
+
+  <div class="pi-block pi-two">
+    <div class="pi-card">
+      <p class="pi-eyebrow">Det undersøger vi</p>
+      <h3>Hovedspørgsmålet</h3>
+      <p class="pi-question">Giver vores biokulbaserede gødning (BBF) mindst samme høst som almindelig NPK 15-15-15, når begge bruges i samme mængde og til samme pris?</p>
+      <p>Derudover undersøger vi:</p>
+      <ul>
+        <li>Hvordan begge gødninger klarer sig i forhold til ingen gødning</li>
+        <li>Landmandens økonomi: gødningsudgift pr. kg høst</li>
+        <li>Kvaliteten af det biokul, vi producerer, bl.a. kulstofindhold og H/Corg-forhold</li>
+        <li>Om dokumentationen fra palmeskal til mark kan gennemføres i praksis, som beskrevet i "Sådan dokumenterer vi"</li>
+      </ul>
+    </div>
+
+    <div class="pi-card pi-plan">
+      <p class="pi-eyebrow">Forsøgsplan for én landmand</p>
+      <h3>Seks parceller på 10 × 10 m</h3>
+      <svg viewBox="0 0 420 250" role="img" aria-label="To rækker med tre parceller hver. Række 1: BBF, ingen gødning, NPK. Række 2: NPK, BBF, ingen gødning.">
+        <defs>
+          <pattern id="pi-dots" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r="1.4" fill="#4B5230" fill-opacity=".25"/></pattern>
+        </defs>
+        <text x="0" y="68" font-size="12" fill="#6A6656">Gentagelse 1</text>
+        <text x="0" y="178" font-size="12" fill="#6A6656">Gentagelse 2</text>
+        <g font-size="13" font-weight="700" text-anchor="middle">
+          <rect x="96" y="14" width="96" height="96" rx="6" fill="#4B5230"/><rect x="96" y="14" width="96" height="96" rx="6" fill="url(#pi-dots)"/>
+          <text x="144" y="67" fill="#fff">BBF</text>
+          <rect x="204" y="14" width="96" height="96" rx="6" fill="#EDE5CF" stroke="#CFC4A6"/>
+          <text x="252" y="60" fill="#6A6656">Ingen</text><text x="252" y="76" fill="#6A6656">gødning</text>
+          <rect x="312" y="14" width="96" height="96" rx="6" fill="#2E294E"/>
+          <text x="360" y="60" fill="#fff">NPK</text><text x="360" y="76" fill="#fff" font-weight="500" font-size="12">15-15-15</text>
+
+          <rect x="96" y="124" width="96" height="96" rx="6" fill="#2E294E"/>
+          <text x="144" y="170" fill="#fff">NPK</text><text x="144" y="186" fill="#fff" font-weight="500" font-size="12">15-15-15</text>
+          <rect x="204" y="124" width="96" height="96" rx="6" fill="#4B5230"/><rect x="204" y="124" width="96" height="96" rx="6" fill="url(#pi-dots)"/>
+          <text x="252" y="177" fill="#fff">BBF</text>
+          <rect x="312" y="124" width="96" height="96" rx="6" fill="#EDE5CF" stroke="#CFC4A6"/>
+          <text x="360" y="170" fill="#6A6656">Ingen</text><text x="360" y="186" fill="#6A6656">gødning</text>
+        </g>
+        <path d="M96 236 H408" stroke="#6A6656" stroke-width="1"/>
+        <path d="M96 231 V241 M408 231 V241" stroke="#6A6656" stroke-width="1"/>
+        <text x="252" y="249" font-size="11" text-anchor="middle" fill="#6A6656">ca. 30 m</text>
+      </svg>
+      <div class="pi-legend">
+        <span><i style="background:#4B5230"></i>BBF</span>
+        <span><i style="background:#2E294E"></i>NPK 15-15-15</span>
+        <span><i style="background:#EDE5CF"></i>Ingen gødning</span>
+      </div>
+      <p class="pi-caption">Begge gødninger gives som 7 sække pr. hektar, altså 3,5 kg pr. parcel. Rækkefølgen lodtrækkes, og universitetet fastlægger det endelige design. Hos landmænd med træafgrøder måles parcellerne i antal træer.</p>
+    </div>
+  </div>
+
+  <div class="pi-block">
+    <p class="pi-eyebrow">Tidsplan</p>
+    <ol class="pi-time">
+      <li class="now"><time>December 2026</time>Universitetets budget og hensigtserklæring</li>
+      <li><time>Januar–marts 2027</time>Finansiering på plads, landmænd udvalgt, jordprøver før start</li>
+      <li><time>Marts–april 2027</time>Biokul produceres, gødningen blandes og udbringes ved såning</li>
+      <li><time>April–september 2027</time>Vækstsæson med løbende besøg og fotodokumentation</li>
+      <li><time>August–oktober 2027</time>Høst og afsluttende jordprøver</li>
+      <li><time>November–december 2027</time>Dataanalyse og rapport fra universitetet</li>
+    </ol>
+    <p class="pi-note">Tidsplanen afhænger af finansieringen. Er pengene ikke på plads før såningen i 2027, rykker forsøget til den følgende sæson.</p>
+  </div>
+
+  <div class="pi-block">
+    <p class="pi-eyebrow">Hvem gør hvad</p>
+    <div class="pi-roles">
+      <div class="pi-card"><h4>Et nigeriansk universitet</h4><p>Fastlægger forsøgsdesignet, fører tilsyn, analyserer jord og biokul og skriver rapporten. Universitetet må offentliggøre resultaterne frit, uanset hvad de viser.</p></div>
+      <div class="pi-card"><h4>ShenGaia</h4><p>Producerer biokullet i en lille ovn bygget af en lokal smed, blander gødningen, køber den konventionelle gødning og leverer alt til markerne.</p></div>
+      <div class="pi-card"><h4>Landmændene</h4><p>Stiller jord og arbejdskraft til rådighed og registrerer udbringning og høst. De kompenseres, hvis en forsøgsparcel giver mindre end deres sædvanlige praksis.</p></div>
+      <div class="pi-card"><h4>Feraj Ventures</h4><p>Lokal distributør, der hjælper med at finde landmænd og leverer den konventionelle gødning til markedspris.</p></div>
+    </div>
+  </div>
+
+  <!-- BUDGET: skriv beløbet i kroner i data-kr="" (fx data-kr="9000").
+       Tomme poster vises som "Afventer", og summerne regnes ud automatisk. -->
+  <div class="pi-block">
+    <p class="pi-eyebrow">Budget</p>
+    <div class="pi-budget">
+      <div class="pi-card pi-table-wrap">
+        <table id="pi-budget">
+          <thead><tr><th>Post</th><th class="pi-num">Beløb</th></tr></thead>
+          <tbody>
+            <tr class="pi-group"><td colspan="2">Universitetets forsøg</td></tr>
+            <tr><td>Forsøgsledelse, tilsyn og rapport</td><td class="pi-num" data-kr=""></td></tr>
+            <tr><td>Jord- og biokulanalyser<span class="pi-sub">Prøver før og efter sæsonen samt analyse af biokullet</span></td><td class="pi-num" data-kr=""></td></tr>
+
+            <tr class="pi-group"><td colspan="2">Biokul og gødning</td></tr>
+            <tr><td>Pyrolyseovn bygget af en lokal smed</td><td class="pi-num" data-kr=""></td></tr>
+            <tr><td>Biomasse og arbejdskraft til produktionen</td><td class="pi-num" data-kr=""></td></tr>
+            <tr><td>Råvarer til gødningen<span class="pi-sub">Urea, DAP og MOP</span></td><td class="pi-num" data-kr=""></td></tr>
+            <tr><td>Konventionel NPK 15-15-15 til sammenligning</td><td class="pi-num" data-kr=""></td></tr>
+
+            <tr class="pi-group"><td colspan="2">Marken</td></tr>
+            <tr><td>Transport og udbringning</td><td class="pi-num" data-kr=""></td></tr>
+            <tr><td>Kompensation til landmænd<span class="pi-sub">Bruges kun, hvis en forsøgsparcel giver mindre end landmandens sædvanlige praksis</span></td><td class="pi-num" data-kr=""></td></tr>
+
+            <tr class="pi-group"><td colspan="2">Opstart</td></tr>
+            <tr><td>Rejse og ophold for én person fra ShenGaia</td><td class="pi-num" data-kr=""></td></tr>
+
+            <tr class="pi-group"><td colspan="2">Buffer</td></tr>
+            <tr><td>Uforudsete udgifter (15 %)</td><td class="pi-num" id="pi-buffer"></td></tr>
+          </tbody>
+          <tfoot>
+            <tr class="pi-sum"><td>I alt</td><td class="pi-num" id="pi-total"></td></tr>
+          </tfoot>
+        </table>
+        <p class="pi-note" id="pi-missing"></p>
+      </div>
+
+      <div class="pi-card pi-transp">
+        <h4>Gennemsigtighed</h4>
+        <ul>
+          <li>Budgettet opdateres her, efterhånden som tallene kommer på plads, og det står tydeligt, hvilke poster der stadig mangler.</li>
+          <li>Bidragene holdes på en separat konto, adskilt fra ShenGaias øvrige drift.</li>
+          <li>Efter forsøget offentliggør vi et regnskab med de faktiske udgifter pr. post.</li>
+          <li>Alle partnere kan se kvitteringer og fakturaer.</li>
+          <li>Bufferen til uforudsete udgifter bruges kun med en begrundelse i regnskabet.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="pi-block pi-ask">
+    <p class="pi-eyebrow">Sådan kan I være med</p>
+    <h3>Vi søger partnere til at finansiere piloten</h3>
+    <div class="pi-ask-grid">
+      <div>
+        <h4>Pengene går til</h4>
+        <ul>
+          <li>Universitetets forsøgsledelse, analyser og rapport</li>
+          <li>Produktion af biokul og gødning</li>
+          <li>Transport og udbringning</li>
+          <li>Jord- og biokulanalyser</li>
+          <li>Kompensation til landmænd, hvis høsten bliver lavere</li>
+        </ul>
+      </div>
+      <div>
+        <h4>I kan bidrage med</h4>
+        <ul>
+          <li>Et økonomisk bidrag til piloten</li>
+          <li>En hensigtserklæring, som styrker vores fondsansøgninger</li>
+          <li>Faglig sparring på dokumentation og troværdighed</li>
+        </ul>
+      </div>
+      <div>
+        <h4>I får</h4>
+        <ul>
+          <li>Universitetets uafhængige rapport om resultaterne</li>
+          <li>Adgang til dokumentationen fra forsøget, fra biomasse til mark</li>
+          <li>Løbende opdateringer og billeder fra markerne</li>
+          <li>Indflydelse på, hvordan modellen og puljen udformes</li>
+          <li>Førsteret til at købe CO₂-kreditter på markedsvilkår, når produktionen går i gang</li>
+        </ul>
+      </div>
+    </div>
+    <div class="pi-honest">
+      <p><strong>Det er piloten ikke:</strong> Forsøget udsteder ingen CO₂-kreditter. Det skal vise, at gødningen virker, og teste dokumentationen, før vi bygger et anlæg, der kan certificeres.</p>
+    </div>
+    <div class="pi-promises">
+      <div>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M4 4v4h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <p><strong>Pengene tilbage, hvis vi ikke når målet</strong>Har vi ikke rejst det beløb, piloten kræver, inden såningen i 2027, får alle bidragydere deres penge tilbage.</p>
+      </div>
+      <div>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+        <p><strong>Overskud går videre</strong>Er der penge tilbage efter forsøget, doneres de til universitetet og de landmænd, der har deltaget i forsøget.</p>
+      </div>
+    </div>
+    <div class="pi-cta">
+      <a class="pi-btn" href="#vurdering">Giv din vurdering</a>
+      <span>Tager 3-5 minutter og er helt uforpligtende.</span>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  var cells = document.querySelectorAll("#pi-budget td[data-kr]");
+  var sum = 0, missing = 0;
+  function kr(v) { return Math.round(v).toLocaleString("da-DK") + " kr."; }
+  cells.forEach(function (td) {
+    var v = parseFloat(String(td.getAttribute("data-kr")).replace(/\./g, "").replace(",", "."));
+    if (isNaN(v)) { td.innerHTML = '<span class="pi-pending">Afventer</span>'; missing++; }
+    else { td.textContent = kr(v); sum += v; }
+  });
+  var buffer = sum * 0.15;
+  document.getElementById("pi-buffer").innerHTML = sum ? kr(buffer) : '<span class="pi-pending">Afventer</span>';
+  document.getElementById("pi-total").innerHTML = missing === cells.length
+    ? '<span class="pi-pending">Afventer</span>'
+    : kr(sum + buffer) + (missing ? " +" : "");
+  document.getElementById("pi-missing").textContent = missing
+    ? missing + " af " + cells.length + " poster afventer endelige priser" + (missing === cells.length ? "." : ", så totalen er foreløbig.")
+    : "Alle poster er opgjort.";
+})();
+</script>
+</section>
+<script>(function(){
+var st=document.createElement('style');
+st.textContent='html,body{height:auto!important;min-height:0!important;overflow:hidden!important}body{display:flow-root}html.skjul-noter .proto,html.skjul-noter .sm-proto{display:none!important}';
+document.head.appendChild(st);
+document.documentElement.classList.add('skjul-noter');
+function send(){var b=document.body,cs=getComputedStyle(b);parent.postMessage({sg:'hoejde',h:Math.ceil(b.getBoundingClientRect().height+parseFloat(cs.marginTop)+parseFloat(cs.marginBottom))},'*');}
+new ResizeObserver(send).observe(document.body);addEventListener('load',send);send();
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a)return;var id=a.getAttribute('href').slice(1);if(!id||document.getElementById(id))return;e.preventDefault();parent.postMessage({sg:'gaa',id:id},'*');});
+addEventListener('message',function(e){if(e.data&&e.data.sg==='noter'){document.documentElement.classList.toggle('skjul-noter',!e.data.vis);send();}});
+})();</script></body></html>

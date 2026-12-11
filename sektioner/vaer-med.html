@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ShenGaia – Vær med i pilotprojektet</title>
+<style>
+:root{
+  --olive:#4B5230; --palm:#8FA05A; --sage:#C9D1A8; --mahogany:#3C1518;
+  --bg:#F6F1E4; --card:#FFFDF7; --line:#DDD6C2; --ink:#2B2A22; --muted:#6A6656; --groen:#7FA34A;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:"Segoe UI",system-ui,-apple-system,sans-serif;line-height:1.5}
+.sek{max-width:960px;margin:0 auto;padding:56px 20px 64px}
+.eyebrow{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--palm);font-weight:600;text-align:center}
+h2{font-size:30px;color:var(--olive);text-align:center;margin:6px auto 10px;line-height:1.2;max-width:760px}
+.intro{max-width:600px;margin:0 auto 30px;text-align:center;color:var(--muted);font-size:16px}
+
+/* Tre pakker */
+.pakker{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media (max-width:720px){.pakker{grid-template-columns:1fr;max-width:360px;margin:0 auto}}
+.pakke{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:22px 16px 18px;text-align:center;cursor:pointer;font:inherit;color:inherit;transition:transform .2s,box-shadow .2s,border-color .2s}
+.pakke:hover{transform:translateY(-4px);box-shadow:0 8px 22px rgba(75,82,48,.14);border-color:var(--palm)}
+.pakke:focus-visible{outline:3px solid var(--palm);outline-offset:3px}
+.pakke .navn{font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--palm)}
+.pakke .beloeb{font-size:32px;font-weight:800;color:var(--mahogany);line-height:1.15;margin:8px 0 14px}
+.pakke .beloeb small{font-size:16px;font-weight:600}
+.pakke .vaelg{display:inline-block;font-size:14px;font-weight:700;color:var(--olive);border:1.5px solid var(--olive);border-radius:999px;padding:6px 16px;transition:background .2s,color .2s}
+.pakke:hover .vaelg{background:var(--olive);color:#fff}
+.synlig{text-align:center;font-size:14px;color:var(--muted);margin-top:14px}
+
+.tryg{display:flex;gap:12px;align-items:flex-start;background:#EEF1E2;border-radius:12px;padding:14px 18px;margin:26px 0 30px;font-size:15px}
+.tryg svg{flex:none;width:26px;height:26px;margin-top:1px}
+
+.handling{text-align:center}
+.knap{display:inline-flex;align-items:center;gap:10px;background:var(--olive);color:#fff;border:0;cursor:pointer;font:inherit;font-weight:700;font-size:17px;padding:15px 30px;border-radius:999px;box-shadow:0 6px 18px rgba(75,82,48,.25);transition:background .2s,transform .2s}
+.knap:hover{background:#3B4126;transform:translateY(-2px)}
+.knap:focus-visible{outline:3px solid var(--palm);outline-offset:3px}
+.knap svg{width:18px;height:18px}
+
+.stoette{margin:40px auto 0;max-width:720px;border:1.5px dashed #B5AA8C;border-radius:14px;padding:20px 22px;display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.stoette b{color:var(--mahogany);font-size:16px}
+.stoette p{font-size:14.5px;color:var(--muted);max-width:430px;margin-top:2px}
+.knap2{display:inline-block;border:1.5px solid var(--olive);color:var(--olive);background:none;text-decoration:none;font:inherit;font-weight:700;font-size:15px;padding:10px 20px;border-radius:999px;cursor:pointer;transition:background .2s,color .2s;white-space:nowrap}
+.knap2:hover{background:var(--olive);color:#fff}
+.kontakt{text-align:center;margin-top:26px;font-size:14.5px;color:var(--muted)}
+.kontakt a{color:var(--olive);font-weight:600}
+.proto{margin-top:30px;border:1px dashed #C9BFA4;border-radius:10px;padding:10px 14px;font-size:12.5px;color:#8A7E5E}
+.proto b{color:#6F6447}
+
+/* Popup */
+dialog{margin:auto;border:0;border-radius:18px;padding:0;width:min(560px,calc(100% - 24px));max-height:calc(100vh - 24px);background:var(--card);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.3)}
+dialog::backdrop{background:rgba(43,42,34,.55)}
+dialog[open]{animation:ind .25s ease-out}
+@keyframes ind{from{opacity:0;transform:translateY(14px)}}
+.dlg{padding:26px 26px 22px;position:relative}
+.luk{position:absolute;top:12px;right:12px;width:34px;height:34px;border-radius:50%;border:0;background:#EFEBE0;cursor:pointer;font-size:20px;line-height:1;color:var(--ink)}
+.luk:hover{background:#E2DCCB}
+.dlg h3{font-size:22px;color:var(--olive);margin:0 30px 4px 0;line-height:1.25}
+.dlg .sub{font-size:14.5px;color:var(--muted);margin-bottom:18px}
+fieldset{border:0;margin-bottom:16px}
+legend,.lbl{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--olive);margin-bottom:8px;display:block}
+.valg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.valg label{display:flex;align-items:center;gap:8px;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer;font-size:15px;background:#fff;transition:border-color .15s,background .15s}
+.valg label:has(input:checked){border-color:var(--olive);background:#F1F3E6}
+.valg input{accent-color:var(--olive);width:17px;height:17px}
+.valg b{color:var(--mahogany)}
+.eget{margin-top:8px;display:none}
+.eget.vis{display:block}
+.felt{margin-bottom:12px}
+.felt input[type=text],.felt input[type=email],.felt input[type=number]{width:100%;font:inherit;font-size:15px;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+.felt input:focus{outline:none;border-color:var(--olive);box-shadow:0 0 0 3px rgba(143,160,90,.25)}
+.to{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:520px){.to,.valg{grid-template-columns:1fr}}
+.tjek{display:flex;gap:10px;align-items:flex-start;font-size:14px;margin:6px 0 10px}
+.tjek input{accent-color:var(--olive);width:17px;height:17px;margin-top:2px;flex:none}
+.lille{font-size:12.5px;color:var(--muted);margin-bottom:16px}
+.lille a{color:var(--olive)}
+.fejl{color:#9A3A2A;font-size:13px;margin-top:4px;display:none}
+.fejl.vis{display:block}
+.send{width:100%;justify-content:center}
+
+.tak{text-align:center;padding:10px 4px 4px}
+.tak .ikon{width:64px;height:64px;margin:0 auto 12px}
+.tak h3{margin:0 0 6px}
+.tak p{color:var(--ink);margin-bottom:6px}
+.feedback{margin-top:20px;background:#F3EFE3;border-radius:14px;padding:18px}
+.feedback b{display:block;color:var(--mahogany);font-size:16px;margin-bottom:4px}
+.feedback p{font-size:14.5px;color:var(--muted);margin-bottom:14px}
+.feedback .knapper{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.nejtak{background:none;border:0;font:inherit;font-size:14px;color:var(--muted);text-decoration:underline;cursor:pointer;padding:10px}
+</style>
+</head>
+<body>
+<section class="sek" id="vaer-med">
+  <p class="eyebrow">Vær med</p>
+  <h2>Skal I være med til at bygge et robust og ansvarligt fødevaresystem?</h2>
+  <p class="intro">Første skridt er pilotprojektet. Vælg den pakke, der passer til jer, og giv et betinget tilsagn.</p>
+
+  <div class="pakker">
+    <button class="pakke" data-vaerdi="5000"><div class="navn">Partner</div><div class="beloeb">5.000 <small>kr.</small></div><span class="vaelg">Vælg</span></button>
+    <button class="pakke" data-vaerdi="20000"><div class="navn">Pilotpartner</div><div class="beloeb">20.000 <small>kr.</small></div><span class="vaelg">Vælg</span></button>
+    <button class="pakke" data-vaerdi="50000"><div class="navn">Hovedpartner</div><div class="beloeb">50.000 <small>kr.</small></div><span class="vaelg">Vælg</span></button>
+  </div>
+  <p class="synlig">Alle partnere får mulighed for at blive vist med navn og logo på siden. I kan også selv vælge et beløb.</p>
+
+  <div class="tryg">
+    <svg viewBox="0 0 26 26" aria-hidden="true"><path d="M13 2 L22 6 V12 C22 18 18 22 13 24 C8 22 4 18 4 12 V6 Z" fill="#7FA34A"/><path d="M8.5 13 l3 3 6-6.5" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <div><b>I betaler kun, hvis piloten bliver til noget.</b> Beløbet opkræves først i februar 2027, og kun hvis vi når grundmålet for piloten på ca. 70.000 kr. Når vi ikke grundmålet, betaler I ingenting.</div>
+  </div>
+
+  <div class="handling">
+    <button class="knap" id="hovedknap">Bliv en del af pilotprojektet
+      <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9h11M10 4l5 5-5 5" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+  </div>
+
+  <div class="stoette">
+    <div>
+      <b>Ikke klar endnu?</b>
+      <p>Giv en støtteerklæring. Den er gratis og uforpligtende og viser fonde og andre virksomheder, at der er opbakning til piloten.</p>
+    </div>
+    <button class="knap2" id="stoetteknap">Giv en støtteerklæring</button>
+  </div>
+
+  <p class="kontakt">Har I spørgsmål? Skriv til os på <a href="mailto:Kontakt@ShenGaia.dk">Kontakt@ShenGaia.dk</a></p>
+
+  <div class="proto"><b>Note til prototypen:</b> Popupperne sender først svarene, når OPSAETNING i koden er udfyldt med det, Apps Scriptet skriver i loggen. Indtil da vises kun tak-trinnet. Grundmålet på ca. 70.000 kr. skal tjekkes.</div>
+</section>
+
+<!-- Popup med tilsagn -->
+<dialog id="dlg" aria-labelledby="dlg-titel">
+  <div class="dlg">
+    <button class="luk" data-luk aria-label="Luk">×</button>
+
+    <form id="form" novalidate>
+      <h3 id="dlg-titel">Giv et betinget tilsagn</h3>
+      <p class="sub">Vi kontakter jer inden for en uge og sender en bekræftelse.</p>
+
+      <fieldset>
+        <legend>Vælg pakke</legend>
+        <div class="valg">
+          <label><input type="radio" name="pakke" value="5000"> <span><b>Partner</b> · 5.000 kr.</span></label>
+          <label><input type="radio" name="pakke" value="20000"> <span><b>Pilotpartner</b> · 20.000 kr.</span></label>
+          <label><input type="radio" name="pakke" value="50000"> <span><b>Hovedpartner</b> · 50.000 kr.</span></label>
+          <label><input type="radio" name="pakke" value="eget"> <span><b>Eget beløb</b></span></label>
+        </div>
+        <div class="eget felt" id="eget">
+          <label class="lbl" for="beloeb">Beløb i kr.</label>
+          <input type="number" id="beloeb" min="1" step="1" inputmode="numeric" placeholder="Fx 2500">
+        </div>
+        <p class="fejl" id="fejl-pakke">Vælg en pakke, eller skriv et beløb.</p>
+      </fieldset>
+
+      <div class="to">
+        <div class="felt"><label class="lbl" for="virk">Virksomhed</label><input type="text" id="virk" autocomplete="organization" required></div>
+        <div class="felt"><label class="lbl" for="navn">Kontaktperson</label><input type="text" id="navn" autocomplete="name" required></div>
+      </div>
+      <div class="felt"><label class="lbl" for="mail">Mail</label><input type="email" id="mail" autocomplete="email" required></div>
+      <p class="fejl" id="fejl-felter">Udfyld virksomhed, kontaktperson og en gyldig mail.</p>
+
+      <label class="tjek"><input type="checkbox" id="vis"> <span>Vi vil gerne have mulighed for at blive vist som partner på siden.</span></label>
+      <label class="tjek"><input type="checkbox" id="bekraeft"> <span>Vi giver et betinget tilsagn. Beløbet opkræves først i februar 2027, og kun hvis ShenGaia når grundmålet for piloten.</span></label>
+      <p class="fejl" id="fejl-bekraeft">Sæt flueben for at bekræfte tilsagnet.</p>
+
+      <p class="lille">Vi bruger kun oplysningerne til at kontakte jer om pilotprojektet. <a href="https://kaspershengaia.github.io/ShenGaia-Prototype/#privatliv" target="_blank" rel="noopener">Læs, hvordan vi behandler jeres oplysninger</a>.</p>
+      <button class="knap send" type="submit">Send tilsagn</button>
+      <p class="fejl send-fejl">Det lykkedes ikke at sende. Prøv igen, eller skriv til Kontakt@ShenGaia.dk.</p>
+    </form>
+
+    <div class="tak" id="tak" hidden>
+      <svg class="ikon" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#7FA34A"/><path d="M19 33 l9 9 17-19" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <h3>Tak for jeres tilsagn</h3>
+      <p id="tak-tekst"></p>
+      <p style="font-size:14px;color:var(--muted)">Vi kontakter jer inden for en uge. Jeres tilsagn tæller også som en støtteerklæring.</p>
+
+      <div class="feedback">
+        <b>Har I 3 minutter mere?</b>
+        <p>Fortæl os, hvad I synes om siden. Spørgeskemaet handler kun om jeres oplevelse af oplægget og har intet med jeres tilsagn at gøre.</p>
+        <div class="knapper">
+          <!-- TJEK: skift href til linket "Giv feedback efter et tilsagn" fra Apps Scriptet -->
+          <a class="knap2" id="fb-tilsagn" href="#feedback-tilsagn" target="_blank" rel="noopener">Giv feedback</a>
+          <button class="nejtak" data-luk>Nej tak, luk</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<!-- Popup med støtteerklæring -->
+<dialog id="dlg2" aria-labelledby="dlg2-titel">
+  <div class="dlg">
+    <button class="luk" data-luk aria-label="Luk">×</button>
+
+    <form id="form2" novalidate>
+      <h3 id="dlg2-titel">Giv en støtteerklæring</h3>
+      <p class="sub">Den er gratis og uforpligtende og viser fonde og andre virksomheder, at der er opbakning til piloten.</p>
+
+      <div class="felt"><label class="lbl" for="s-virk">Virksomhedens navn</label><input type="text" id="s-virk" autocomplete="organization" required></div>
+      <p class="fejl" id="s-fejl-virk">Skriv virksomhedens navn.</p>
+
+      <label class="tjek"><input type="checkbox" id="s-kontakt"> <span>I må gerne kontakte os på et senere tidspunkt.</span></label>
+      <div class="eget" id="s-kontaktfelter">
+        <div class="to">
+          <div class="felt"><label class="lbl" for="s-navn">Kontaktperson</label><input type="text" id="s-navn" autocomplete="name"></div>
+          <div class="felt"><label class="lbl" for="s-mail">Mail</label><input type="email" id="s-mail" autocomplete="email"></div>
+        </div>
+        <p class="fejl" id="s-fejl-mail">Skriv en gyldig mail, så vi kan kontakte jer.</p>
+      </div>
+
+      <p class="lille">Vi bruger kun oplysningerne til at vise opbakningen til piloten og, hvis I har sagt ja, til at kontakte jer. <a href="https://kaspershengaia.github.io/ShenGaia-Prototype/#privatliv" target="_blank" rel="noopener">Læs, hvordan vi behandler jeres oplysninger</a>.</p>
+      <button class="knap send" type="submit">Send støtteerklæring</button>
+      <p class="fejl send-fejl">Det lykkedes ikke at sende. Prøv igen, eller skriv til Kontakt@ShenGaia.dk.</p>
+    </form>
+
+    <div class="tak" id="tak2" hidden>
+      <svg class="ikon" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#7FA34A"/><path d="M19 33 l9 9 17-19" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <h3>Tak for jeres støtte</h3>
+      <p id="tak2-tekst"></p>
+
+      <div class="feedback">
+        <b>Har I 3 minutter mere?</b>
+        <p>Fortæl os, hvad I synes om siden. Spørgeskemaet handler kun om jeres oplevelse af oplægget.</p>
+        <div class="knapper">
+          <!-- TJEK: skift href til linket "Giv feedback efter en støtteerklæring" fra Apps Scriptet -->
+          <a class="knap2" id="fb-stoette" href="#feedback-stoette" target="_blank" rel="noopener">Giv feedback</a>
+          <button class="nejtak" data-luk>Nej tak, luk</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<script>
+// ===================================================================================
+// OPSÆTNING: Erstat hele denne blok med den, "ShenGaia popup-formularer - Apps Script"
+// skriver i loggen. Indsæt også de to feedback-links fra spørgeskemaet v0.5.
+// Så længe url er tom, sendes intet. Popupperne viser bare tak-trinnet (prototype).
+// ===================================================================================
+const OPSAETNING = {
+  tilsagn: { url: "", felter: {} },
+  stoette: { url: "", felter: {} },
+  feedbackEfterTilsagn: "",
+  feedbackEfterStoette: ""
+};
+
+(function(){
+  // Sender svarene til Google-formularen. Google svarer ikke tilbage til siden (no-cors),
+  // så vi kan kun se, om forbindelsen fejlede, ikke om svaret blev gemt.
+  async function send(cfg, data){
+    if(!cfg || !cfg.url) return;   // prototype: ingen formular endnu
+    const body=new URLSearchParams();
+    Object.keys(data).forEach(k=>{ if(cfg.felter[k]) body.append(cfg.felter[k], data[k]); });
+    await fetch(cfg.url,{method:'POST',mode:'no-cors',body});
+  }
+  async function medSending(knap, cfg, data, efter){
+    const fejl=knap.parentElement.querySelector('.send-fejl');
+    const tekst=knap.textContent;
+    knap.disabled=true; knap.textContent='Sender …'; fejl.classList.remove('vis');
+    try { await send(cfg, data); efter(); }
+    catch(e){ fejl.classList.add('vis'); }
+    finally { knap.disabled=false; knap.textContent=tekst; }
+  }
+  // Feedback-links
+  if(OPSAETNING.feedbackEfterTilsagn) document.getElementById('fb-tilsagn').href=OPSAETNING.feedbackEfterTilsagn;
+  if(OPSAETNING.feedbackEfterStoette) document.getElementById('fb-stoette').href=OPSAETNING.feedbackEfterStoette;
+
+  const dlg=document.getElementById('dlg'), form=document.getElementById('form'), tak=document.getElementById('tak');
+  const eget=document.getElementById('eget'), beloeb=document.getElementById('beloeb');
+  const radios=[...form.querySelectorAll('input[name=pakke]')];
+  const navne={5000:'Partner',20000:'Pilotpartner',50000:'Hovedpartner'};
+  const kr=n=>Number(n).toLocaleString('da-DK')+' kr.';
+
+  function aabn(vaerdi){
+    form.reset(); form.hidden=false; tak.hidden=true;
+    document.querySelectorAll('.fejl').forEach(f=>f.classList.remove('vis'));
+    radios.forEach(r=>r.checked=(r.value===vaerdi));
+    eget.classList.toggle('vis',vaerdi==='eget');
+    dlg.showModal();
+  }
+  document.querySelectorAll('.pakke').forEach(p=>p.addEventListener('click',()=>aabn(p.dataset.vaerdi)));
+  document.getElementById('hovedknap').addEventListener('click',()=>aabn(null));
+  radios.forEach(r=>r.addEventListener('change',()=>{
+    eget.classList.toggle('vis',r.value==='eget'&&r.checked);
+    if(r.value==='eget'&&r.checked) beloeb.focus();
+  }));
+
+  // Luk-knapper og klik uden for boksen lukker begge popups
+  document.querySelectorAll('dialog').forEach(d=>{
+    d.querySelectorAll('[data-luk]').forEach(b=>b.addEventListener('click',()=>d.close()));
+    d.addEventListener('click',e=>{ if(e.target===d) d.close(); });
+  });
+
+  // ---------- Støtteerklæring ----------
+  const dlg2=document.getElementById('dlg2'), form2=document.getElementById('form2'), tak2=document.getElementById('tak2');
+  const sKontakt=document.getElementById('s-kontakt'), sFelter=document.getElementById('s-kontaktfelter');
+  document.getElementById('stoetteknap').addEventListener('click',()=>{
+    form2.reset(); form2.hidden=false; tak2.hidden=true; sFelter.classList.remove('vis');
+    dlg2.querySelectorAll('.fejl').forEach(f=>f.classList.remove('vis'));
+    dlg2.showModal();
+  });
+  sKontakt.addEventListener('change',()=>{
+    sFelter.classList.toggle('vis',sKontakt.checked);
+    if(sKontakt.checked) document.getElementById('s-navn').focus();
+  });
+  form2.addEventListener('submit',e=>{
+    e.preventDefault();
+    const virk=document.getElementById('s-virk'), sMail=document.getElementById('s-mail');
+    const okVirk=!!virk.value.trim();
+    const okMail=!sKontakt.checked || (sMail.value.trim() && sMail.checkValidity());
+    document.getElementById('s-fejl-virk').classList.toggle('vis',!okVirk);
+    document.getElementById('s-fejl-mail').classList.toggle('vis',!okMail);
+    if(!(okVirk&&okMail)) return;
+    const data={
+      virksomhed: virk.value.trim(),
+      kontakt: sKontakt.checked ? 'Ja' : 'Nej',
+      kontaktperson: sKontakt.checked ? document.getElementById('s-navn').value.trim() : '',
+      mail: sKontakt.checked ? sMail.value.trim() : ''
+    };
+    medSending(form2.querySelector('.send'), OPSAETNING.stoette, data, ()=>{
+      document.getElementById('tak2-tekst').textContent=data.virksomhed+' bakker nu op om pilotprojektet.'
+        + (sKontakt.checked ? ' Vi kontakter jer på et senere tidspunkt.' : '');
+      form2.hidden=true; tak2.hidden=false;
+    });
+  });
+
+  form.addEventListener('submit',e=>{
+    e.preventDefault();
+    const valgt=radios.find(r=>r.checked);
+    const okPakke=valgt && (valgt.value!=='eget' || Number(beloeb.value)>0);
+    const virk=document.getElementById('virk'), navn=document.getElementById('navn'), mail=document.getElementById('mail');
+    const okFelter=virk.value.trim() && navn.value.trim() && mail.checkValidity() && mail.value.trim();
+    const okBekraeft=document.getElementById('bekraeft').checked;
+    document.getElementById('fejl-pakke').classList.toggle('vis',!okPakke);
+    document.getElementById('fejl-felter').classList.toggle('vis',!okFelter);
+    document.getElementById('fejl-bekraeft').classList.toggle('vis',!okBekraeft);
+    if(!(okPakke&&okFelter&&okBekraeft)) return;
+
+    const eget_=valgt.value==='eget';
+    const data={
+      pakke: eget_ ? 'Eget beløb' : navne[valgt.value],
+      beloeb: eget_ ? String(Math.round(Number(beloeb.value))) : valgt.value,
+      virksomhed: virk.value.trim(),
+      kontaktperson: navn.value.trim(),
+      mail: mail.value.trim(),
+      vis: document.getElementById('vis').checked ? 'Ja' : 'Nej',
+      bekraeftet: 'Ja'
+    };
+    medSending(form.querySelector('.send'), OPSAETNING.tilsagn, data, ()=>{
+      document.getElementById('tak-tekst').textContent = eget_
+        ? data.virksomhed+' har givet et betinget tilsagn på '+kr(data.beloeb)
+        : data.virksomhed+' har givet et betinget tilsagn som '+data.pakke+' på '+kr(data.beloeb);
+      form.hidden=true; tak.hidden=false;
+    });
+  });
+})();
+</script>
+<script>(function(){
+var st=document.createElement('style');
+st.textContent='html,body{height:auto!important;min-height:0!important;overflow:hidden!important}body{display:flow-root}html.skjul-noter .proto,html.skjul-noter .sm-proto{display:none!important}';
+document.head.appendChild(st);
+document.documentElement.classList.add('skjul-noter');
+function send(){var b=document.body,cs=getComputedStyle(b);parent.postMessage({sg:'hoejde',h:Math.ceil(b.getBoundingClientRect().height+parseFloat(cs.marginTop)+parseFloat(cs.marginBottom))},'*');}
+new ResizeObserver(send).observe(document.body);addEventListener('load',send);send();
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a)return;var id=a.getAttribute('href').slice(1);if(!id||document.getElementById(id))return;e.preventDefault();parent.postMessage({sg:'gaa',id:id},'*');});
+addEventListener('message',function(e){if(e.data&&e.data.sg==='noter'){document.documentElement.classList.toggle('skjul-noter',!e.data.vis);send();}});
+})();</script></body>
+</html>

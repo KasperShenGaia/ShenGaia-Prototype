@@ -1,0 +1,446 @@
+<!doctype html>
+<html lang="da"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ShenGaia · Samarbejdsmodellen (udkast)</title>
+<style>
+:root{--olive:#4B5230;--palm:#8FA05A;--sage:#B7C285;--mahogany:#3C1518;--indigo:#2E294E;--bg:#F6F1E4;--card:#FFFDF7;--line:#DDD6C2;--ink:#2B2A22;--muted:#6A6656;--radius:12px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",system-ui,Arial,sans-serif}
+.wrap{max-width:1180px;margin:0 auto;padding:48px 24px}
+h2{color:var(--olive);font-size:2rem;margin:0 0 8px}
+.lead{color:var(--muted);max-width:760px;margin:0 0 24px;line-height:1.5}
+
+.sm{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px}
+.sm-top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 20px;align-items:center;margin:2px 4px 6px}
+.sm-legend{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px 20px;font-size:.9rem}
+.sm-legend li{display:flex;align-items:center;gap:7px}
+.sm-legend i{width:12px;height:12px;border-radius:3px;display:inline-block}
+.sm-toggle{font-size:.9rem;display:flex;align-items:center;gap:7px;cursor:pointer;color:var(--ink)}
+.sm svg{display:block;width:100%;height:auto}
+.sm svg text{font-family:"Segoe UI",system-ui,Arial,sans-serif}
+
+/* Eger: støtten peger ind mod ShenGaia og værdikæden */
+.sm-eger{stroke:#B9B29C;stroke-width:1.6;fill:none;stroke-dasharray:6 6;animation:sm-flyd 2.4s linear infinite}
+@keyframes sm-flyd{to{stroke-dashoffset:-24}}
+.sm-eger.aktiv{stroke:var(--ink);stroke-width:2.4}
+@media (prefers-reduced-motion:reduce){.sm-eger{animation:none}}
+
+/* Pile mellem aktørerne: næsten usynlige, indtil man klikker på en aktør */
+.sm-rel{stroke:#CFC8B3;stroke-width:1;fill:none;opacity:.22;transition:opacity .25s,stroke .25s,stroke-width .25s}
+.sm-rel.aktiv{stroke:#2B2A22;stroke-width:2.2;opacity:1}
+.sm-rel-txt{font-size:12px;font-weight:600;fill:#2B2A22;opacity:0;transition:opacity .25s;paint-order:stroke;stroke:#FFFDF7;stroke-width:4px;stroke-linejoin:round}
+.sm-rel-txt.aktiv{opacity:1}
+.skjul-rel #sm-rel,.skjul-rel #sm-rel-tekst{display:none}
+
+.sm-node{cursor:pointer;outline:none}
+.sm-node rect{transition:filter .15s,stroke-width .15s}
+.sm-node:hover rect,.sm-node:focus-visible rect{filter:brightness(.95);stroke-width:2.6}
+.sm-node.valgt rect{stroke-width:3.6;filter:brightness(.9)}
+.sm-center{cursor:pointer;outline:none}
+.sm-center:hover circle,.sm-center:focus-visible circle{stroke:#B7C285;stroke-width:4}
+.sm-center.valgt circle{stroke:#7FA34A;stroke-width:6}
+
+/* Infoboks (samme opbygning som i værdikæden) */
+.sm-panel{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s ease}
+.sm-panel.open{grid-template-rows:1fr}
+.sm-panel > div{overflow:hidden}
+.sm-box{margin:14px 6px 4px;padding:16px 20px;border-radius:var(--radius);border:1px solid var(--line)}
+.sm-trin{font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.sm-box h4{margin:4px 0 8px;font-size:1.3rem}
+.sm-hvem{margin:0 0 10px;line-height:1.5}
+.sm-stoetter{margin:0 0 14px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:.85rem;color:var(--muted)}
+.sm-chip{background:#fff;border:1px solid var(--line);border-radius:99px;padding:3px 10px;color:var(--ink);font-weight:600}
+.sm-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:10px}
+.sm-kort{background:#fff;border-radius:10px;padding:12px 16px;border-left:5px solid var(--muted)}
+.sm-kort-titel{font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;font-weight:700;color:var(--muted)}
+.sm-kort ul{margin:6px 0 0;padding-left:20px;line-height:1.5}
+.sm-kort li{margin:2px 0}
+.sm-kort li.under{list-style:none;margin-left:6px;color:var(--muted);position:relative;padding-left:22px}
+.sm-kort li.under::before{content:"↳";position:absolute;left:0;top:0}
+.sm-luk{font:inherit;font-size:.85rem;background:none;border:0;color:var(--muted);cursor:pointer;text-decoration:underline;padding:0}
+.sm-hint{margin:10px 6px 2px;font-size:.85rem;color:var(--muted)}
+@media (max-width:760px){.sm-grid{grid-template-columns:1fr}}
+
+/* Åben plads: Din virksomhed? */
+.sm-node.aaben rect{stroke-dasharray:7 5}
+.sm-node.aaben:hover rect,.sm-node.aaben:focus-visible rect{fill:#F4F1E6}
+
+/* Om os: folder ud under modtaget og bidraget, når man klikker på midten */
+.sm-omos{margin:4px 0 12px;padding-top:14px;border-top:1px solid #E2D3D3}
+.sm-omos[hidden],.sm-stoetter[hidden]{display:none}
+.sm-omos-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:stretch}
+@media (max-width:760px){.sm-omos-grid{grid-template-columns:1fr}}
+.sm-tekstboks{background:#fff;border-radius:10px;padding:12px 16px;border-left:5px solid var(--mahogany)}
+.sm-tekstboks p{margin:8px 0 0;line-height:1.55}
+
+/* Teamet: Danmark-klammen over kortene (Kasper og Adam), Nigeria-klammen under (Adam, Jones og Fortune) */
+.sm-team{--dk:#4A78B5;--ng:#F0A050;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:12px;row-gap:10px;margin-top:30px}
+.sm-klamme{position:relative;height:20px;margin:0 10px}
+.sm-klamme span{position:absolute;left:50%;transform:translateX(-50%);background:#F3E9E9;padding:0 10px;font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
+.k-dk{grid-column:1/3;grid-row:1;border:2.5px solid var(--dk);border-bottom:0;border-radius:10px 10px 0 0}
+.k-dk span{top:-11px;color:var(--dk)}
+.k-ng{grid-column:2/5;grid-row:3;border:2.5px solid var(--ng);border-top:0;border-radius:0 0 10px 10px}
+.k-ng span{bottom:-11px;color:#C87A2E}
+.sm-person{grid-row:2;background:#fff;border-radius:12px;padding:14px 12px;text-align:center;--farve:var(--dk)}
+.sm-person.dk{border-top:4px solid var(--dk)}
+.sm-person.ng{border-bottom:4px solid var(--ng);--farve:var(--ng)}
+.sm-person.begge{border-top:4px solid var(--dk);border-bottom:4px solid var(--ng)}
+.sm-foto{width:78px;height:78px;border-radius:50%;margin:0 auto 8px;background:#EFEBE0;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:700;color:var(--olive);border:3px solid var(--farve);box-shadow:0 2px 6px rgba(0,0,0,.08)}
+.sm-person.begge .sm-foto{border-color:transparent;background:linear-gradient(#EFEBE0,#EFEBE0) padding-box,linear-gradient(90deg,var(--dk) 50%,var(--ng) 50%) border-box}
+.sm-person b{display:block;color:var(--mahogany);font-size:.95rem;line-height:1.3}
+.sm-titel{display:block;font-size:.78rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin-top:3px}
+.sm-person ul{text-align:left;font-size:.84rem;line-height:1.4;margin:10px 0 0;padding-left:16px}
+.sm-person li{margin:3px 0}
+.sm-flag{display:none;gap:4px;justify-content:center;margin-top:6px}
+.sm-flag i{font-style:normal;font-size:.7rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:1px 7px;border-radius:99px;color:#fff}
+.sm-flag .f-dk{background:var(--dk)} .sm-flag .f-ng{background:#D88A3C}
+/* Mobil: to kolonner uden klammer. Landene står som små mærker på kortene i stedet. */
+@media (max-width:760px){
+  .sm-team{grid-template-columns:minmax(0,1fr) minmax(0,1fr);row-gap:12px;column-gap:10px}
+  .sm-person{padding:12px 8px}
+  .sm-person ul{hyphens:auto;overflow-wrap:anywhere;padding-left:14px}
+  .sm-flag{flex-wrap:wrap}
+  .sm-klamme{display:none}
+  .sm-person{grid-row:auto}
+  .sm-flag{display:flex}
+}
+.sm-proto{font-size:.78rem;color:#8A7E5E;margin:10px 0 0}
+</style></head><body>
+
+<section id="samarbejde">
+<div class="wrap">
+  <h2>Samarbejdsmodellen</h2>
+  <p class="lead">Værdikæden viser, hvem værdien skabes og deles imellem. Rundt om den står de aktører, der kan styrke den med viden, rammer, troværdighed, kapital og opbakning. Klik på en aktør for at se, hvad de bidrager med, og hvad de får igen. Klik på midten for at læse om os.</p>
+
+  <div class="sm">
+    <div class="sm-top">
+      <ul class="sm-legend" id="sm-legend" aria-label="Forklaring"></ul>
+      <label class="sm-toggle"><input type="checkbox" id="sm-skjul-rel"> Fjern relationer mellem aktører</label>
+    </div>
+
+    <svg id="sm-svg" viewBox="0 0 1000 600" role="img" aria-label="Samarbejdsmodel: otte aktører og en åben plads omkring ShenGaia">
+      <defs>
+        <marker id="sm-pil" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#9C8F70"/></marker>
+        <marker id="sm-pil-svag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#CFC8B3"/></marker>
+        <marker id="sm-pil-aktiv" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2B2A22"/></marker>
+      </defs>
+      <g id="sm-eger"></g>
+      <g id="sm-rel"></g>
+      <g id="sm-center" class="sm-center" role="button" tabindex="0" aria-label="Om os: ShenGaia">
+        <circle cx="500" cy="300" r="74" fill="#3C1518"/>
+        <text x="500" y="298" text-anchor="middle" font-size="22" font-weight="700" fill="#fff">Om os</text>
+        <text x="500" y="321" text-anchor="middle" font-size="14" fill="#E8DCDC">ShenGaia</text>
+      </g>
+      <g id="sm-noder" text-anchor="middle"></g>
+      <g id="sm-rel-tekst"></g>
+    </svg>
+
+    <p class="sm-hint" id="sm-hint">Klik på en aktør for at se mere.</p>
+
+    <div class="sm-panel" id="sm-panel" aria-hidden="true">
+      <div>
+        <div class="sm-box" id="sm-box">
+          <span class="sm-trin"></span>
+          <h4></h4>
+          <p class="sm-hvem"></p>
+          <div class="sm-stoetter"></div>
+          <div class="sm-grid">
+            <div class="sm-kort sm-modtaget"><span class="sm-kort-titel">Værdi modtaget</span><ul></ul></div>
+            <div class="sm-kort sm-bidraget"><span class="sm-kort-titel">Bidraget værdi</span><ul></ul></div>
+          </div>
+          <div class="sm-omos" id="sm-omos" hidden>
+            <div class="sm-omos-grid">
+              <div class="sm-tekstboks"><span class="sm-kort-titel">Vores historie</span>
+                <p>Kontrasten mellem Danmark og Nigeria gjorde, at Adam altid har haft en drøm om at hjælpe mennesker i Nigeria. Sammen med ønsket om at gøre noget godt for klimaet blev ShenGaia skabt, men det var hårdt arbejde alene. Adam mødte Kasper på uddannelsen i innovation og entreprenørskab, og sammen har de bygget ShenGaia op til det, det er i dag.</p>
+                <p>Vi har nået meget, men nu er vi kommet så langt, som vi kan på egen hånd. Derfor leder vi efter individer, virksomheder og organisationer, der kan se en værdi i at være en del af drømmen om at gøre verden til et bedre sted. Sammen kan vi skabe en kæmpe forskel for rigtig mange mennesker.</p>
+              </div>
+              <div class="sm-tekstboks"><span class="sm-kort-titel">Vores motivation</span>
+                <p>Alle i ShenGaia brænder for at gøre en mærkbar forskel i andre menneskers liv. Vi vil vise verden, at det er muligt at skabe en solid, selvskalerende virksomhed, hvis mål er at skabe positiv forandring for mennesker, miljø og klima.</p>
+                <p>Ved at nytænke forretningsmodeller, der har mennesker som målet frem for midlet, tror vi på, at fremtiden ser lysere ud, end vi kan forestille os.</p>
+              </div>
+            </div>
+
+            <!-- Danmark-klammen står over kortene, Nigeria-klammen under. Adam står i begge. -->
+            <div class="sm-team" aria-label="Teamet">
+              <div class="sm-klamme k-dk"><span>Danmark</span></div>
+              <div class="sm-person dk"><div class="sm-foto" aria-hidden="true">KBA</div><b>Kasper Bjørnstrup Andersen</b><span class="sm-titel">COO · Danmark</span>
+                <span class="sm-flag"><i class="f-dk">Danmark</i></span>
+                <ul><li>Uddannet datamatiker</li><li>PB i innovation og entreprenørskab (afsluttes januar 2027)</li></ul></div>
+              <div class="sm-person begge"><div class="sm-foto" aria-hidden="true">AN</div><b>Adam Nwokedi</b><span class="sm-titel">CEO · Stifter</span>
+                <span class="sm-flag"><i class="f-dk">Danmark</i><i class="f-ng">Nigeria</i></span>
+                <ul><li>Uddannet finansøkonom</li><li>PB i innovation og entreprenørskab (afsluttes januar 2027)</li><li>Selvstændig i Nigeria i over 3 år</li></ul></div>
+              <div class="sm-person ng"><div class="sm-foto" aria-hidden="true">JN</div><b>Jones Nwokedi</b><span class="sm-titel">CCO · Nigeria</span>
+                <span class="sm-flag"><i class="f-ng">Nigeria</i></span>
+                <ul><li>Netværk blandt producenter og myndigheder i Delta State</li><li>Erfaring med fremstillingsanlæg</li><li>Selvstændig i Nigeria i over 30 år</li></ul></div>
+              <div class="sm-person ng"><div class="sm-foto" aria-hidden="true">FO</div><b>Fortune Ozue</b><span class="sm-titel">COO · Nigeria</span>
+                <span class="sm-flag"><i class="f-ng">Nigeria</i></span>
+                <ul><li>Erfaring med tøjfremstilling og salg</li><li>Selvstændig i Nigeria i over 10 år</li></ul></div>
+              <div class="sm-klamme k-ng"><span>Nigeria</span></div>
+            </div>
+            <p class="sm-proto">Note til prototypen: Initialerne erstattes af fotos. Partnere vises kun med navn, hvis de har sagt ja.</p>
+          </div>
+          <button type="button" class="sm-luk" id="sm-luk">Luk</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<script>
+{
+  const NS = "http://www.w3.org/2000/svg";
+  const C = { x: 500, y: 300 }, RX = 380, RY = 225, W = 172, H = 58;
+
+  // Grupper (farverne er neutrale, så de ikke blandes med værdikædens blå, orange og grøn)
+  const GRUPPER = {
+    viden:   { navn: "Viden og kompetencer",   fyld: "#E6E9D6", streg: "#4B5230" },
+    rammer:  { navn: "Rammer og legitimitet",  fyld: "#E4E2EC", streg: "#2E294E" },
+    kapital: { navn: "Kapital",                fyld: "#EFE3D3", streg: "#8A5A2B" },
+    stemme:  { navn: "Opbakning og synlighed", fyld: "#F1E1E7", streg: "#8E4A63" }
+  };
+  // Den åbne plads står ikke i forklaringen
+  const AABEN = { navn: "Åben plads", fyld: "#FFFDF7", streg: "#9C8F70" };
+
+  // Aktørerne. bidraget = jeres egne punkter. modtaget og hvem = udkast, rettet sammen med jer.
+  const AKT = [
+    { id: "raad", navn: ["Rådgivning"], gruppe: "viden",
+      hvem: "Ecologistics Integrated Services i Nigeria og FutureComm i Danmark.",
+      stoetter: ["Hele værdikæden"],
+      bidraget: ["Kompetencer", "Netværk", "Indsigt i markeder og lokale forhold"],
+      modtaget: ["Et konkret projekt at bruge deres viden på", "Synlighed som partner"] },
+    { id: "uni", navn: ["Universitet"], gruppe: "viden",
+      hvem: "Dennis Osadebay University (DOU) i Asaba.",
+      stoetter: ["Kredsløbet", "Landmænd"],
+      bidraget: ["Legitimitet og troværdighed", { under: "Et uafhængigt feltforsøg" }],
+      modtaget: ["Et finansieret feltforsøg", "Data til forskning og publikationer", "Samarbejde med danske partnere",
+        "Synlighed gennem medierne"] },
+    { id: "cert", navn: ["Certificering"], gruppe: "rammer",
+      hvem: "Fx Puro.earth eller Rainbow Standard.",
+      stoetter: ["Den danske kæde"],
+      bidraget: ["Legitimitet", "Markedsadgang", { under: "Kreditter, som virksomheder kan købe" }],
+      modtaget: ["Betaling for certificering", "Erfaring med en ny type projekt"] },
+    { id: "pol", navn: ["Politik"], gruppe: "rammer",
+      hvem: "Myndigheder i Delta State og Nigeria samt danske og europæiske regler.",
+      stoetter: ["Kredsløbet", "Den nigerianske kæde"],
+      bidraget: ["Regler og lovgivning", "Godkendelser"],
+      modtaget: ["Lokale arbejdspladser og investeringer", "Erfaring med CO₂-fjernelse",
+        "Bedre meningsmålinger, når de bakker op om gavnlige projekter"] },
+    { id: "inv", navn: ["Investorer", "og fonde"], gruppe: "kapital",
+      hvem: "Fx Innovationsfonden og investorer med fokus på klima og impact.",
+      stoetter: ["ShenGaia"],
+      bidraget: ["Kapital", "Netværk", "Kompetencer"],
+      modtaget: ["Afkast eller dokumenteret effekt", "Et projekt med målbar klimaeffekt"] },
+    { id: "ngo", navn: ["NGO"], gruppe: "stemme",
+      hvem: "Organisationer, der arbejder med landbrug, klima eller udvikling.",
+      stoetter: ["Landmænd", "Den nigerianske kæde"],
+      bidraget: ["Ressourcer og kompetencer", "Netværk", "Indflydelse"],
+      modtaget: ["Et projekt, der støtter deres mission", "Dokumentation af effekten",
+        { under: "Klimaeffekt" }, { under: "Samfundseffekt" }, { under: "Effekten for landmændene" }] },
+    { id: "med", navn: ["Medier"], gruppe: "stemme",
+      hvem: "Fag- og nyhedsmedier i Danmark og Nigeria.",
+      stoetter: ["Begge kæder"],
+      bidraget: ["Indflydelse på dagsordenen", "Synlighed og rækkevidde"],
+      modtaget: ["En historie med en dansk-nigeriansk vinkel", "Adgang til data og billeder fra marken"] },
+    { id: "glob", navn: ["Global", "befolkning"], gruppe: "stemme",
+      hvem: "Alle, der påvirkes af klimaforandringer, og som følger med i projektet.",
+      stoetter: ["Den danske kæde"],
+      bidraget: ["Proof of concept", { under: "Et signal om, at budskabet bliver forstået" },
+        "Opbakning og støtteerklæringer", "Omdømme og word of mouth"],
+      modtaget: ["Åbenhed om, hvad projektet gør", "CO₂, der fjernes fra atmosfæren",
+        "Forbedrede og mere bæredygtige fødevaresystemer", "Bekæmpelse af fattigdom og sult"] },
+    { id: "din", navn: ["Din", "virksomhed?"], gruppe: "aaben",
+      hvem: "Der er plads til flere partnere i pilotprojektet.",
+      stoetter: ["Pilotprojektet"],
+      bidraget: ["Et bidrag til pilotprojektet", "Jeres viden og netværk"],
+      modtaget: ["Synlighed som partner", "Adgang til dokumentationen", "Mulighed for at præge projektet fra starten"] }
+  ];
+  const gruppe = a => a.gruppe === "aaben" ? AABEN : GRUPPER[a.gruppe];
+
+  // Pile mellem aktørerne: fra = den, der giver værdien. til = den, der får den.
+  const REL = [
+    { fra: "uni",  til: "cert", tekst: "data" },
+    { fra: "pol",  til: "cert", tekst: "rammer" },
+    { fra: "uni",  til: "inv",  tekst: "troværdighed" },
+    { fra: "raad", til: "inv",  tekst: "netværk" },
+    { fra: "raad", til: "ngo",  tekst: "netværk", min: 105 },      // mindre bue over ShenGaia
+    { fra: "raad", til: "pol",  tekst: "netværk og indflydelse" },
+    { fra: "raad", til: "med",  tekst: "netværk", t: 0.72 },       // tekst tættere på Medier
+    { fra: "med",  til: "uni",  tekst: "synlighed" },
+    { fra: "med",  til: "glob", tekst: "indflydelse" },
+    { fra: "med",  til: "inv",  tekst: "troværdighed" },
+    { fra: "med",  til: "pol",  tekst: "indflydelse" },
+    { fra: "ngo",  til: "pol",  tekst: "indflydelse" },
+    { fra: "glob", til: "pol",  tekst: "indflydelse", t: 0.3 }     // tekst tættere på Global befolkning
+  ];
+
+  const svg = document.getElementById("sm-svg");
+  const gEger = document.getElementById("sm-eger");
+  const gRel = document.getElementById("sm-rel");
+  const gRelTekst = document.getElementById("sm-rel-tekst");
+  const gNoder = document.getElementById("sm-noder");
+  const el = (n, a, p) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; };
+
+  // Forklaring
+  document.getElementById("sm-legend").innerHTML = Object.values(GRUPPER)
+    .map(g => `<li><i style="background:${g.fyld};border:1.5px solid ${g.streg}"></i>${g.navn}</li>`).join("");
+
+  // Placering på en ellipse, med uret fra toppen. Grupperne står samlet.
+  const RAEKKE = ["inv", "raad", "uni", "cert", "pol", "ngo", "glob", "med", "din"];
+  AKT.forEach(a => {
+    const i = RAEKKE.indexOf(a.id);
+    const v = -Math.PI / 2 + i * 2 * Math.PI / AKT.length;
+    a.x = C.x + RX * Math.cos(v);
+    a.y = C.y + RY * Math.sin(v);
+  });
+  const find = id => AKT.find(a => a.id === id);
+
+  // Punkt på kanten af en boks i retning mod (tx, ty)
+  function kant(x, y, tx, ty, w, h) {
+    const dx = tx - x, dy = ty - y;
+    const s = Math.min((w / 2) / Math.abs(dx || 1e-6), (h / 2) / Math.abs(dy || 1e-6));
+    return [x + dx * s, y + dy * s];
+  }
+
+  // Eger: fra aktøren ind mod ShenGaia
+  AKT.forEach(a => {
+    const [x1, y1] = kant(a.x, a.y, C.x, C.y, W + 8, H + 8);
+    const d = Math.hypot(C.x - x1, C.y - y1), r = 82;
+    a.eger = el("line", { x1, y1, x2: C.x + (x1 - C.x) * r / d, y2: C.y + (y1 - C.y) * r / d,
+      class: "sm-eger", "marker-end": "url(#sm-pil)" }, gEger);
+  });
+
+  // Pile mellem aktørerne. Lange pile bøjes uden om ShenGaia i midten.
+  REL.forEach((r, n) => {
+    const A = find(r.fra), B = find(r.til);
+    // Kontrolpunkt for en blød bue
+    let mx = (A.x + B.x) / 2, my = (A.y + B.y) / 2;
+    let ux = mx - C.x, uy = my - C.y;
+    const afst = Math.hypot(ux, uy);   // midtpunktets afstand til ShenGaia
+    if (afst < 1) {                    // modsatte aktører: bøj til siden, og altid opad over ShenGaia
+      ux = -(B.y - A.y); uy = B.x - A.x;
+      if (uy > 0) { ux = -ux; uy = -uy; }
+    }
+    const ul = Math.hypot(ux, uy);
+    ux /= ul; uy /= ul;
+    const MIN = r.min || 150;   // buen holder sig mindst så langt fra midten
+    let cx, cy;
+    if (afst < MIN) { cx = C.x + ux * (2 * MIN - afst); cy = C.y + uy * (2 * MIN - afst); }
+    else { cx = mx + ux * 40; cy = my + uy * 40; }
+    const [x1, y1] = kant(A.x, A.y, cx, cy, W + 6, H + 6);
+    const [x2, y2] = kant(B.x, B.y, cx, cy, W + 14, H + 14);
+    r.sti = el("path", { d: `M${x1},${y1} Q${cx},${cy} ${x2},${y2}`, class: "sm-rel", "marker-end": "url(#sm-pil-svag)" }, gRel);
+    const t = r.t ?? 0.5;   // hvor på pilen teksten står (0 = start, 1 = spids)
+    const tx = (1 - t) ** 2 * x1 + 2 * t * (1 - t) * cx + t ** 2 * x2;
+    const ty = (1 - t) ** 2 * y1 + 2 * t * (1 - t) * cy + t ** 2 * y2;
+    r.txt = el("text", { x: tx, y: ty + 4, "text-anchor": "middle", class: "sm-rel-txt" }, gRelTekst);
+    r.txt.textContent = r.tekst;
+  });
+
+  // Noder
+  AKT.forEach(a => {
+    const g = gruppe(a);
+    const n = el("g", { class: "sm-node" + (a.gruppe === "aaben" ? " aaben" : ""), role: "button", tabindex: 0, "aria-label": a.navn.join(" ") }, gNoder);
+    el("rect", { x: a.x - W / 2, y: a.y - H / 2, width: W, height: H, rx: 12, fill: g.fyld, stroke: g.streg, "stroke-width": 1.8 }, n);
+    const start = a.y + 6 - (a.navn.length - 1) * 9;
+    a.navn.forEach((l, i) => {
+      el("text", { x: a.x, y: start + i * 18, "font-size": 16, "font-weight": 700, fill: "#2B2A22" }, n).textContent = l;
+    });
+    a.node = n;
+    n.addEventListener("click", () => vaelg(a));
+    n.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); vaelg(a); } });
+  });
+
+  // Fluebenet fjerner alle pile mellem aktørerne
+  const skjul = document.getElementById("sm-skjul-rel");
+  skjul.addEventListener("change", () => svg.classList.toggle("skjul-rel", skjul.checked));
+
+  // Infoboks
+  const panel = document.getElementById("sm-panel"), box = document.getElementById("sm-box");
+  const hint = document.getElementById("sm-hint"), center = document.getElementById("sm-center");
+  const omos = document.getElementById("sm-omos");
+  let valgt = null;
+  function fyld(ul, liste) {
+    ul.innerHTML = "";
+    liste.forEach(p => {
+      const li = document.createElement("li");
+      if (typeof p === "object") { li.className = "under"; li.textContent = p.under; }
+      else li.textContent = p;
+      ul.appendChild(li);
+    });
+  }
+  function markerPile(id) {
+    REL.forEach(r => {
+      const on = id && (r.fra === id || r.til === id);
+      r.sti.classList.toggle("aktiv", !!on);
+      r.sti.setAttribute("marker-end", on ? "url(#sm-pil-aktiv)" : "url(#sm-pil-svag)");
+      r.txt.classList.toggle("aktiv", !!on);
+    });
+  }
+  function vaelg(a) {
+    if (valgt === a) return luk();
+    valgt = a;
+    center.classList.remove("valgt");
+    AKT.forEach(x => {
+      x.node.classList.toggle("valgt", x === a);   // kun den klikkede boks fremhæves
+      x.eger.classList.toggle("aktiv", x === a);
+    });
+    markerPile(a.id);
+    omos.hidden = true;
+    const g = gruppe(a);
+    box.style.background = g.fyld;
+    box.querySelector(".sm-trin").textContent = g.navn;
+    box.querySelector("h4").textContent = a.navn.join(" ");
+    box.querySelector(".sm-hvem").textContent = a.hvem;
+    const st = box.querySelector(".sm-stoetter");
+    st.hidden = false;
+    st.textContent = "Understøtter i værdikæden:";
+    a.stoetter.forEach(s => { const c = document.createElement("span"); c.className = "sm-chip"; c.textContent = s; st.appendChild(c); });
+    fyld(box.querySelector(".sm-modtaget ul"), a.modtaget);
+    fyld(box.querySelector(".sm-bidraget ul"), a.bidraget);
+    box.querySelector(".sm-modtaget").style.borderLeftColor = g.streg;
+    box.querySelector(".sm-bidraget").style.borderLeftColor = g.streg;
+    aabn();
+  }
+  function visCenter() {
+    if (valgt === "center") return luk();
+    valgt = "center";
+    AKT.forEach(x => { x.node.classList.remove("valgt"); x.eger.classList.add("aktiv"); });
+    markerPile(null);
+    center.classList.add("valgt");
+    box.style.background = "#F3E9E9";
+    box.querySelector(".sm-trin").textContent = "Om os";
+    box.querySelector("h4").textContent = "ShenGaia er samarbejdet";
+    box.querySelector(".sm-hvem").textContent = "Vi er ikke et selskab, der står alene. Alle aktørerne peger ind mod ShenGaia og værdikæden. De er ikke selv et led i den, men de gør den stærkere.";
+    omos.hidden = false;
+    box.querySelector(".sm-stoetter").hidden = true;
+    fyld(box.querySelector(".sm-modtaget ul"), ["Viden og kompetencer", "Rammer og legitimitet", "Kapital", "Opbakning og synlighed"]);
+    fyld(box.querySelector(".sm-bidraget ul"), ["Et konkret projekt med dokumenteret effekt", "Åbenhed om, hvad der virker, og hvad der mangler"]);
+    box.querySelector(".sm-modtaget").style.borderLeftColor = "#3C1518";
+    box.querySelector(".sm-bidraget").style.borderLeftColor = "#7FA34A";
+    aabn();
+  }
+  function aabn() { panel.classList.add("open"); panel.setAttribute("aria-hidden", "false"); hint.style.visibility = "hidden"; }
+  function luk() {
+    valgt = null;
+    AKT.forEach(x => { x.node.classList.remove("valgt"); x.eger.classList.remove("aktiv"); });
+    markerPile(null);
+    center.classList.remove("valgt");
+    panel.classList.remove("open"); panel.setAttribute("aria-hidden", "true"); hint.style.visibility = "visible";
+  }
+  center.addEventListener("click", visCenter);
+  center.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); visCenter(); } });
+  document.getElementById("sm-luk").addEventListener("click", luk);
+  // Klik på et tomt område i modellen: tilbage til neutral visning
+  svg.addEventListener("click", e => { if (valgt && !e.target.closest(".sm-node, .sm-center")) luk(); });
+}
+</script>
+<script>(function(){
+var st=document.createElement('style');
+st.textContent='html,body{height:auto!important;min-height:0!important;overflow:hidden!important}body{display:flow-root}html.skjul-noter .proto,html.skjul-noter .sm-proto{display:none!important}';
+document.head.appendChild(st);
+document.documentElement.classList.add('skjul-noter');
+function send(){var b=document.body,cs=getComputedStyle(b);parent.postMessage({sg:'hoejde',h:Math.ceil(b.getBoundingClientRect().height+parseFloat(cs.marginTop)+parseFloat(cs.marginBottom))},'*');}
+new ResizeObserver(send).observe(document.body);addEventListener('load',send);send();
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a)return;var id=a.getAttribute('href').slice(1);if(!id||document.getElementById(id))return;e.preventDefault();parent.postMessage({sg:'gaa',id:id},'*');});
+addEventListener('message',function(e){if(e.data&&e.data.sg==='noter'){document.documentElement.classList.toggle('skjul-noter',!e.data.vis);send();}});
+})();</script></body></html>

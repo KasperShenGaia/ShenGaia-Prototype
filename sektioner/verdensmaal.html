@@ -1,0 +1,625 @@
+<!doctype html>
+<html lang="da"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ShenGaia · Verdensmålene (udkast)</title>
+<style>
+:root{--olive:#4B5230;--palm:#8FA05A;--sage:#B7C285;--mahogany:#3C1518;--indigo:#2E294E;--bg:#F6F1E4;--card:#FFFDF7;--line:#DDD6C2;--ink:#2B2A22;--muted:#6A6656;--radius:12px;
+  --g2:#DDA63A;--g8:#A21942;--g13:#3F7E44;--g17:#19486A}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",system-ui,Arial,sans-serif}
+.wrap{max-width:1180px;margin:0 auto;padding:48px 24px}
+h2{color:var(--olive);font-size:2rem;margin:0 0 8px}
+.lead{color:var(--muted);max-width:760px;margin:0 0 24px;line-height:1.5}
+
+/* ---------- Målene på række ---------- */
+.vm-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;align-items:end}
+.vm-tile{font:inherit;color:#fff;border:0;border-radius:14px;padding:16px 14px 14px;text-align:left;cursor:pointer;min-height:180px;
+  display:flex;flex-direction:column;gap:6px;position:relative;transition:transform .3s ease,opacity .3s ease,box-shadow .2s;transform-origin:50% 100%;
+  box-shadow:0 2px 0 rgba(0,0,0,.12)}
+.vm-tile:hover{box-shadow:0 6px 14px rgba(0,0,0,.18)}
+.vm-tile:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.vm-nr{font-size:2.6rem;font-weight:800;line-height:1}
+.vm-navn{font-weight:700;font-size:1rem;line-height:1.2;text-transform:uppercase;letter-spacing:.02em}
+.vm-ikon{margin-top:auto;width:64px;height:64px;align-self:flex-end}
+.vm-row.har-valgt .vm-tile:not(.valgt){transform:scale(.84);opacity:.55}
+.vm-tile.valgt{transform:translateY(-4px)}
+.vm-tile.valgt::after{content:"";position:absolute;left:50%;bottom:-12px;transform:translateX(-50%);border:10px solid transparent;border-top-color:var(--farve);border-bottom:0}
+@media (max-width:760px){.vm-row{grid-template-columns:repeat(4,minmax(130px,1fr));overflow-x:auto;padding-bottom:12px}.vm-tile{min-height:160px}}
+
+/* ---------- Infoboksen ---------- */
+.vm-panel{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s ease}
+.vm-panel.open{grid-template-rows:1fr}
+.vm-panel > div{overflow:hidden}
+.vm-box{margin-top:18px;background:var(--card);border:1px solid var(--line);border-top:6px solid var(--farve);border-radius:var(--radius);padding:20px 22px}
+.vm-box h3{margin:0 0 12px;font-size:1.45rem;color:var(--farve)}
+.vm-delmaal{font-size:.9rem;background:#fff;border:1px solid var(--line);border-left:4px solid var(--farve);border-radius:8px;padding:8px 12px;margin:0 0 10px;line-height:1.45}
+.vm-delmaal b{color:var(--farve)}
+.vm-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:22px;align-items:start;margin-top:14px}
+.vm-cols.lige{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}
+.vm-tekst p{margin:0 0 12px;line-height:1.6}
+.vm-maal{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 16px}
+.vm-maal h4{margin:0 0 6px;font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.vm-maal ul{margin:0;padding-left:20px;line-height:1.5}
+.vm-fig{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px;margin:0}
+.vm-fig.bred{margin-top:18px}
+.vm-fig svg{display:block;width:100%;height:auto}
+.vm-fig svg text{font-family:"Segoe UI",system-ui,Arial,sans-serif}
+.vm-fig figcaption{font-size:.82rem;color:var(--muted);margin-top:6px}
+.vm-test{color:var(--olive);font-weight:700}
+.vm-link{display:inline-block;margin-top:12px;font-weight:600;color:var(--olive)}
+.vm-luk{font:inherit;font-size:.85rem;background:none;border:0;color:var(--muted);cursor:pointer;text-decoration:underline;padding:0;margin-top:14px}
+.vm-note{font-size:.82rem;color:var(--muted);margin-top:14px}
+@media (max-width:860px){.vm-cols,.vm-cols.lige{grid-template-columns:1fr}}
+
+/* ---------- Mål 8: roterende pile ---------- */
+.vm8-ring{transform-box:view-box;transform-origin:280px 155px;animation:vm-spin 22s linear infinite}
+@keyframes vm-spin{to{transform:rotate(360deg)}}
+
+/* ---------- Mål 13: landskabet ---------- */
+.vm13 .hot{cursor:pointer;transition:filter .2s}
+.vm13 .hot:hover,.vm13 .hot.valgt{filter:drop-shadow(0 0 5px rgba(255,255,255,.95)) drop-shadow(0 0 9px rgba(63,126,68,.85))}
+.vm13 .flamme{transform-box:fill-box;transform-origin:50% 100%;animation:vm-flamme .6s ease-in-out infinite alternate}
+.vm13 .flamme.b{animation-delay:.25s}
+@keyframes vm-flamme{from{transform:scaleY(.85) scaleX(1.05)}to{transform:scaleY(1.12) scaleX(.95)}}
+.vm13-info{margin-top:10px;background:#F1F6EE;border-left:4px solid var(--g13);border-radius:8px;padding:10px 14px;min-height:64px}
+.vm13-info b{display:block;margin-bottom:2px;color:var(--g13)}
+.vm13-info p{margin:0;line-height:1.5}
+
+/* ---------- Mål 2: fordelingsmodellen (sedler og mønter) ---------- */
+.pulje{--pj-ink:var(--ink);--pj-muted:var(--muted);--pj-line:var(--line);--pj-card:var(--card);--pj-olive:var(--olive);--pj-palm:var(--palm);--pj-radius:var(--radius);color:var(--pj-ink)}
+.pulje *,.pulje *::before,.pulje *::after{box-sizing:border-box}
+.pulje h4.pj-titel{margin:0 0 4px;font-size:1.1rem}
+.pulje .pj-lead{margin:0 0 14px;color:var(--pj-muted);font-size:.93rem}
+.pulje .pj-card{background:var(--pj-card);border:1px solid var(--pj-line);border-radius:var(--pj-radius)}
+.pulje .pj-tree{padding:20px 16px 18px}
+.pulje button.pj-btn{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:center}
+.pulje button.pj-btn:focus{outline:none}
+.pulje button.pj-btn:focus-visible .pj-art{outline:2px dashed var(--pj-olive);outline-offset:6px;border-radius:8px}
+.pulje .pj-art{display:block;margin:0 auto;transition:transform .2s ease}
+.pulje button.pj-btn:hover .pj-art{transform:translateY(-4px)}
+.pulje .pj-sel .pj-art{transform:translateY(-4px) scale(1.04)}
+.pulje .pj-top{display:block;margin:0 auto;width:min(230px,60%)}
+.pulje .pj-top .pj-art{width:100%;height:auto}
+.pulje .pj-branches{display:block;width:100%;height:110px;margin-top:-6px;margin-bottom:-30px;position:relative;z-index:0}
+.pulje .pj-items>*{position:relative;z-index:1}
+.pulje .pj-branch{fill:none;stroke-linecap:round;transition:opacity .2s}
+.pulje.pj-has-sel .pj-branch{opacity:.3}
+.pulje.pj-has-sel .pj-branch.on{opacity:1}
+.pulje .pj-items{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:12px;row-gap:10px;align-items:end}
+.pulje .pj-item{display:grid;justify-items:center;gap:8px;min-width:0}
+.pulje .pj-item .pj-art{width:100%;max-width:150px;height:86px}
+.pulje .pj-name{font-weight:600;line-height:1.25;font-size:.92rem;overflow-wrap:anywhere}
+.pulje .pj-amt{display:block;color:var(--pj-muted);font-variant-numeric:tabular-nums;font-weight:400;margin-top:2px}
+.pulje .pj-name-wrap{min-height:3.4em}
+.pulje .pj-poolwrap{grid-column:2/5;display:grid;justify-items:center;margin-top:6px}
+.pulje .pj-bracket{width:100%;height:16px;border:3px solid var(--pj-palm);border-top:0;border-radius:0 0 8px 8px}
+.pulje button.pj-flap{margin-top:-3px;display:inline-flex;align-items:center;gap:10px;padding:10px 18px 11px;background:var(--pj-palm);color:#fff;border:0;border-radius:0 0 14px 14px;font:inherit;font-weight:700;font-size:.93rem;cursor:pointer;box-shadow:0 3px 0 rgba(43,42,34,.18);transition:transform .15s,box-shadow .15s,background .15s}
+.pulje button.pj-flap:hover{background:var(--pj-olive);transform:translateY(1px)}
+.pulje button.pj-flap:focus-visible{outline:2px dashed var(--pj-olive);outline-offset:4px}
+.pulje .pj-flap-hint{font-weight:500;opacity:.9}
+.pulje .pj-chev{width:14px;height:14px;flex:none;transition:transform .2s}
+.pulje button.pj-flap[aria-expanded="true"]{background:var(--pj-olive)}
+.pulje button.pj-flap[aria-expanded="true"] .pj-chev{transform:rotate(180deg)}
+.pulje .pj-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:16px;align-items:start}
+.pulje .pj-grid.pj-single{grid-template-columns:minmax(0,1fr)}
+.pulje .pj-info{padding:16px 18px 18px;min-width:0}
+.pulje .pj-eyebrow{font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--pj-muted);margin:0 0 4px}
+.pulje .pj-info h5,.pulje .pj-drawer h5{margin:0 0 8px;font-size:1.05rem}
+.pulje .pj-info p{margin:0 0 8px}
+.pulje .pj-info ul{margin:0;padding-left:1.1em;display:grid;gap:4px}
+.pulje .pj-muted{color:var(--pj-muted);font-size:.9rem}
+.pulje .pj-card.pj-drawer{border:2px solid var(--pj-palm);padding:16px 18px 18px;background:#F4F6EA;min-width:0}
+.pulje .pj-drawer>p{margin:0 0 12px}
+.pulje .pj-options{list-style:none;margin:0;padding:0;display:grid;gap:10px;counter-reset:pj}
+.pulje .pj-options li{background:var(--pj-card);border:1px solid var(--pj-line);border-radius:10px;padding:12px 14px;counter-increment:pj}
+.pulje .pj-options li::before{content:"Idé " counter(pj);display:block;font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--pj-olive);margin-bottom:4px}
+.pulje .pj-options strong{display:block;margin-bottom:2px}
+.pulje .pj-transp{margin-top:14px;display:flex;gap:12px;align-items:flex-start;background:var(--pj-olive);color:#fff;border-radius:10px;padding:14px 16px}
+.pulje .pj-transp svg{flex:none;width:24px;height:24px;margin-top:2px}
+.pulje .pj-transp p{margin:0}
+.pulje .pj-transp strong{display:block;font-size:1.02rem;margin-bottom:2px}
+.pulje .pj-disclaimer{margin-top:12px;font-size:.85rem;color:var(--pj-muted)}
+@media (max-width:760px){.pulje .pj-grid{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:600px){.pulje .pj-items{column-gap:6px}.pulje .pj-item .pj-art{height:62px}.pulje .pj-name{font-size:.78rem}.pulje .pj-branches{height:76px;margin-bottom:-22px}}
+
+@media (prefers-reduced-motion:reduce){.vm-tile,.vm-panel,.pulje *{transition:none !important}.vm8-ring,.vm13 .flamme{animation:none}}
+</style></head><body>
+
+<section id="verdensmaal">
+<div class="wrap">
+  <h2>FN's verdensmål</h2>
+  <p class="lead">Vi arbejder med fire af FN's verdensmål. Klik på et mål for at se, hvordan vi bidrager, og hvordan vi måler det.</p>
+
+  <div class="vm-row" id="vm-row" role="tablist" aria-label="Fire verdensmål"></div>
+
+  <div class="vm-panel" id="vm-panel" aria-hidden="true">
+    <div><div class="vm-box" id="vm-box"></div></div>
+  </div>
+
+  <p class="vm-note">Ikonerne er vores egne og bruger FN's farver for de fire mål. Delmålene er gengivet kort. Den fulde ordlyd står på verdensmaalene.dk.</p>
+</div>
+</section>
+
+<!-- ===================== Mål 2: fordelingsmodellen ===================== -->
+<template id="fig-2">
+<div class="pulje">
+  <h4 class="pj-titel">Hvor går pengene fra kreditsalget hen?</h4>
+  <p class="pj-lead">Sådan foreslår vi at fordele hver 100 kr. fra salg af CO₂-kreditter. Klik på en seddel, en mønt eller puljen for at læse mere.</p>
+  <div class="pj-card pj-tree">
+    <button type="button" class="pj-btn pj-top" data-id="kredit" aria-label="Kreditsalg, 100 kr.">
+      <svg class="pj-art" viewBox="0 0 250 125" aria-hidden="true">
+        <defs>
+          <linearGradient id="pj-n100" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#DCE3BD"/><stop offset="1" stop-color="#AFBD7C"/></linearGradient>
+          <linearGradient id="pj-n50" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#EFDDB5"/><stop offset="1" stop-color="#C99A55"/></linearGradient>
+          <radialGradient id="pj-gold" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#F3DB8B"/><stop offset=".7" stop-color="#D2A63A"/><stop offset="1" stop-color="#A47A1F"/></radialGradient>
+          <radialGradient id="pj-silver" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#F4F5F1"/><stop offset=".7" stop-color="#C5C9C0"/><stop offset="1" stop-color="#8E938A"/></radialGradient>
+          <radialGradient id="pj-copper" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#EDB38C"/><stop offset=".7" stop-color="#B96F44"/><stop offset="1" stop-color="#874B2A"/></radialGradient>
+        </defs>
+        <rect x="3" y="3" width="244" height="119" rx="10" fill="url(#pj-n100)" stroke="#4B5230" stroke-width="2"/>
+        <rect x="12" y="12" width="226" height="101" rx="6" fill="none" stroke="#4B5230" stroke-opacity=".45" stroke-dasharray="3 3"/>
+        <text x="26" y="66" font-size="44" font-weight="800" fill="#4B5230">100</text>
+        <text x="28" y="92" font-size="13" font-weight="700" letter-spacing="3" fill="#4B5230">KRONER</text>
+        <circle cx="190" cy="62" r="34" fill="#4B5230" fill-opacity=".12" stroke="#4B5230" stroke-opacity=".5"/>
+        <path d="M190 84 C190 70 190 58 190 44 M190 60 C180 54 174 46 174 38 C184 40 190 48 190 60 M190 56 C200 50 206 42 206 34 C196 36 190 44 190 56" fill="none" stroke="#4B5230" stroke-width="2.4" stroke-linecap="round"/>
+        <text x="226" y="108" font-size="11" font-weight="600" text-anchor="end" fill="#4B5230">fra kreditsalg</text>
+      </svg>
+    </button>
+    <svg class="pj-branches" viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true">
+      <path class="pj-branch" data-for="shengaia" d="M484,0 C484,55 125,45 125,100" stroke="#8A5A14" stroke-width="24" vector-effect="non-scaling-stroke"/>
+      <path class="pj-branch" data-for="farmers" d="M506,0 C506,55 375,45 375,100" stroke="#8FA05A" stroke-width="22" vector-effect="non-scaling-stroke"/>
+      <path class="pj-branch" data-for="lokal" d="M517,0 C517,55 625,45 625,100" stroke="#8FA05A" stroke-width="5" vector-effect="non-scaling-stroke"/>
+      <path class="pj-branch" data-for="dist" d="M520,0 C520,55 875,45 875,100" stroke="#8FA05A" stroke-width="3" vector-effect="non-scaling-stroke"/>
+    </svg>
+    <div class="pj-items">
+      <button type="button" class="pj-btn pj-item" data-id="shengaia">
+        <svg class="pj-art" viewBox="0 0 160 92" aria-hidden="true">
+          <rect x="14" y="14" width="132" height="66" rx="7" fill="url(#pj-n50)" stroke="#8A5A14" stroke-width="2"/>
+          <rect x="20" y="20" width="120" height="54" rx="4" fill="none" stroke="#8A5A14" stroke-opacity=".45" stroke-dasharray="3 3"/>
+          <text x="28" y="54" font-size="26" font-weight="800" fill="#6E4810">50</text>
+          <text x="29" y="68" font-size="8" font-weight="700" letter-spacing="2" fill="#6E4810">KRONER</text>
+          <circle cx="114" cy="47" r="18" fill="#8A5A14" fill-opacity=".12" stroke="#8A5A14" stroke-opacity=".5"/>
+          <path d="M114 59 V36 M114 47 C108 44 105 40 105 35 C110 36 114 40 114 47 M114 44 C120 41 123 37 123 32 C118 33 114 37 114 44" fill="none" stroke="#6E4810" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>
+        <span class="pj-name-wrap"><span class="pj-name">ShenGaia</span><span class="pj-amt">50,00 kr.</span></span>
+      </button>
+      <button type="button" class="pj-btn pj-item" data-id="farmers">
+        <svg class="pj-art" viewBox="0 0 160 92" aria-hidden="true">
+          <g stroke="#7C5A16" stroke-width="1.2"><circle cx="56" cy="40" r="24" fill="url(#pj-gold)"/><circle cx="92" cy="36" r="24" fill="url(#pj-gold)"/></g>
+          <text x="56" y="47" font-size="17" font-weight="800" text-anchor="middle" fill="#6B4C0E">20</text>
+          <text x="92" y="43" font-size="17" font-weight="800" text-anchor="middle" fill="#6B4C0E">20</text>
+          <g stroke="#6F746A" stroke-width="1.2"><circle cx="40" cy="68" r="17" fill="url(#pj-silver)"/><circle cx="74" cy="72" r="14" fill="url(#pj-silver)"/></g>
+          <circle cx="40" cy="68" r="4.5" fill="#FFFDF7" stroke="#6F746A"/><circle cx="74" cy="72" r="3.5" fill="#FFFDF7" stroke="#6F746A"/>
+          <circle cx="112" cy="70" r="13" fill="url(#pj-copper)" stroke="#6E3D22" stroke-width="1.2"/>
+          <text x="112" y="73" font-size="9" font-weight="800" text-anchor="middle" fill="#5A2F18">50</text>
+          <text x="112" y="80" font-size="4.5" font-weight="700" text-anchor="middle" fill="#5A2F18">ØRE</text>
+        </svg>
+        <span class="pj-name-wrap"><span class="pj-name">Landmænd og biomasse&shy;leverandører</span><span class="pj-amt">46,50 kr.</span></span>
+      </button>
+      <button type="button" class="pj-btn pj-item" data-id="lokal">
+        <svg class="pj-art" viewBox="0 0 160 92" aria-hidden="true">
+          <circle cx="72" cy="58" r="16" fill="url(#pj-silver)" stroke="#6F746A" stroke-width="1.2"/><circle cx="72" cy="58" r="4" fill="#FFFDF7" stroke="#6F746A"/>
+          <circle cx="96" cy="68" r="12" fill="url(#pj-copper)" stroke="#6E3D22" stroke-width="1.2"/>
+          <text x="96" y="71" font-size="8.5" font-weight="800" text-anchor="middle" fill="#5A2F18">50</text>
+          <text x="96" y="77" font-size="4.2" font-weight="700" text-anchor="middle" fill="#5A2F18">ØRE</text>
+        </svg>
+        <span class="pj-name-wrap"><span class="pj-name">Lokalsamfundet</span><span class="pj-amt">2,50 kr.</span></span>
+      </button>
+      <button type="button" class="pj-btn pj-item" data-id="dist">
+        <svg class="pj-art" viewBox="0 0 160 92" aria-hidden="true">
+          <circle cx="80" cy="64" r="14" fill="url(#pj-silver)" stroke="#6F746A" stroke-width="1.2"/><circle cx="80" cy="64" r="3.6" fill="#FFFDF7" stroke="#6F746A"/>
+        </svg>
+        <span class="pj-name-wrap"><span class="pj-name">Distributør</span><span class="pj-amt">1,00 kr.</span></span>
+      </button>
+      <div class="pj-poolwrap">
+        <div class="pj-bracket" aria-hidden="true"></div>
+        <button type="button" class="pj-flap" data-id="pulje" aria-expanded="false">
+          <span>Puljen · 50 kr.</span><span class="pj-flap-hint">Hvem bestemmer over den?</span>
+          <svg class="pj-chev" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 5 L7 10 L12 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+  <div class="pj-grid pj-single">
+    <div class="pj-card pj-info" aria-live="polite"></div>
+    <div class="pj-card pj-drawer" hidden>
+      <p class="pj-eyebrow">Forvaltning af puljen</p>
+      <h5>Vi er åbne for forslag til, hvordan puljen forvaltes</h5>
+      <p>Det er ikke besluttet endnu. Her er tre idéer, vi overvejer:</p>
+      <ol class="pj-options">
+        <li><strong>Vi forvalter selv puljen ved at donere pyrolyseovne til landmænd</strong>Landmændene får små ovne, så de selv kan lave biokul af deres restbiomasse i stedet for at brænde den af.</li>
+        <li><strong>En uafhængig organisation</strong>En eksisterende organisation, der arbejder med at hjælpe landmænd, forvalter puljen.</li>
+        <li><strong>En ny organisation ledet af landmænd</strong>Landmændene, vi arbejder med, opretter en organisation, som demokratisk afgør, hvordan pengene bruges.</li>
+      </ol>
+      <div class="pj-transp">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 L20 5 V11 C20 16 16.5 20 12 22 C7.5 20 4 16 4 11 V5 Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8.5 12 L11 14.5 L15.5 9.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <p><strong>Uanset model skal al forvaltning være fuldt gennemsigtig og kunne dokumenteres.</strong>Hver krone skal kunne spores fra kreditsalget til den, der modtager den, og regnskabet skal være offentligt og revideret af en uafhængig part.</p>
+      </div>
+    </div>
+  </div>
+  <p class="pj-disclaimer">Fordelingen er et forslag, og alle tal er fiktive eksempler.</p>
+</div>
+</template>
+
+<!-- ===================== Mål 8: lønnen spreder sig ===================== -->
+<template id="fig-8">
+<svg viewBox="0 0 560 310" role="img" aria-label="Højere løn og overskud til landmænd giver gevinst på alle led i den lokale økonomi">
+  <defs><marker id="vm-p8" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#A21942"/></marker></defs>
+  <circle cx="280" cy="155" r="118" fill="none" stroke="#A21942" stroke-opacity=".15" stroke-width="2"/>
+  <g class="vm8-ring" id="vm8-ring" fill="none" stroke="#A21942" stroke-width="3" stroke-linecap="round" marker-end="url(#vm-p8)"></g>
+  <g font-weight="700" text-anchor="middle" fill="#2B2A22">
+    <rect x="195" y="14" width="170" height="54" rx="10" fill="#F6E3E8" stroke="#A21942" stroke-width="1.8"/>
+    <text x="280" y="37" font-size="14">Højere løn</text><text x="280" y="56" font-size="12" font-weight="600" fill="#6A6656">og overskud til landmænd</text>
+    <rect x="335" y="131" width="150" height="48" rx="10" fill="#F6E3E8" stroke="#A21942" stroke-width="1.8"/>
+    <text x="410" y="152" font-size="14">Mere lokalt</text><text x="410" y="169" font-size="14">forbrug</text>
+    <rect x="190" y="245" width="180" height="48" rx="10" fill="#F6E3E8" stroke="#A21942" stroke-width="1.8"/>
+    <text x="280" y="266" font-size="14">Flere kunder til</text><text x="280" y="283" font-size="14">lokale virksomheder</text>
+    <rect x="75" y="131" width="150" height="48" rx="10" fill="#F6E3E8" stroke="#A21942" stroke-width="1.8"/>
+    <text x="150" y="152" font-size="14">Flere og bedre</text><text x="150" y="169" font-size="14">job</text>
+  </g>
+  <text x="280" y="151" font-size="15" font-weight="800" text-anchor="middle" fill="#A21942">Gevinst</text>
+  <text x="280" y="170" font-size="15" font-weight="800" text-anchor="middle" fill="#A21942">på alle led</text>
+</svg>
+</template>
+
+<!-- ===================== Mål 13: landskabet ===================== -->
+<template id="fig-13">
+<div class="vm13">
+<svg viewBox="0 0 900 400" role="img" aria-label="Landskab: kulstoffets vej i dag og med ShenGaia">
+  <defs>
+    <linearGradient id="vm13-himmel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#BFDDF0"/><stop offset="1" stop-color="#EAF4EC"/></linearGradient>
+    <marker id="vm13-pg" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#3F7E44"/></marker>
+    <marker id="vm13-pb" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#8A5A14"/></marker>
+    <marker id="vm13-pr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7A7468"/></marker>
+    <marker id="vm13-ps" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2B2A22"/></marker>
+    <g id="vm13-palme">
+      <path d="M0 0 C2 -30 -2 -60 6 -100" fill="none" stroke="#7A5A30" stroke-width="7" stroke-linecap="round"/>
+      <g fill="#4E7A22"><path d="M6 -100 C-20 -112 -40 -104 -52 -88 C-30 -98 -12 -98 6 -100z"/><path d="M6 -100 C30 -114 50 -106 60 -90 C40 -100 22 -100 6 -100z"/>
+        <path d="M6 -100 C-8 -124 -28 -130 -42 -126 C-22 -120 -8 -112 6 -100z"/><path d="M6 -100 C18 -126 38 -132 52 -128 C32 -120 18 -112 6 -100z"/><path d="M6 -100 C4 -122 8 -136 14 -142 C14 -124 10 -112 6 -100z"/></g>
+      <g fill="#C0651F"><circle cx="1" cy="-96" r="4"/><circle cx="10" cy="-95" r="4"/><circle cx="6" cy="-90" r="4"/></g>
+    </g>
+    <g id="vm13-landmand">
+      <ellipse cx="0" cy="-58" rx="13" ry="3.5" fill="#C9A45C"/><path d="M-7 -59 Q0 -70 7 -59z" fill="#C9A45C"/>
+      <circle cx="0" cy="-50" r="7" fill="#6B4226"/>
+      <path d="M0 -43 V-18" stroke="#2E5E8A" stroke-width="9" stroke-linecap="round"/>
+      <path d="M0 -38 L-12 -26 M0 -38 L12 -28" stroke="#6B4226" stroke-width="4" stroke-linecap="round"/>
+      <path d="M-2 -18 L-7 0 M2 -18 L7 0" stroke="#3B3B3B" stroke-width="5" stroke-linecap="round"/>
+    </g>
+    <g id="vm13-sky" fill="#fff">
+      <ellipse cx="0" cy="0" rx="34" ry="16"/><ellipse cx="-22" cy="6" rx="22" ry="12"/><ellipse cx="24" cy="6" rx="24" ry="13"/><ellipse cx="2" cy="-10" rx="20" ry="14"/>
+    </g>
+  </defs>
+
+  <!-- Himmel og jord -->
+  <rect x="0" y="0" width="900" height="300" fill="url(#vm13-himmel)"/>
+  <g class="hot" data-k="luft">
+    <rect x="0" y="0" width="900" height="130" fill="transparent"/>
+    <use href="#vm13-sky" transform="translate(170 60)"><animateTransform attributeName="transform" type="translate" values="170 60;200 60;170 60" dur="22s" repeatCount="indefinite"/></use>
+    <use href="#vm13-sky" transform="translate(470 42) scale(.8)"><animateTransform attributeName="transform" type="translate" values="470 42;500 42;470 42" dur="28s" repeatCount="indefinite" additive="replace"/></use>
+    <use href="#vm13-sky" transform="translate(760 70)"><animateTransform attributeName="transform" type="translate" values="760 70;730 70;760 70" dur="25s" repeatCount="indefinite"/></use>
+    <g font-size="13" font-weight="700" fill="#5E6B74" text-anchor="middle">
+      <text x="260" y="112">CO₂</text><text x="350" y="96">CO₂</text><text x="620" y="108">CO₂</text><text x="700" y="94">CO₂</text>
+    </g>
+  </g>
+  <rect x="0" y="290" width="900" height="30" fill="#A9BE72"/>
+  <rect x="0" y="318" width="900" height="82" fill="#8A6A40"/>
+
+  <!-- Skillelinje og overskrifter -->
+  <line x1="450" y1="44" x2="450" y2="398" stroke="#FFFDF7" stroke-width="2" stroke-dasharray="6 6"/>
+  <g font-size="12.5" font-weight="700">
+    <rect x="12" y="12" width="236" height="26" rx="13" fill="#FFFDF7" opacity=".9"/><text x="24" y="30" fill="#6A6656">I DAG: KREDSLØBET FORTSÆTTER</text>
+    <rect x="460" y="12" width="250" height="26" rx="13" fill="#3C1518"/><text x="474" y="30" fill="#fff">MED SHENGAIA: KREDSLØBET BRYDES</text>
+  </g>
+
+  <!-- ===== Venstre: i dag ===== -->
+  <g class="hot" data-k="palmer-v"><rect x="10" y="140" width="130" height="160" fill="transparent"/>
+    <use href="#vm13-palme" transform="translate(50 300)"/><use href="#vm13-palme" transform="translate(110 300) scale(.85)"/></g>
+  <g class="hot" data-k="landmaend-v"><rect x="160" y="220" width="70" height="80" fill="transparent"/>
+    <use href="#vm13-landmand" transform="translate(180 300)"/><use href="#vm13-landmand" transform="translate(208 300) scale(.92)"/>
+    <ellipse cx="230" cy="298" rx="12" ry="5" fill="#7A5A30"/></g>
+  <g class="hot" data-k="ild"><rect x="280" y="215" width="90" height="90" fill="transparent"/>
+    <ellipse cx="325" cy="296" rx="44" ry="12" fill="#6B4A28"/>
+    <ellipse cx="325" cy="290" rx="34" ry="10" fill="#8A5E33"/>
+    <path class="flamme" d="M305 288 C300 270 312 262 314 248 C322 262 330 268 326 288z" fill="#F28C28"/>
+    <path class="flamme b" d="M322 288 C318 266 330 256 334 238 C342 256 350 266 344 288z" fill="#F5B731"/>
+    <path class="flamme" d="M314 288 C312 276 320 270 322 262 C328 272 334 278 330 288z" fill="#FCE38A"/>
+  </g>
+
+  <!-- ===== Højre: med ShenGaia ===== -->
+  <g class="hot" data-k="palmer-h"><rect x="460" y="140" width="130" height="160" fill="transparent"/>
+    <use href="#vm13-palme" transform="translate(495 300)"/><use href="#vm13-palme" transform="translate(553 300) scale(.85)"/></g>
+  <g class="hot" data-k="landmaend-h"><rect x="595" y="220" width="70" height="80" fill="transparent"/>
+    <use href="#vm13-landmand" transform="translate(612 300)"/><use href="#vm13-landmand" transform="translate(640 300) scale(.92)"/>
+    <ellipse cx="660" cy="298" rx="12" ry="5" fill="#7A5A30"/></g>
+  <g class="hot" data-k="anlaeg"><rect x="680" y="210" width="90" height="95" fill="transparent"/>
+    <rect x="688" y="244" width="76" height="54" rx="6" fill="#3C1518"/>
+    <rect x="700" y="222" width="22" height="26" rx="3" fill="#5A2A2E"/>
+    <rect x="732" y="230" width="14" height="18" rx="2" fill="#5A2A2E"/>
+    <text x="726" y="270" font-size="11" font-weight="700" text-anchor="middle" fill="#fff">ShenGaia</text>
+    <text x="726" y="285" font-size="9" text-anchor="middle" fill="#E8DCDC">pyrolyse</text>
+  </g>
+  <g class="hot" data-k="mark"><rect x="785" y="230" width="112" height="170" fill="transparent"/>
+    <g stroke="#6E8B3D" stroke-width="2.5" stroke-linecap="round" fill="none">
+      <path d="M800 296 v-14 m0 6 c-5 -2 -8 -6 -8 -11 m8 7 c5 -2 8 -6 8 -11"/><path d="M828 296 v-18 m0 6 c-5 -2 -8 -6 -8 -11 m8 7 c5 -2 8 -6 8 -11"/>
+      <path d="M856 296 v-14 m0 6 c-5 -2 -8 -6 -8 -11 m8 7 c5 -2 8 -6 8 -11"/><path d="M884 296 v-18 m0 6 c-5 -2 -8 -6 -8 -11 m8 7 c5 -2 8 -6 8 -11"/>
+    </g>
+    <g fill="#1E1C18"><path d="M802 344 l7 -4 l6 4 l-2 6 l-8 2z"/><path d="M832 360 l7 -4 l6 4 l-2 6 l-8 2z"/><path d="M860 340 l7 -4 l6 4 l-2 6 l-8 2z"/><path d="M878 366 l7 -4 l6 4 l-2 6 l-8 2z"/><path d="M816 378 l7 -4 l6 4 l-2 6 l-8 2z"/><path d="M850 384 l7 -4 l6 4 l-2 6 l-8 2z"/></g>
+    <text x="850" y="333" font-size="10.5" font-weight="700" text-anchor="middle" fill="#FFFDF7">Kulstoffet bliver</text>
+    <text x="850" y="346" font-size="10.5" font-weight="700" text-anchor="middle" fill="#FFFDF7">i jorden</text>
+  </g>
+
+  <!-- ===== Pile (bevægelige prikker tilføjes af scriptet) ===== -->
+  <g fill="none" stroke-width="2.4" stroke-linecap="round" id="vm13-pile">
+    <!-- venstre -->
+    <path id="vm13-a1" d="M230,118 C170,130 120,150 92,180" stroke="#3F7E44" marker-end="url(#vm13-pg)"/>
+    <path id="vm13-a2" d="M120,250 Q148,236 168,248" stroke="#8A5A14" marker-end="url(#vm13-pb)"/>
+    <path id="vm13-a3" d="M222,258 Q254,240 286,262" stroke="#8A5A14" marker-end="url(#vm13-pb)"/>
+    <path id="vm13-a4" d="M330,232 C340,190 330,150 300,120" stroke="#7A7468" stroke-dasharray="5 5" marker-end="url(#vm13-pr)"/>
+    <!-- højre -->
+    <path id="vm13-b1" d="M650,118 C600,130 560,150 538,180" stroke="#3F7E44" marker-end="url(#vm13-pg)"/>
+    <path id="vm13-b2" d="M565,250 Q584,236 602,248" stroke="#8A5A14" marker-end="url(#vm13-pb)"/>
+    <path id="vm13-b3" d="M654,258 Q672,240 690,250" stroke="#8A5A14" marker-end="url(#vm13-pb)"/>
+    <path id="vm13-b4" d="M764,262 C786,252 794,300 800,352" stroke="#2B2A22" marker-end="url(#vm13-ps)"/>
+  </g>
+  <!-- etiketter på pilene -->
+  <g font-size="11" font-weight="700" pointer-events="none">
+    <text x="128" y="150" fill="#3F7E44">optager CO₂</text>
+    <text x="345" y="185" fill="#5E5A52">CO₂ tilbage</text>
+    <text x="575" y="150" fill="#3F7E44">optager CO₂</text>
+  </g>
+  <!-- ingen vej tilbage -->
+  <g pointer-events="none">
+    <path d="M842 226 V148" fill="none" stroke="#9A9486" stroke-width="2.2" stroke-dasharray="5 5"/>
+    <path d="M836 156 L842 146 L848 156" fill="none" stroke="#9A9486" stroke-width="2.2"/>
+    <circle cx="842" cy="188" r="13" fill="#FFFDF7" stroke="#B5432F" stroke-width="2.4"/>
+    <path d="M836 182 L848 194 M848 182 L836 194" stroke="#B5432F" stroke-width="2.6" stroke-linecap="round"/>
+    <text x="842" y="138" font-size="11" font-weight="700" text-anchor="middle" fill="#B5432F">Ingen CO₂ tilbage</text>
+  </g>
+  <g id="vm13-prikker" pointer-events="none"></g>
+</svg>
+<div class="vm13-info" aria-live="polite"><b>Følg kulstoffet</b><p>Klik på himlen, træerne, landmændene, bålet, anlægget eller marken for at læse mere.</p></div>
+</div>
+</template>
+
+<!-- ===================== Mål 17: broen ===================== -->
+<template id="fig-17">
+<svg viewBox="0 0 680 300" role="img" aria-label="ShenGaia bygger bro mellem Danmark og Nigeria">
+  <defs>
+    <marker id="vm-pb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#4A78B5"/></marker>
+    <marker id="vm-po" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#F0A050"/></marker>
+    <marker id="vm-pg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7FA34A"/></marker>
+  </defs>
+  <rect x="0" y="210" width="680" height="90" fill="#D8E6EE"/>
+  <path d="M190 236 q12 -6 24 0 t24 0 M300 254 q12 -6 24 0 t24 0 M430 238 q12 -6 24 0 t24 0" fill="none" stroke="#9FBFD2" stroke-width="2"/>
+  <path d="M0 150 H170 C185 150 190 170 190 210 V300 H0 Z" fill="#E3E1EC"/>
+  <path d="M680 150 H510 C495 150 490 170 490 210 V300 H680 Z" fill="#FBDDBD"/>
+  <path d="M170 150 Q340 40 510 150" fill="none" stroke="#6A6656" stroke-width="5"/>
+  <g stroke="#6A6656" stroke-width="2"><line x1="230" y1="117" x2="230" y2="150"/><line x1="285" y1="98" x2="285" y2="150"/><line x1="395" y1="98" x2="395" y2="150"/><line x1="450" y1="117" x2="450" y2="150"/></g>
+  <line x1="170" y1="150" x2="510" y2="150" stroke="#6A6656" stroke-width="5"/>
+  <line x1="190" y1="150" x2="190" y2="210" stroke="#6A6656" stroke-width="5"/><line x1="490" y1="150" x2="490" y2="210" stroke="#6A6656" stroke-width="5"/>
+  <circle cx="340" cy="86" r="36" fill="#3C1518"/>
+  <text x="340" y="91" font-size="13" font-weight="700" text-anchor="middle" fill="#fff">ShenGaia</text>
+  <path d="M200 176 H470" fill="none" stroke="#4A78B5" stroke-width="2.6" marker-end="url(#vm-pb)"/>
+  <path d="M480 194 H210" fill="none" stroke="#F0A050" stroke-width="2.6" marker-end="url(#vm-po)"/>
+  <path d="M310 112 C270 118 240 130 215 140" fill="none" stroke="#7FA34A" stroke-width="2.4" marker-end="url(#vm-pg)"/>
+  <path d="M370 112 C410 118 440 130 465 140" fill="none" stroke="#7FA34A" stroke-width="2.4" marker-end="url(#vm-pg)"/>
+  <g font-size="15" font-weight="800" fill="#2E294E"><text x="20" y="140">Danmark</text></g>
+  <g font-size="15" font-weight="800" fill="#8A4A10" text-anchor="end"><text x="660" y="140">Nigeria</text></g>
+  <g font-size="12" fill="#2B2A22"><text x="20" y="176">SMV'er</text><text x="20" y="194">Investorer og fonde</text><text x="20" y="212">Rådgivere</text></g>
+  <g font-size="12" fill="#2B2A22" text-anchor="end"><text x="660" y="176">Landmænd</text><text x="660" y="194">Distributør</text><text x="660" y="212">Universitet</text></g>
+  <g font-size="11.5" fill="#2B2A22">
+    <circle cx="200" cy="278" r="5" fill="#4A78B5"/><text x="210" y="282">Værdi fra Danmark</text>
+    <circle cx="340" cy="278" r="5" fill="#F0A050"/><text x="350" y="282">Værdi fra Nigeria</text>
+    <circle cx="470" cy="278" r="5" fill="#7FA34A"/><text x="480" y="282">Værdi fra ShenGaia</text>
+  </g>
+</svg>
+</template>
+
+<script>
+{
+  const NS = "http://www.w3.org/2000/svg";
+  const el = (n, a, p) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; };
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+  // Egne, enkle ikoner (ikke FN's officielle) i hvidt på målets farve
+  const IKON = {
+    2: '<svg viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M32 56 V26"/><path d="M32 40 C22 38 16 30 16 20 C26 22 32 30 32 40"/><path d="M32 32 C42 30 48 22 48 12 C38 14 32 22 32 32"/><path d="M14 56 H50"/></svg>',
+    8: '<svg viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="22" cy="40" r="10"/><circle cx="42" cy="40" r="10"/><path d="M14 18 C24 8 40 8 50 18"/><path d="M50 18 h-8 M50 18 v-8"/></svg>',
+    13: '<svg viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M16 30 a10 10 0 0 1 10 -12 a12 12 0 0 1 22 4 a8 8 0 0 1 0 16 H20 a8 8 0 0 1 -4 -8z"/><path d="M32 42 V58 M26 52 l6 6 l6 -6"/></svg>',
+    17: '<svg viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 44 Q32 14 58 44"/><path d="M6 44 H58"/><path d="M18 44 V34 M32 44 V28 M46 44 V34"/><path d="M10 52 h44"/></svg>'
+  };
+
+  const MAAL = [
+    { nr: 2, navn: "Stop sult", farve: "#DDA63A",
+      delmaal: [["Delmål 2.3", "Produktiviteten og indkomsterne for små fødevareproducenter skal fordobles inden 2030."],
+        ["Delmål 2.4", "Bæredygtig fødevareproduktion og landbrugsmetoder, der øger produktionen og forbedrer jordkvaliteten."]],
+      tekst: ["Vi vil gøre fødevaresystemet i Afrika mere bæredygtigt og forbedre levevilkårene for de landmænd i Nigeria, der lever i fattigdom.",
+        "Med pilotprojektet vil vi vise, at vores BBF hjælper jorden med at holde på næring og vand, så høsten bliver mere stabil. *",
+        "Samtidig deler vi indtægten fra CO₂-kreditterne med landmændene. Halvdelen af hver krone fra kreditsalget går til en fælles pulje med åbne regler, og hver krone kan spores."],
+      maal: ["Høstudbytte pr. parcel: BBF, almindelig NPK og ingen gødning", "Jordprøver før og efter sæsonen", "Uafhængig rapport fra Dennis Osadebay University",
+        "Kroner udbetalt fra puljen pr. sæson", "Antal landmænd, der modtager penge fra puljen"],
+      note: "* Testes i pilotprojektet.",
+      fig: "fig-2", bred: true, init: initPulje },
+    { nr: 8, navn: "Anstændige jobs og økonomisk vækst", farve: "#A21942",
+      delmaal: [["Delmål 8.5", "Anstændigt arbejde for alle kvinder og mænd og lige løn for arbejde af samme værdi."]],
+      tekst: ["Vi vil ansætte medarbejdere i Nigeria og betale mindst en leveløn (living wage). Ingen medarbejdere i ShenGaia skal leve under fattigdomsgrænsen.",
+        "Når vi støtter landmænd og skaber godt betalte job, stimulerer vi økonomien lokalt. Højere løn og overskud til landmændene giver mere lokalt forbrug, og det giver en gevinst på alle led."],
+      maal: ["Laveste løn i ShenGaia sammenlignet med leveløn og fattigdomsgrænse", "Antal lokale ansatte", "Andel af indkøb hos lokale leverandører"],
+      fig: "fig-8", figtekst: "Sådan spreder en højere løn sig i den lokale økonomi.", init: initRing8 },
+    { nr: 13, navn: "Klimaindsats", farve: "#3F7E44",
+      delmaal: [["Mål 13", "Handle hurtigt for at bekæmpe klimaforandringer og deres konsekvenser."]],
+      tekst: ["Vi fjerner CO₂ fra kulstofkredsløbet.",
+        "I dag rådner restprodukterne fra landbruget eller bliver brændt af, og kulstoffet går tilbage i luften som CO₂. Vi laver dem i stedet til biokul, som binder kulstoffet i jorden i hundreder af år. Dermed er kredsløbet brudt."],
+      maal: ["Ton CO₂ fjernet pr. parti, beregnet som i vores dokumentation", "Laboratorieanalyse af biokullet (kulstof og H/Corg)", "Verificering fra et uafhængigt organ"],
+      fig: "fig-13", bred: true, init: initLandskab },
+    { nr: 17, navn: "Partnerskaber for handling", farve: "#19486A",
+      delmaal: [["Delmål 17.17", "Effektive offentlige, offentligt-private og civilsamfundspartnerskaber skal fremmes."]],
+      tekst: ["Vi bygger bro mellem to kontinenter: mellem danske virksomheder og nigerianske landmænd.",
+        "Partnerskabet giver alle parter muligheder og værdi, som de ikke havde adgang til før."],
+      maal: ["Antal partnere med aftale eller hensigtserklæring", "Antal danske virksomheder med i pilotprojektet", "Antal nigerianske landmænd og partnere"],
+      fig: "fig-17", figtekst: "Pilenes farver er de samme som i værdikæden.", link: ["#samarbejde", "Se samarbejdsmodellen"] }
+  ];
+
+  const row = document.getElementById("vm-row");
+  const panel = document.getElementById("vm-panel");
+  const box = document.getElementById("vm-box");
+  let valgt = null;
+
+  MAAL.forEach(m => {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "vm-tile";
+    b.setAttribute("role", "tab"); b.setAttribute("aria-selected", "false");
+    b.style.background = m.farve; b.style.setProperty("--farve", m.farve);
+    b.innerHTML = `<span class="vm-nr">${m.nr}</span><span class="vm-navn">${esc(m.navn)}</span><span class="vm-ikon">${IKON[m.nr]}</span>`;
+    b.addEventListener("click", () => vaelg(m));
+    row.appendChild(b);
+    m.knap = b;
+  });
+
+  const stjerne = s => esc(s).replace(" *", ' <span class="vm-test" title="Testes i pilotprojektet">*</span>');
+
+  function vaelg(m) {
+    if (valgt === m) return luk();
+    valgt = m;
+    row.classList.add("har-valgt");
+    MAAL.forEach(x => { x.knap.classList.toggle("valgt", x === m); x.knap.setAttribute("aria-selected", x === m ? "true" : "false"); });
+    box.style.setProperty("--farve", m.farve);
+    const maalBoks = `<div class="vm-maal"><h4>Sådan måler vi det</h4><ul>${m.maal.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>`;
+    const tekst = m.tekst.map(t => `<p>${stjerne(t)}</p>`).join("") +
+      (m.note ? `<p class="vm-note" style="margin-top:0">${stjerne(m.note)}</p>` : "") +
+      (m.link ? `<a class="vm-link" href="${m.link[0]}">${esc(m.link[1])} →</a>` : "");
+    box.innerHTML =
+      `<h3>Mål ${m.nr} · ${esc(m.navn)}</h3>` +
+      m.delmaal.map(d => `<p class="vm-delmaal"><b>${esc(d[0])}:</b> ${esc(d[1])}</p>`).join("") +
+      (m.bred
+        ? `<div class="vm-cols lige"><div class="vm-tekst">${tekst}</div>${maalBoks}</div><figure class="vm-fig bred"></figure>`
+        : `<div class="vm-cols"><div class="vm-tekst">${tekst}${maalBoks}</div><figure class="vm-fig"></figure></div>`) +
+      `<button type="button" class="vm-luk">Luk</button>`;
+    const fig = box.querySelector(".vm-fig");
+    fig.appendChild(document.getElementById(m.fig).content.cloneNode(true));
+    if (m.figtekst) { const cap = document.createElement("figcaption"); cap.textContent = m.figtekst; fig.appendChild(cap); }
+    if (m.init) m.init(fig);
+    box.querySelector(".vm-luk").addEventListener("click", luk);
+    panel.classList.add("open"); panel.setAttribute("aria-hidden", "false");
+  }
+  function luk() {
+    valgt = null;
+    row.classList.remove("har-valgt");
+    MAAL.forEach(x => { x.knap.classList.remove("valgt"); x.knap.setAttribute("aria-selected", "false"); });
+    panel.classList.remove("open"); panel.setAttribute("aria-hidden", "true");
+  }
+
+  // ---------- Mål 2: fordelingsmodellen (klikbar som originalen) ----------
+  function initPulje(fig) {
+    const root = fig.querySelector(".pulje");
+    const INFO = {
+      kredit: { eyebrow: "Indtægt", title: "Kreditsalg · 100 kr.",
+        text: ["Indtægten fra salg af CO₂-kreditter til virksomheder, der har reduceret det, de selv kan, og vil fjerne restudledningen.",
+          "Vi regner med 100 kr. for at vise fordelingen uden at binde os til en kreditpris, som vi ikke kender endnu."] },
+      shengaia: { eyebrow: "50 % af kreditindtægten", title: "ShenGaia · 50 kr.",
+        text: ["Dækker det, der skal til for at kreditterne findes og er troværdige:"],
+        list: ["Produktion af biokul og blanding af BBF", "Certificering og uafhængig verificering", "Målinger, analyser og dokumentation (MRV)", "Drift og opbygning af anlægget"],
+        after: "Gødningen skal sælges til samme pris som almindelig gødning. Kreditindtægten er med til at gøre det muligt." },
+      pulje: { eyebrow: "50 % af kreditindtægten", title: "Puljen · 50 kr.",
+        text: ["Den anden halvdel går til en pulje til landmænd, lokalsamfund og distributør. Hvordan puljen forvaltes, er ikke besluttet, og vi vil gerne høre jeres forslag.", "Uanset model gælder:"],
+        list: ["Reglerne er offentlige, før pengene kommer ind", "Hver krone kan spores tilbage til et parti og en kredit", "Årligt regnskab, som revideres af en uafhængig part", "Klageadgang for landmænd, der mener, de er blevet forbigået"] },
+      farmers: { eyebrow: "93 % af puljen", title: "Landmænd og biomasseleverandører · 46,50 kr.",
+        text: ["Hvis pengene udbetales direkte, fordeles de efter en nøgle, der bygger på data, vi allerede registrerer:"],
+        list: ["Pr. sæk BBF med bekræftet udbringning: foto med GPS og tidsstempel", "Pr. ton leveret biomasse: vejeseddel", "Udbetales samlet én gang pr. sæson via mobile money, med kvittering for hver overførsel"],
+        after: "Pengene kan også bruges på andre måder, fx til pyrolyseovne. Klik på \"Puljen\" for at se forslagene." },
+      lokal: { eyebrow: "5 % af puljen", title: "Lokalsamfundet · 2,50 kr.",
+        text: ["Bruges til fælles projekter, som lokalsamfundet omkring anlægget selv vælger, fx en brønd eller skolemateriel."],
+        list: ["Beslutningen dokumenteres med et referat", "Resultatet dokumenteres med foto"] },
+      dist: { eyebrow: "2 % af puljen", title: "Distributør (Feraj Ventures) · 1 kr.",
+        text: ["Kompensation for at registrere salget af sække og hjælpe landmændene med at dokumentere udbringningen."] }
+    };
+    const BRANCH = { kredit: ["shengaia", "farmers", "lokal", "dist"], pulje: ["farmers", "lokal", "dist"] };
+    const info = root.querySelector(".pj-info"), drawer = root.querySelector(".pj-drawer"), grid = root.querySelector(".pj-grid");
+    const flap = root.querySelector(".pj-flap");
+    function select(id) {
+      const d = INFO[id];
+      root.classList.add("pj-has-sel");
+      root.querySelectorAll("[data-id]").forEach(b => b.classList.toggle("pj-sel", b.getAttribute("data-id") === id));
+      const lit = BRANCH[id] || [id];
+      root.querySelectorAll(".pj-branch").forEach(p => p.classList.toggle("on", lit.includes(p.getAttribute("data-for"))));
+      let html = `<p class="pj-eyebrow">${esc(d.eyebrow)}</p><h5>${esc(d.title)}</h5>`;
+      d.text.forEach(t => html += `<p>${esc(t)}</p>`);
+      if (d.list) html += "<ul>" + d.list.map(t => `<li>${esc(t)}</li>`).join("") + "</ul>";
+      if (d.after) html += `<p style="margin-top:8px">${esc(d.after)}</p>`;
+      info.innerHTML = html;
+    }
+    info.innerHTML = '<p class="pj-eyebrow">Fordelingen</p><h5>Af hver 100 kr. fra kreditsalget</h5>' +
+      "<ul><li>50 kr. dækker ShenGaias produktion, certificering og dokumentation</li><li>46,50 kr. går til landmænd og biomasseleverandører</li>" +
+      "<li>2,50 kr. går til lokalsamfundet omkring anlægget</li><li>1 kr. går til distributøren</li></ul>" +
+      '<p class="pj-muted" style="margin-top:10px">Klik på en seddel eller en mønt for at læse mere.</p>';
+    root.querySelectorAll("[data-id]").forEach(b => b.addEventListener("click", () => select(b.getAttribute("data-id"))));
+    flap.addEventListener("click", () => {
+      const open = flap.getAttribute("aria-expanded") !== "true";
+      flap.setAttribute("aria-expanded", open ? "true" : "false");
+      drawer.hidden = !open;
+      grid.classList.toggle("pj-single", !open);
+    });
+  }
+
+  // ---------- Mål 8: korte pile på en ring, der drejer ----------
+  function initRing8(fig) {
+    const ring = fig.querySelector("#vm8-ring");
+    const cx = 280, cy = 155, r = 118;
+    const p = g => { const a = g * Math.PI / 180; return (cx + r * Math.sin(a)).toFixed(1) + "," + (cy - r * Math.cos(a)).toFixed(1); };
+    for (let k = 0; k < 8; k++) {
+      const a1 = 12 + 45 * k, a2 = a1 + 20;
+      el("path", { d: `M${p(a1)} A${r},${r} 0 0 1 ${p(a2)}` }, ring);
+    }
+  }
+
+  // ---------- Mål 13: prikker, der følger kulstoffet, og klikbare dele ----------
+  function initLandskab(fig) {
+    const svg = fig.querySelector("svg");
+    const prikker = svg.querySelector("#vm13-prikker");
+    const nu = svg.getCurrentTime ? svg.getCurrentTime() : 0;
+    const FLOW = [
+      ["vm13-a1", "#9DB7C9", 6, 3], ["vm13-a2", "#8A5A14", 3, 2], ["vm13-a3", "#8A5A14", 3, 2], ["vm13-a4", "#8E8A80", 5, 4],
+      ["vm13-b1", "#9DB7C9", 6, 3], ["vm13-b2", "#8A5A14", 3, 2], ["vm13-b3", "#8A5A14", 3, 2], ["vm13-b4", "#1E1C18", 4, 3]
+    ];
+    FLOW.forEach(([id, farve, tid, antal]) => {
+      for (let n = 0; n < antal; n++) {
+        const røg = id === "vm13-a4";
+        const c = el("circle", { r: røg ? 6 : 4, fill: farve, opacity: røg ? .6 : .95 }, prikker);
+        const a = el("animateMotion", { dur: tid + "s", repeatCount: "indefinite", begin: (nu - n * tid / antal).toFixed(2) + "s" }, c);
+        const mp = el("mpath", {}, a);
+        mp.setAttribute("href", "#" + id);
+        mp.setAttributeNS("http://www.w3.org/1999/xlink", "xlink:href", "#" + id);
+        if (røg) {
+          el("animate", { attributeName: "r", values: "4;12", dur: tid + "s", repeatCount: "indefinite", begin: (nu - n * tid / antal).toFixed(2) + "s" }, c);
+          el("animate", { attributeName: "opacity", values: ".7;0", dur: tid + "s", repeatCount: "indefinite", begin: (nu - n * tid / antal).toFixed(2) + "s" }, c);
+        }
+      }
+    });
+    const TEKST = {
+      "luft":        ["CO₂ i atmosfæren", "Planterne optager CO₂ fra luften, mens de vokser, og lagrer kulstoffet i stammer, blade og frugter."],
+      "palmer-v":    ["Oliepalmerne", "Oliepalmerne optager CO₂. Kulstoffet ender bl.a. i frugterne og i skallerne fra palmekernerne."],
+      "landmaend-v": ["Landmændene i dag", "Landmændene høster. Restprodukterne, fx skaller fra palmekernerne, bliver tilovers."],
+      "ild":         ["Restprodukterne brændes af", "I dag rådner restprodukterne eller bliver brændt af. Kulstoffet går tilbage i luften som CO₂, og kredsløbet starter forfra."],
+      "palmer-h":    ["Oliepalmerne", "De samme oliepalmer optager CO₂ fra luften."],
+      "landmaend-h": ["Landmændene, vi arbejder med", "Landmændene sælger restprodukterne til os i stedet for at brænde dem af og får en ekstra indtægt."],
+      "anlaeg":      ["ShenGaias anlæg", "Ved pyrolyse, høj varme uden ilt, bliver restprodukterne til biokul. Kulstoffet bliver låst fast i stedet for at gå op i luften."],
+      "mark":        ["Marker og plantager", "Biokullet blandes i gødningen og ender i jorden. Her bliver kulstoffet i hundreder af år. Kredsløbet er brudt."]
+    };
+    const info = fig.querySelector(".vm13-info");
+    svg.querySelectorAll(".hot").forEach(g => g.addEventListener("click", e => {
+      e.stopPropagation();
+      svg.querySelectorAll(".hot").forEach(x => x.classList.toggle("valgt", x === g));
+      const [t, p] = TEKST[g.dataset.k];
+      info.innerHTML = `<b>${esc(t)}</b><p>${esc(p)}</p>`;
+    }));
+  }
+}
+</script>
+<script>(function(){
+var st=document.createElement('style');
+st.textContent='html,body{height:auto!important;min-height:0!important;overflow:hidden!important}body{display:flow-root}html.skjul-noter .proto,html.skjul-noter .sm-proto{display:none!important}';
+document.head.appendChild(st);
+document.documentElement.classList.add('skjul-noter');
+function send(){var b=document.body,cs=getComputedStyle(b);parent.postMessage({sg:'hoejde',h:Math.ceil(b.getBoundingClientRect().height+parseFloat(cs.marginTop)+parseFloat(cs.marginBottom))},'*');}
+new ResizeObserver(send).observe(document.body);addEventListener('load',send);send();
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a)return;var id=a.getAttribute('href').slice(1);if(!id||document.getElementById(id))return;e.preventDefault();parent.postMessage({sg:'gaa',id:id},'*');});
+addEventListener('message',function(e){if(e.data&&e.data.sg==='noter'){document.documentElement.classList.toggle('skjul-noter',!e.data.vis);send();}});
+})();</script></body></html>
