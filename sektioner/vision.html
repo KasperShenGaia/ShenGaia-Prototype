@@ -46,6 +46,16 @@ h1 em{font-style:normal;color:var(--mahogany)}
 /* Større klikflade til prikkerne uden at gøre dem større */
 .prik{position:relative}.prik::after{content:"";position:absolute;inset:-12px -4px}
 
+/* Læsevejledning under knappen */
+.guide{margin-top:26px;max-width:460px;border:1.5px dashed #C9BFA4;border-radius:14px;padding:16px 20px}
+.guide b{display:block;font-size:15px;color:var(--olive);margin-bottom:8px}
+.guide ol{list-style:none;counter-reset:g;display:grid;gap:8px}
+.guide li{counter-increment:g;display:flex;gap:10px;align-items:baseline;font-size:15px}
+.guide li::before{content:counter(g);flex:none;width:22px;height:22px;border-radius:50%;background:var(--sage);color:var(--olive);font-size:12.5px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;transform:translateY(-1px)}
+.guide a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--palm);text-underline-offset:3px}
+.guide a:hover{color:var(--olive)}
+.guide a:focus-visible{outline:3px solid var(--palm);outline-offset:2px;border-radius:4px}
+
 .proto{max-width:1120px;margin:-40px auto 40px;padding:0 24px}
 .proto div{border:1px dashed #C9BFA4;border-radius:10px;padding:10px 14px;font-size:12.5px;color:#8A7E5E}
 .proto b{color:#6F6447}
@@ -60,6 +70,14 @@ h1 em{font-style:normal;color:var(--mahogany)}
     <a class="knap" href="#vaer-med">Vær med i piloten
       <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M9 3v11M4 9.5l5 5 5-5" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </a>
+    <nav class="guide" aria-label="Læsevejledning">
+      <b>Det kan I gøre her</b>
+      <ol>
+        <li><a href="#problemet">Læs om ShenGaia, og hvordan vi vil skabe sund jord og værdi for landmænd i Nigeria</a></li>
+        <li><a href="#vaer-med">Støt pilotprojektet med en gratis støtteerklæring eller et betinget tilsagn</a></li>
+        <li><a href="https://docs.google.com/forms/d/e/1FAIpQLSfjt-e-4opDrOD0jPbuD-hLNwBkIwypTgaVoe9qJ69iNxeAKg/viewform?usp=pp_url&amp;entry.1115199772=Nej,+ingen+af+delene" target="_blank" rel="noopener">Fortæl os, hvad I synes om oplægget</a></li>
+      </ol>
+    </nav>
   </div>
 
   <div class="karrusel" role="region" aria-roledescription="karrusel" aria-label="Billeder fra værdikæden">
