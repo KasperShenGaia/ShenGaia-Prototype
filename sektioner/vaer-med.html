@@ -125,7 +125,7 @@ legend,.lbl{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:u
 
   <p class="kontakt">Har I spørgsmål? Skriv til os på <a href="mailto:Kontakt@ShenGaia.dk">Kontakt@ShenGaia.dk</a></p>
 
-  <div class="proto"><b>Note til prototypen:</b> Popupperne sender først svarene, når OPSAETNING i koden er udfyldt med det, Apps Scriptet skriver i loggen. Indtil da vises kun tak-trinnet. Grundmålet på ca. 70.000 kr. skal tjekkes.</div>
+  <div class="proto"><b>Note til prototypen:</b> Popupperne sender svarene til Google Forms (kun på GitHub Pages, ikke i forhåndsvisningen i Claude). Grundmålet på ca. 70.000 kr. skal tjekkes.</div>
 </section>
 
 <!-- Popup med tilsagn -->
@@ -238,8 +238,29 @@ legend,.lbl{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:u
 // Så længe url er tom, sendes intet. Popupperne viser bare tak-trinnet (prototype).
 // ===================================================================================
 const OPSAETNING = {
-  tilsagn: { url: "", felter: {} },
-  stoette: { url: "", felter: {} },
+  // Formularen "ShenGaia tilsagn"
+  tilsagn: {
+    url: "https://docs.google.com/forms/d/e/1FAIpQLSfaqxOGCa-ykNddnquF05J3_lNqFiUJqChJpuX-BVYNjVFrCA/formResponse",
+    felter: {
+      pakke: "entry.521702968",
+      beloeb: "entry.1147049845",
+      virksomhed: "entry.119568520",
+      kontaktperson: "entry.425948067",
+      mail: "entry.608435976",
+      vis: "entry.229487098",
+      bekraeftet: "entry.1057108833"
+    }
+  },
+  // Formularen "ShenGaia støtteerklæring"
+  stoette: {
+    url: "https://docs.google.com/forms/d/e/1FAIpQLSfbr6bPDgSuV-qi6wXyDzqw50tiWFAtKFqkWqKROr9W7t6iOg/formResponse",
+    felter: {
+      virksomhed: "entry.1988631465",
+      kontakt: "entry.1454214515",
+      kontaktperson: "entry.137504485",
+      mail: "entry.128495983"
+    }
+  },
   feedbackEfterTilsagn: "",
   feedbackEfterStoette: ""
 };
