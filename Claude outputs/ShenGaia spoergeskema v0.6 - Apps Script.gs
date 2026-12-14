@@ -30,7 +30,7 @@
  * Kør det kun én gang.
  */
 function byggSkema() {
-  var MAIL = 'Kontakt@ShenGaia.dk';
+  var MAIL = 'kontakt@shengaia.com';
   var PRIVATLIV = 'https://kaspershengaia.github.io/ShenGaia-Prototype/#privatliv';
 
   // TJEK: Skal passe med det, der står på siden og i opgaven.
