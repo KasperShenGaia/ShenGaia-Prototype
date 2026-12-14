@@ -99,14 +99,14 @@ legend,.lbl{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:u
 
   <div class="pakker">
     <button class="pakke" data-vaerdi="5000"><div class="navn">Partner</div><div class="beloeb">5.000 <small>kr.</small></div><span class="vaelg">Vælg</span></button>
-    <button class="pakke" data-vaerdi="20000"><div class="navn">Pilotpartner</div><div class="beloeb">20.000 <small>kr.</small></div><span class="vaelg">Vælg</span></button>
-    <button class="pakke" data-vaerdi="50000"><div class="navn">Hovedpartner</div><div class="beloeb">50.000 <small>kr.</small></div><span class="vaelg">Vælg</span></button>
+    <button class="pakke" data-vaerdi="15000"><div class="navn">Pilotpartner</div><div class="beloeb">20.000 <small>kr.</small></div><span class="vaelg">Vælg</span></button>
+    <button class="pakke" data-vaerdi="30000"><div class="navn">Hovedpartner</div><div class="beloeb">50.000 <small>kr.</small></div><span class="vaelg">Vælg</span></button>
   </div>
   <p class="synlig">Alle partnere får mulighed for at blive vist med navn og logo på siden. I kan også selv vælge et beløb.</p>
 
   <div class="tryg">
     <svg viewBox="0 0 26 26" aria-hidden="true"><path d="M13 2 L22 6 V12 C22 18 18 22 13 24 C8 22 4 18 4 12 V6 Z" fill="#7FA34A"/><path d="M8.5 13 l3 3 6-6.5" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    <div><b>I betaler kun, hvis piloten bliver til noget.</b> Beløbet opkræves tidligst i februar 2027 og senest i februar 2028, og kun hvis vi når grundmålet for piloten på ca. 70.000 kr. Når vi ikke grundmålet, betaler I ingenting.</div>
+    <div><b>I betaler kun, hvis piloten bliver til noget.</b> Beløbet opkræves tidligst i februar 2027 og senest i februar 2028, og kun hvis vi når grundmålet for piloten. Når vi ikke grundmålet, betaler I ingenting.</div>
   </div>
 
   <div class="handling">
@@ -141,8 +141,8 @@ legend,.lbl{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:u
         <legend>Vælg pakke</legend>
         <div class="valg">
           <label><input type="radio" name="pakke" value="5000"> <span><b>Partner</b> · 5.000 kr.</span></label>
-          <label><input type="radio" name="pakke" value="20000"> <span><b>Pilotpartner</b> · 20.000 kr.</span></label>
-          <label><input type="radio" name="pakke" value="50000"> <span><b>Hovedpartner</b> · 50.000 kr.</span></label>
+          <label><input type="radio" name="pakke" value="15000"> <span><b>Pilotpartner</b> · 20.000 kr.</span></label>
+          <label><input type="radio" name="pakke" value="30000"> <span><b>Hovedpartner</b> · 50.000 kr.</span></label>
           <label><input type="radio" name="pakke" value="eget"> <span><b>Eget beløb</b></span></label>
         </div>
         <div class="eget felt" id="eget">
@@ -290,7 +290,7 @@ const OPSAETNING = {
   const dlg=document.getElementById('dlg'), form=document.getElementById('form'), tak=document.getElementById('tak');
   const eget=document.getElementById('eget'), beloeb=document.getElementById('beloeb');
   const radios=[...form.querySelectorAll('input[name=pakke]')];
-  const navne={5000:'Partner',20000:'Pilotpartner',50000:'Hovedpartner'};
+  const navne={5000:'Partner',15000:'Pilotpartner',30000:'Hovedpartner'};
   const kr=n=>Number(n).toLocaleString('da-DK')+' kr.';
 
   function aabn(vaerdi){
