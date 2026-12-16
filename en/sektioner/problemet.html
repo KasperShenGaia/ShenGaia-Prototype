@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ShenGaia – The problem and what we offer</title>
+<style>
+:root{
+  --olive:#4B5230; --palm:#8FA05A; --sage:#C9D1A8; --mahogany:#3C1518;
+  --bg:#F6F1E4; --card:#FFFDF7; --line:#DDD6C2; --ink:#2B2A22; --muted:#6A6656;
+  --rod:#9A4A3A; --rodlys:#F4E4DC;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:"Segoe UI",system-ui,-apple-system,sans-serif;line-height:1.5}
+.sek{max-width:1040px;margin:0 auto;padding:56px 20px 64px}
+.eyebrow{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--palm);font-weight:600;text-align:center}
+h2{font-size:30px;color:var(--olive);text-align:center;margin:6px 0 10px;line-height:1.2}
+.intro{max-width:620px;margin:0 auto 10px;text-align:center;color:var(--muted);font-size:16px}
+.hint{text-align:center;font-size:13px;color:var(--muted);margin-bottom:28px}
+.hint b{color:var(--olive)}
+
+.gitter{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+@media (max-width:820px){.gitter{grid-template-columns:1fr;max-width:420px;margin:0 auto}}
+
+.kort{perspective:1200px;cursor:pointer;height:340px;border:0;background:none;text-align:left;font:inherit;color:inherit;width:100%}
+.kort:focus-visible{outline:3px solid var(--palm);outline-offset:4px;border-radius:16px}
+.inder{position:relative;width:100%;height:100%;transition:transform .7s cubic-bezier(.3,.7,.2,1);transform-style:preserve-3d}
+.kort.vendt .inder{transform:rotateY(180deg)}
+.side{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:16px;padding:24px 22px 20px;display:flex;flex-direction:column}
+.for{background:var(--card);border:1.5px solid var(--line);box-shadow:0 2px 10px rgba(60,21,24,.06)}
+.kort:hover .for{border-color:#C9A99C}
+.bag{background:var(--olive);color:#F6F1E4;transform:rotateY(180deg);box-shadow:0 6px 22px rgba(75,82,48,.25)}
+.mark{font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.for .mark{color:var(--rod)}
+.bag .mark{color:var(--sage)}
+.ikon{width:62px;height:62px;margin-bottom:14px;flex:none}
+.side h3{font-size:21px;line-height:1.25;margin-bottom:8px}
+.for h3{color:var(--mahogany)}
+.bag h3{color:#fff}
+.side p{font-size:14.5px}
+.for p{color:var(--muted)}
+.bag p{color:#E9ECD9}
+.vend{margin-top:auto;font-size:12.5px;display:flex;align-items:center;gap:6px;padding-top:10px}
+.for .vend{color:var(--olive);font-weight:600}
+.bag .vend{color:var(--sage)}
+.vend svg{width:15px;height:15px}
+.stjerne{color:#F0C98A;font-weight:700}
+.tip{position:relative;display:inline-block}
+.tip .tt{position:absolute;bottom:130%;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;font-size:12px;padding:4px 8px;border-radius:6px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .15s}
+.tip:hover .tt{opacity:1}
+
+.bund{margin-top:30px;text-align:center;min-height:52px}
+.alle{display:inline-flex;align-items:center;gap:10px;background:var(--olive);border:0;color:#fff;border-radius:999px;padding:13px 26px;font:inherit;font-size:16px;font-weight:700;cursor:pointer;box-shadow:0 6px 18px rgba(75,82,48,.25);transition:background .2s,transform .2s;animation:alle-puls 2s ease-out infinite}
+.alle:hover{background:#3B4126;transform:translateY(-2px)}
+.alle:focus-visible{outline:3px solid var(--palm);outline-offset:3px}
+.alle.set{animation:none;background:none;color:var(--olive);border:1.5px solid var(--olive);box-shadow:none;padding:9px 20px;font-size:14px}
+.alle.set:hover{background:var(--olive);color:#fff}
+.alle svg{width:18px;height:18px}
+.alle.set svg{display:none}
+@keyframes alle-puls{0%{box-shadow:0 6px 18px rgba(75,82,48,.25),0 0 0 0 rgba(143,160,90,.65)}70%{box-shadow:0 6px 18px rgba(75,82,48,.25),0 0 0 14px rgba(143,160,90,0)}100%{box-shadow:0 6px 18px rgba(75,82,48,.25),0 0 0 0 rgba(143,160,90,0)}}
+@media (prefers-reduced-motion:reduce){.alle{animation:none}}
+.afslut{font-size:17px;color:var(--olive);font-weight:600;max-width:640px;margin:0 auto;opacity:0;transform:translateY(8px);transition:opacity .6s,transform .6s;height:0;overflow:hidden}
+.afslut.vis{opacity:1;transform:none;height:auto;margin-top:14px}
+.note{font-size:12px;color:var(--muted);text-align:center;margin-top:18px}
+@media (prefers-reduced-motion:reduce){.inder{transition:none}}
+</style>
+</head>
+<body>
+<section class="sek" id="problemet">
+  <p class="eyebrow">The problem</p>
+  <h2>Three problems we want to solve together</h2>
+  <p class="intro">Farming in Nigeria and the climate market are connected in ways that do not work for the soil, the farmers or those who pay for climate action.</p>
+  <p class="hint">Click on a problem to see <b>what we offer</b>.</p>
+
+  <div class="gitter">
+    <!-- 1 -->
+    <button class="kort" aria-pressed="false" aria-label="Problem: The soil is depleted. Click to see the solution.">
+      <div class="inder">
+        <div class="side for">
+          <div class="mark">Problem 1</div>
+          <svg class="ikon" viewBox="0 0 64 64" aria-hidden="true">
+            <rect x="4" y="34" width="56" height="24" rx="4" fill="#D9B99A"/>
+            <path d="M14 34 l5 8 -4 6 3 8 M34 34 l-3 7 5 5 -2 10 M50 34 l4 9 -5 5 3 8" stroke="#8A5A3C" stroke-width="2" fill="none" stroke-linecap="round"/>
+            <path d="M32 34 V20" stroke="#A89A6A" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M32 24 q-8 -2 -10 4 q6 2 10 -2" fill="#C8B98A"/>
+            <circle cx="50" cy="12" r="6" fill="#F0A050"/>
+          </svg>
+          <h3>The soil is depleted</h3>
+          <p>Many smallholders farm soil that has lost its nutrients. Harvests shrink, and synthetic fertiliser becomes less effective over time.</p>
+          <div class="vend"><svg viewBox="0 0 16 16"><path d="M3 8h9M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>See our answer</div>
+        </div>
+        <div class="side bag">
+          <div class="mark">What we offer</div>
+          <svg class="ikon" viewBox="0 0 64 64" aria-hidden="true">
+            <rect x="4" y="34" width="56" height="24" rx="4" fill="#5C4330"/>
+            <circle cx="16" cy="44" r="2" fill="#1E1A16"/><circle cx="28" cy="50" r="2" fill="#1E1A16"/><circle cx="42" cy="44" r="2" fill="#1E1A16"/><circle cx="52" cy="52" r="2" fill="#1E1A16"/>
+            <path d="M32 34 V14" stroke="#A9C46A" stroke-width="3" stroke-linecap="round"/>
+            <path d="M32 22 q-12 -4 -14 6 q9 3 14 -3 M32 18 q12 -5 14 5 q-9 3 -14 -2" fill="#A9C46A"/>
+          </svg>
+          <h3>Healthy soil and better harvests</h3>
+          <p>Our biochar-based fertiliser (BBF) is made from farming's own residues. It feeds the soil and helps it hold on to both water and nutrients, so harvests can grow<span class="tip"><span class="stjerne">*</span><span class="tt">Tested in the pilot project</span></span>.</p>
+          <div class="vend"><svg viewBox="0 0 16 16"><path d="M13 8H4M7 4L3 8l4 4" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>Back to the problem</div>
+        </div>
+      </div>
+    </button>
+
+    <!-- 2 -->
+    <button class="kort" aria-pressed="false" aria-label="Problem: The money does not get there. Click to see the solution.">
+      <div class="inder">
+        <div class="side for">
+          <div class="mark">Problem 2</div>
+          <svg class="ikon" viewBox="0 0 64 64" aria-hidden="true">
+            <circle cx="14" cy="46" r="8" fill="#E8C66A" stroke="#B8902E" stroke-width="2"/>
+            <circle cx="30" cy="34" r="7" fill="#E8C66A" stroke="#B8902E" stroke-width="2" opacity=".75"/>
+            <circle cx="44" cy="22" r="6" fill="#E8C66A" stroke="#B8902E" stroke-width="2" opacity=".5"/>
+            <circle cx="55" cy="12" r="5" fill="#E8C66A" stroke="#B8902E" stroke-width="2" opacity=".28"/>
+            <path d="M6 60 h22" stroke="#8A5A3C" stroke-width="2.5" stroke-linecap="round"/>
+          </svg>
+          <h3>The money does not get there</h3>
+          <p>When climate action is traded, the value often ends up far from the farmers who do the work on the land.</p>
+          <div class="vend"><svg viewBox="0 0 16 16"><path d="M3 8h9M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>See our answer</div>
+        </div>
+        <div class="side bag">
+          <div class="mark">What we offer</div>
+          <svg class="ikon" viewBox="0 0 64 64" aria-hidden="true">
+            <path d="M8 46 q10 -6 22 -2 l14 0 q4 0 4 4 q0 4 -4 4 h-12 M8 58 h30 l18 -10 q4 -3 1 -6 q-3 -2 -7 1 l-8 5" stroke="#E9ECD9" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="30" cy="22" r="8" fill="#E8C66A" stroke="#B8902E" stroke-width="2"/>
+            <circle cx="44" cy="28" r="6" fill="#E8C66A" stroke="#B8902E" stroke-width="2"/>
+          </svg>
+          <h3>The value stays with the farmers</h3>
+          <p>Half of the income from the carbon credits goes into a shared fund that benefits the farmers and the local community. The distribution is open, so everyone can see where the money goes.</p>
+          <div class="vend"><svg viewBox="0 0 16 16"><path d="M13 8H4M7 4L3 8l4 4" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>Back to the problem</div>
+        </div>
+      </div>
+    </button>
+
+    <!-- 3 -->
+    <button class="kort" aria-pressed="false" aria-label="Problem: Climate projects are hard to trust. Click to see the solution.">
+      <div class="inder">
+        <div class="side for">
+          <div class="mark">Problem 3</div>
+          <svg class="ikon" viewBox="0 0 64 64" aria-hidden="true">
+            <path d="M20 40 a12 12 0 0 1 2 -23 a15 15 0 0 1 27 4 a10 10 0 0 1 -1 19 z" fill="#D7D2C4" stroke="#A39E8E" stroke-width="2"/>
+            <text x="34" y="35" text-anchor="middle" font-size="18" font-weight="700" fill="#9A4A3A" font-family="Segoe UI, sans-serif">?</text>
+            <path d="M18 50 l6 6 M24 50 l-6 6 M40 50 l6 6 M46 50 l-6 6" stroke="#9A4A3A" stroke-width="2.2" stroke-linecap="round"/>
+          </svg>
+          <h3>Climate projects are hard to trust</h3>
+          <p>Many climate projects have been criticised for promising more than they can document. That makes it hard to know what you are actually supporting.</p>
+          <div class="vend"><svg viewBox="0 0 16 16"><path d="M3 8h9M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>See our answer</div>
+        </div>
+        <div class="side bag">
+          <div class="mark">What we offer</div>
+          <svg class="ikon" viewBox="0 0 64 64" aria-hidden="true">
+            <rect x="12" y="8" width="40" height="50" rx="5" fill="#F6F1E4"/>
+            <path d="M20 22 h24 M20 30 h24 M20 38 h14" stroke="#8FA05A" stroke-width="2.5" stroke-linecap="round"/>
+            <circle cx="46" cy="48" r="10" fill="#A9C46A"/>
+            <path d="M41 48 l4 4 7 -8" stroke="#2F3A1A" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <h3>Climate impact you can follow</h3>
+          <p>The whole process is measured, reported and verified, so our carbon credits can meet the strictest credibility requirements. You can follow the documentation yourselves.</p>
+          <div class="vend"><svg viewBox="0 0 16 16"><path d="M13 8H4M7 4L3 8l4 4" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>Back to the problem</div>
+        </div>
+      </div>
+    </button>
+  </div>
+
+  <div class="bund">
+    <button class="alle" id="alle"><span>Show all our answers</span><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9h11M10 4l5 5-5 5" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <p class="afslut" id="afslut">The three problems are connected, so we solve them in one model. Further down, you can see how it all fits together.</p>
+  </div>
+  <p class="note"><span class="stjerne" style="color:#B8902E">*</span> Tested in the pilot project</p>
+</section>
+
+<script>
+(function(){
+  const kort=[...document.querySelectorAll('.kort')];
+  const alle=document.getElementById('alle');
+  const afslut=document.getElementById('afslut');
+  function opdater(){
+    const n=kort.filter(k=>k.classList.contains('vendt')).length;
+    afslut.classList.toggle('vis',n>0);
+    alle.querySelector('span').textContent=n===kort.length?'Show the problems again':'Show all our answers';
+    if(n>0) alle.classList.add('set');
+  }
+  kort.forEach(k=>k.addEventListener('click',()=>{
+    const v=k.classList.toggle('vendt');
+    k.setAttribute('aria-pressed',v);
+    opdater();
+  }));
+  alle.addEventListener('click',()=>{
+    const alleVendt=kort.every(k=>k.classList.contains('vendt'));
+    kort.forEach((k,i)=>setTimeout(()=>{
+      k.classList.toggle('vendt',!alleVendt);
+      k.setAttribute('aria-pressed',!alleVendt);
+      opdater();
+    },i*150));
+  });
+})();
+</script>
+<script>(function(){
+var st=document.createElement('style');
+st.textContent='html,body{height:auto!important;min-height:0!important;overflow:hidden!important}body{display:flow-root}html.skjul-noter .proto,html.skjul-noter .sm-proto{display:none!important}';
+document.head.appendChild(st);
+document.documentElement.classList.add('skjul-noter');
+function send(){var b=document.body,cs=getComputedStyle(b);parent.postMessage({sg:'hoejde',h:Math.ceil(b.getBoundingClientRect().height+parseFloat(cs.marginTop)+parseFloat(cs.marginBottom))},'*');}
+new ResizeObserver(send).observe(document.body);addEventListener('load',send);send();
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a)return;var id=a.getAttribute('href').slice(1);if(!id||document.getElementById(id))return;e.preventDefault();parent.postMessage({sg:'gaa',id:id},'*');});
+addEventListener('message',function(e){if(e.data&&e.data.sg==='noter'){document.documentElement.classList.toggle('skjul-noter',!e.data.vis);send();}});
+})();</script></body>
+</html>

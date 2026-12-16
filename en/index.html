@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ShenGaia – Partnership proposal</title>
+<meta name="claude:search" content="ShenGaia's partnership proposal as one long page with a menu at the top. It covers the vision, problem, value chain, partnership model, SDGs, pilot project and a closing call to action with pledges and statements of support. All models are clickable.">
+<style>
+:root{--olive:#4B5230;--palm:#8FA05A;--mahogany:#3C1518;--bg:#F6F1E4;--card:#FFFDF7;--line:#DDD6C2;--ink:#2B2A22;--muted:#6A6656}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Segoe UI",system-ui,-apple-system,sans-serif;overflow-x:clip}
+
+/* Menu */
+header{position:sticky;top:0;z-index:10;background:rgba(246,241,228,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar{max-width:1240px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:20px}
+.logo{font-weight:800;font-size:20px;color:var(--olive);text-decoration:none;letter-spacing:-.01em;flex:none}
+.logo span{color:var(--palm)}
+.logo img{display:block;height:40px;width:auto}
+@media (max-width:760px){.logo img{height:32px}}
+nav a.fb{color:var(--muted);display:inline-flex;align-items:center;gap:5px}
+nav a.fb:hover{color:var(--olive)}
+.fodlogo{display:block;height:56px;width:auto;margin:0 auto 10px}
+nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;flex:1}
+nav::-webkit-scrollbar{display:none}
+nav a{flex:none;color:var(--ink);text-decoration:none;font-size:15px;padding:8px 12px;border-radius:99px;transition:background .2s,color .2s}
+nav a:hover{background:#ECE5D2}
+nav a[aria-current=true]{background:var(--olive);color:#fff}
+nav a.cta{border:1.5px solid var(--olive);color:var(--olive);font-weight:700}
+nav a.cta[aria-current=true]{color:#fff}
+.noter{flex:none;font-size:13px;color:var(--muted);display:flex;align-items:center;gap:6px;cursor:pointer;white-space:nowrap}
+.noter input{accent-color:var(--olive)}
+@media (max-width:760px){.noter span{display:none}.bar{gap:10px;padding:8px 12px}}
+
+/* Sprogknap */
+.sprog{flex:none;display:flex;border:1.5px solid var(--olive);border-radius:99px;overflow:hidden;font-size:13px;font-weight:700;line-height:1}
+.sprog a,.sprog span{padding:7px 10px;text-decoration:none;color:var(--olive)}
+.sprog span{background:var(--olive);color:#fff}
+.sprog a:hover{background:#ECE5D2}
+.sprog a:focus-visible{outline:2px solid var(--mahogany);outline-offset:-3px}
+
+/* Sektionerne */
+.sek{display:block;border-top:1px solid var(--line)}
+.sek:first-of-type{border-top:0}
+.sek iframe{display:block;width:100%;border:0;height:600px;background:var(--bg)}
+.indlaeser{padding:40px;text-align:center;color:var(--muted)}
+
+footer{border-top:1px solid var(--line);padding:30px 20px 40px;text-align:center;color:var(--muted);font-size:14px}
+footer b{color:var(--olive)}
+.privatliv{max-width:680px;margin:0 auto 22px;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 18px}
+.privatliv summary{cursor:pointer;font-weight:700;color:var(--olive);font-size:15px}
+.privatliv p{margin:10px 0 0;color:var(--ink);font-size:14.5px;line-height:1.55}
+.privatliv a{color:var(--olive);font-weight:600}
+</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <a class="logo" href="#vision"><img src="../assets/shengaia-logo%202.0.svg" alt="ShenGaia"></a>
+    <nav id="menu" aria-label="Sections"></nav>
+    <label class="noter" title="Show the dashed notes about the prototype"><input type="checkbox" id="noter"> <span>Show notes</span></label>
+    <div class="sprog" role="group" aria-label="Language / Sprog"><a href="../index.html" lang="da" hreflang="da" aria-label="Dansk" title="Dansk">DA</a><span lang="en" aria-current="true">EN</span></div>
+  </div>
+</header>
+
+<main id="indhold"></main>
+
+<footer>
+  <details id="privatliv" class="privatliv">
+    <summary>Privacy and your information</summary>
+    <p>This page is run by ShenGaia, represented by Kasper and Adam, as part of a bachelor project at UCL in Denmark.</p>
+    <p>We store the answers you give in the form, including your role and, if given, your company name. If you want to join the pilot or give a statement of support, we also store a contact person and email address. Your name and logo are only shown on the page if you have agreed to it. We do not send newsletters, and we do not pass on your information.</p>
+    <p>The answers are kept in Google Forms and Google Drive, which only the two of us can access. We delete emails and contact details when the project ends, and no later than 2027. You can always ask to see or delete your information by writing to <a href="mailto:kontakt@shengaia.com">kontakt@shengaia.com</a>.</p>
+  </details>
+  <img class="fodlogo" src="../assets/shengaia-logo%202.0.svg" alt="ShenGaia">
+  <p><b>ShenGaia</b> · kontakt@shengaia.com</p>
+  <p>Prototype for a bachelor project at UCL in Denmark. Figures and models are still being developed.</p>
+</footer>
+
+<script>
+{
+const SEKTIONER = [{"id": "vision", "menu": ""}, {"id": "problemet", "menu": "The problem"}, {"id": "kredslob", "menu": "Value chain"}, {"id": "samarbejde", "menu": "Partnership"}, {"id": "verdensmaal", "menu": "SDGs"}, {"id": "pilot", "menu": "The pilot"}, {"id": "vaer-med", "menu": "Get involved"}];
+
+const indhold = document.getElementById('indhold');
+const menu = document.getElementById('menu');
+const noter = document.getElementById('noter');
+const rammer = {};
+
+SEKTIONER.forEach(s => {
+  const sek = document.createElement('section');
+  sek.className = 'sek'; sek.id = s.id;
+  const ramme = document.createElement('iframe');
+  ramme.title = s.menu || 'Vision';
+  ramme.loading = 'eager';
+  ramme.src = 'sektioner/' + s.id + '.html';
+  sek.appendChild(ramme);
+  indhold.appendChild(sek);
+  rammer[s.id] = ramme;
+  ramme.addEventListener('load', () => sendNoter(ramme));
+
+  if (s.menu) {
+    const a = document.createElement('a');
+    a.href = '#' + s.id; a.textContent = s.menu;
+    if (s.id === 'vaer-med') a.className = 'cta';
+    menu.appendChild(a);
+  }
+});
+
+// Link til spørgeskema 0.5 til højre for "Vær med"
+{
+  const fb = document.createElement('a');
+  fb.className = 'fb';
+  fb.href = 'https://docs.google.com/forms/d/e/1FAIpQLScxAl6uRxSgfCQkY5la65Wm3tuK82D5hYf8O9GxDurRMgtyUQ/viewform';
+  fb.target = '_blank'; fb.rel = 'noopener';
+  fb.textContent = 'Give feedback (in Danish) ↗';
+  menu.appendChild(fb);
+}
+
+// Sektionerne sender beskeder: deres højde, og links der peger på en anden sektion
+const ALIAS = { vurdering: 'vaer-med', stoetteerklaering: 'vaer-med' };
+addEventListener('message', e => {
+  const d = e.data;
+  if (!d || !d.sg) return;
+  const ramme = Object.values(rammer).find(r => r.contentWindow === e.source);
+  if (!ramme) return;
+  if (d.sg === 'hoejde' && d.h > 0) ramme.style.height = d.h + 'px';
+  if (d.sg === 'gaa') {
+    const sek = document.getElementById(ALIAS[d.id] || d.id);
+    if (sek && sek.classList.contains('sek')) sek.scrollIntoView({ behavior: 'smooth' });
+  }
+});
+
+function sendNoter(ramme) {
+  ramme.contentWindow.postMessage({ sg: 'noter', vis: noter.checked }, '*');
+}
+noter.addEventListener('change', () => Object.values(rammer).forEach(sendNoter));
+
+// Marker det menupunkt, man er ved
+const links = [...menu.querySelectorAll('a')];
+const sekListe = [...document.querySelectorAll('.sek')];
+function markerMenu() {
+  const linje = innerHeight * 0.4;
+  let aktiv = sekListe[0];
+  sekListe.forEach(s => { if (s.getBoundingClientRect().top <= linje) aktiv = s; });
+  document.querySelector('.sprog a').hash = aktiv === sekListe[0] ? '' : aktiv.id;
+  links.forEach(a => a.setAttribute('aria-current', a.getAttribute('href') === '#' + aktiv.id ? 'true' : 'false'));
+}
+// Linket fra pop-upperne (#privatliv) åbner privatlivsteksten i sidefoden
+function visPrivatliv() {
+  if (location.hash !== '#privatliv') return;
+  const p = document.getElementById('privatliv');
+  p.open = true;
+  setTimeout(() => p.scrollIntoView({ block: 'center' }), 300);
+}
+addEventListener('hashchange', visPrivatliv);
+addEventListener('load', visPrivatliv);
+
+// Skifter man sprog, lander man på den samme sektion. Sektionernes højde kommer løbende,
+// så siden holder fast i sektionen, indtil alt er indlæst, eller man selv begynder at scrolle.
+{
+  const maal = document.getElementById(location.hash.slice(1));
+  if (maal && maal.classList.contains('sek')) {
+    let hold = true;
+    const gaa = () => { if (hold) maal.scrollIntoView({ behavior: 'instant' }); };
+    ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach(t => addEventListener(t, () => { hold = false; }, { passive: true }));
+    new ResizeObserver(gaa).observe(indhold);
+    addEventListener('load', () => { gaa(); setTimeout(() => { hold = false; }, 2000); });
+  }
+}
+
+addEventListener('scroll', markerMenu, { passive: true });
+addEventListener('resize', markerMenu);
+markerMenu();
+}
+</script>
+</body>
+</html>

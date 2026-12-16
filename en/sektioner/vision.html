@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ShenGaia – Vision</title>
+<meta name="claude:search" content="Top section of ShenGaia's partnership proposal with an invitation as the headline, a short description and a button to the pilot project. On the right, a four-step graphic shows how ShenGaia will work.">
+<style>
+:root{
+  --olive:#4B5230; --palm:#8FA05A; --sage:#C9D1A8; --mahogany:#3C1518;
+  --bg:#F6F1E4; --card:#FFFDF7; --line:#DDD6C2; --ink:#2B2A22; --muted:#6A6656;
+}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+body{background:var(--bg);color:var(--ink);font-family:"Segoe UI",system-ui,-apple-system,sans-serif;line-height:1.5}
+.hero{max-width:1120px;margin:0 auto;padding:64px 24px 72px;display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:center}
+@media (max-width:860px){.hero{grid-template-columns:1fr;gap:32px;padding-top:40px}}
+.eyebrow{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--palm);font-weight:700}
+h1{font-size:clamp(28px,3.6vw,42px);line-height:1.15;color:var(--olive);margin:10px 0 18px;letter-spacing:-.01em}
+h1 em{font-style:normal;color:var(--mahogany)}
+.beskriv{font-size:18px;color:var(--ink);max-width:560px}
+.beskriv span{color:var(--muted)}
+.knap{display:inline-flex;align-items:center;gap:10px;margin-top:28px;background:var(--olive);color:#fff;text-decoration:none;font-weight:700;font-size:17px;padding:15px 28px;border-radius:999px;box-shadow:0 6px 18px rgba(75,82,48,.25);transition:background .2s,transform .2s}
+.knap:hover{background:#3B4126;transform:translateY(-2px)}
+.knap svg{width:18px;height:18px;transition:transform .2s}
+.knap:hover svg{transform:translateY(2px)}
+
+/* Grafik: How ShenGaia will work */
+.saadan{background:var(--card);border-radius:24px;box-shadow:0 18px 40px rgba(60,21,24,.15);padding:24px 24px 20px;color:var(--ink)}
+.saadan-top{border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:16px}
+.saadan-top .lille{font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--palm);font-weight:700}
+.saadan-top p{font-size:18px;line-height:1.35;font-weight:700;color:var(--olive);margin-top:4px}
+.saadan-top p em{font-style:normal;color:var(--mahogany)}
+
+/* Trinene, med en stiplet pil fra puljen tilbage til trin 1 */
+.trin-wrap{position:relative;padding-right:30px}
+.trin{list-style:none;display:grid;gap:16px;counter-reset:t}
+.trin li{counter-increment:t;display:grid;grid-template-columns:40px 1fr;gap:12px;align-items:center;position:relative}
+.trin li:not(:last-child)::after{content:"";position:absolute;left:19px;top:42px;bottom:-18px;width:2px;background:var(--sage)}
+.ikon{width:40px;height:40px;border-radius:12px;background:#EEF1E2;color:var(--olive);display:flex;align-items:center;justify-content:center;position:relative}
+.ikon svg{width:24px;height:24px}
+.ikon::before{content:counter(t);position:absolute;top:-6px;left:-6px;width:18px;height:18px;border-radius:50%;background:var(--olive);color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.trin b{display:block;font-size:16px;line-height:1.3;color:var(--mahogany)}
+.trin span{display:block;font-size:14px;line-height:1.4;color:var(--muted);margin-top:2px}
+
+.retur{margin-top:14px;display:flex;gap:10px;align-items:center;background:#F3EAD9;border:1.5px dashed #B98A5E;border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.35;color:var(--mahogany)}
+.retur svg{flex:none;width:22px;height:22px;color:#A9643E}
+.retur strong{font-weight:700}
+.loekke{position:absolute;right:0;top:20px;bottom:24px;width:22px;border:2px dashed #B98A5E;border-left:0;border-radius:0 14px 14px 0;pointer-events:none}
+.loekke::before{content:"";position:absolute;top:-7px;left:-6px;border:6px solid transparent;border-right:8px solid #B98A5E;border-left:0}
+
+.saadan-fod{margin-top:16px;padding-top:12px;border-top:1px solid var(--line);font-size:12.5px;line-height:1.4;color:var(--muted)}
+@media (max-width:420px){
+  .saadan{padding:20px 16px 16px}
+  .trin-wrap{padding-right:24px}
+}
+
+/* Læsevejledning under knappen */
+.guide{margin-top:26px;max-width:460px;border:1.5px dashed #C9BFA4;border-radius:14px;padding:16px 20px}
+.guide b{display:block;font-size:15px;color:var(--olive);margin-bottom:8px}
+.guide ol{list-style:none;counter-reset:g;display:grid;gap:8px}
+.guide li{counter-increment:g;display:flex;gap:10px;align-items:baseline;font-size:15px}
+.guide li::before{content:counter(g);flex:none;width:22px;height:22px;border-radius:50%;background:var(--sage);color:var(--olive);font-size:12.5px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;transform:translateY(-1px)}
+.guide a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--palm);text-underline-offset:3px}
+.guide a:hover{color:var(--olive)}
+.guide a:focus-visible{outline:3px solid var(--palm);outline-offset:2px;border-radius:4px}
+
+.proto{max-width:1120px;margin:-40px auto 40px;padding:0 24px}
+.proto div{border:1px dashed #C9BFA4;border-radius:10px;padding:10px 14px;font-size:12.5px;color:#8A7E5E}
+.proto b{color:#6F6447}
+</style>
+</head>
+<body>
+<section class="hero" id="vision">
+  <div>
+    <p class="eyebrow">ShenGaia · Asaba, Nigeria</p>
+    <h1>Will you help build a robust and responsible food system <em>that benefits the climate, lifts farmers and strengthens the economy?</em></h1>
+    <p class="beskriv">ShenGaia will turn agricultural residues into fertiliser with biochar. <span>We are looking for partners for a field trial in 2027–2028.</span></p>
+    <a class="knap" href="#vaer-med">Join the pilot
+      <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M9 3v11M4 9.5l5 5 5-5" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+    <nav class="guide" aria-label="Reading guide">
+      <b>What you can do here</b>
+      <ol>
+        <li><a href="#problemet">Read about ShenGaia and how we plan to create healthy soil and value for farmers in Nigeria</a></li>
+        <li><a href="#vaer-med">Support the pilot project with a free statement of support or a conditional pledge</a></li>
+        <li><a href="https://docs.google.com/forms/d/e/1FAIpQLScxAl6uRxSgfCQkY5la65Wm3tuK82D5hYf8O9GxDurRMgtyUQ/viewform?usp=pp_url&amp;entry.1729966664=Nej,+ingen+af+delene" target="_blank" rel="noopener">Tell us what you think of the proposal (form in Danish)</a></li>
+      </ol>
+    </nav>
+  </div>
+
+  <div class="saadan" role="figure" aria-label="How ShenGaia will work">
+    <div class="saadan-top">
+      <div class="lille">How ShenGaia will work</div>
+      <p>We turn agricultural residues into fertiliser that stores CO₂ in the soil, <em>and we share the income from the carbon credits with the farmers.</em></p>
+    </div>
+
+    <div class="trin-wrap">
+      <ol class="trin">
+        <li>
+          <div class="ikon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21c-4.5-2-7-5.5-7-10 0-2.5 1.5-5 4-6 1 2.5 3 3 3 3s2-.5 3-3c2.5 1 4 3.5 4 6 0 4.5-2.5 8-7 10z"/><path d="M12 9v12"/></svg></div>
+          <div><b>We buy agricultural residues</b></div>
+        </li>
+        <li>
+          <div class="ikon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6l-1.2 3.2C17 8 19 11.2 19 15c0 3.3-2.2 6-5.5 6h-3C7.2 21 5 18.3 5 15c0-3.8 2-7 5.2-8.8z"/><path d="M9.5 6.5h5"/><path d="M9 14.5l1.5-1 1.2 1.2-1.4 1.1z"/><path d="M13.2 16l1.6-.8.8 1.3-1.6.8z"/></svg></div>
+          <div><b>We turn them into biochar, which is mixed into fertiliser</b></div>
+        </li>
+        <li>
+          <div class="ikon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20v-8"/><path d="M12 12c0-3.5-2.5-6-6-6 0 3.5 2.5 6 6 6z"/><path d="M12 14c0-3 2-5.5 5.5-5.5 0 3-2 5.5-5.5 5.5z"/><path d="M4 20h16"/></svg></div>
+          <div><b>Farmers use the fertiliser, and the carbon stays in the soil</b></div>
+        </li>
+        <li>
+          <div class="ikon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="13" rx="2"/><path d="M8 8h8M8 11h5"/><path d="M9 16l-1 5 4-2 4 2-1-5"/></svg></div>
+          <div><b>We sell carbon credits to companies</b></div>
+        </li>
+      </ol>
+      <div class="retur">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 3v5h5"/></svg>
+        <span><strong>Part of the income from the carbon credits goes back to the farmers and the local community</strong></span>
+      </div>
+      <div class="loekke" aria-hidden="true"></div>
+    </div>
+
+    <p class="saadan-fod">The model is first tested on a small scale in the pilot project. The carbon credits come after the pilot, once production is certified.</p>
+  </div>
+</section>
+<div class="proto"><div><b>Note on the prototype:</b> The graphic replaces the carousel with the four sketches. The button leads down to the call to action.</div></div>
+
+<script>(function(){
+var st=document.createElement('style');
+st.textContent='html,body{height:auto!important;min-height:0!important;overflow:hidden!important}body{display:flow-root}html.skjul-noter .proto,html.skjul-noter .sm-proto{display:none!important}';
+document.head.appendChild(st);
+document.documentElement.classList.add('skjul-noter');
+function send(){var b=document.body,cs=getComputedStyle(b);parent.postMessage({sg:'hoejde',h:Math.ceil(b.getBoundingClientRect().height+parseFloat(cs.marginTop)+parseFloat(cs.marginBottom))},'*');}
+new ResizeObserver(send).observe(document.body);addEventListener('load',send);send();
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a)return;var id=a.getAttribute('href').slice(1);if(!id||document.getElementById(id))return;e.preventDefault();parent.postMessage({sg:'gaa',id:id},'*');});
+addEventListener('message',function(e){if(e.data&&e.data.sg==='noter'){document.documentElement.classList.toggle('skjul-noter',!e.data.vis);send();}});
+})();</script></body>
+</html>

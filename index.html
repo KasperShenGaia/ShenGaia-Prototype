@@ -32,6 +32,13 @@ nav a.cta[aria-current=true]{color:#fff}
 .noter input{accent-color:var(--olive)}
 @media (max-width:760px){.noter span{display:none}.bar{gap:10px;padding:8px 12px}}
 
+/* Sprogknap */
+.sprog{flex:none;display:flex;border:1.5px solid var(--olive);border-radius:99px;overflow:hidden;font-size:13px;font-weight:700;line-height:1}
+.sprog a,.sprog span{padding:7px 10px;text-decoration:none;color:var(--olive)}
+.sprog span{background:var(--olive);color:#fff}
+.sprog a:hover{background:#ECE5D2}
+.sprog a:focus-visible{outline:2px solid var(--mahogany);outline-offset:-3px}
+
 /* Sektionerne */
 .sek{display:block;border-top:1px solid var(--line)}
 .sek:first-of-type{border-top:0}
@@ -52,6 +59,7 @@ footer b{color:var(--olive)}
     <a class="logo" href="#vision"><img src="assets/shengaia-logo%202.0.svg" alt="ShenGaia"></a>
     <nav id="menu" aria-label="Sektioner"></nav>
     <label class="noter" title="Vis de stiplede noter til prototypen"><input type="checkbox" id="noter"> <span>Vis noter</span></label>
+    <div class="sprog" role="group" aria-label="Sprog / Language"><span lang="da" aria-current="true">DA</span><a href="en/index.html" lang="en" hreflang="en" aria-label="English" title="English">EN</a></div>
   </div>
 </header>
 
@@ -134,6 +142,7 @@ function markerMenu() {
   const linje = innerHeight * 0.4;
   let aktiv = sekListe[0];
   sekListe.forEach(s => { if (s.getBoundingClientRect().top <= linje) aktiv = s; });
+  document.querySelector('.sprog a').hash = aktiv === sekListe[0] ? '' : aktiv.id;
   links.forEach(a => a.setAttribute('aria-current', a.getAttribute('href') === '#' + aktiv.id ? 'true' : 'false'));
 }
 // Linket fra pop-upperne (#privatliv) åbner privatlivsteksten i sidefoden
@@ -145,6 +154,19 @@ function visPrivatliv() {
 }
 addEventListener('hashchange', visPrivatliv);
 addEventListener('load', visPrivatliv);
+
+// Skifter man sprog, lander man på den samme sektion. Sektionernes højde kommer løbende,
+// så siden holder fast i sektionen, indtil alt er indlæst, eller man selv begynder at scrolle.
+{
+  const maal = document.getElementById(location.hash.slice(1));
+  if (maal && maal.classList.contains('sek')) {
+    let hold = true;
+    const gaa = () => { if (hold) maal.scrollIntoView({ behavior: 'instant' }); };
+    ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach(t => addEventListener(t, () => { hold = false; }, { passive: true }));
+    new ResizeObserver(gaa).observe(indhold);
+    addEventListener('load', () => { gaa(); setTimeout(() => { hold = false; }, 2000); });
+  }
+}
 
 addEventListener('scroll', markerMenu, { passive: true });
 addEventListener('resize', markerMenu);
