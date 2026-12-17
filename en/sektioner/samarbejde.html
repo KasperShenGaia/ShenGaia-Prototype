@@ -14,22 +14,21 @@ h2{color:var(--olive);font-size:2rem;margin:0 0 8px}
 .sm-legend{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px 20px;font-size:.9rem}
 .sm-legend li{display:flex;align-items:center;gap:7px}
 .sm-legend i{width:12px;height:12px;border-radius:3px;display:inline-block}
-.sm-toggle{font-size:.9rem;display:flex;align-items:center;gap:7px;cursor:pointer;color:var(--ink)}
+.sm-pilforklaring{font-size:.9rem;color:var(--muted)}
+.sm-loi{margin:18px 0 0;padding:14px 18px;background:#EEF1E2;border-left:5px solid var(--palm);border-radius:10px;line-height:1.5}
+.sm-loi a{color:var(--olive);font-weight:600}
 .sm svg{display:block;width:100%;height:auto}
 .sm svg text{font-family:"Segoe UI",system-ui,Arial,sans-serif}
 
-/* Eger: støtten peger ind mod ShenGaia og værdikæden */
-.sm-eger{stroke:#B9B29C;stroke-width:1.6;fill:none;stroke-dasharray:6 6;animation:sm-flyd 2.4s linear infinite}
-@keyframes sm-flyd{to{stroke-dashoffset:-24}}
+/* Eger: pilene peger begge veje, fordi alle både giver og får */
+.sm-eger{stroke:#B9B29C;stroke-width:1.6;fill:none;stroke-dasharray:6 6}
 .sm-eger.aktiv{stroke:var(--ink);stroke-width:2.4}
-@media (prefers-reduced-motion:reduce){.sm-eger{animation:none}}
 
-/* Pile mellem aktørerne: næsten usynlige, indtil man klikker på en aktør */
-.sm-rel{stroke:#CFC8B3;stroke-width:1;fill:none;opacity:.22;transition:opacity .25s,stroke .25s,stroke-width .25s}
+/* Pile mellem aktørerne: skjulte, indtil man klikker på en aktør */
+.sm-rel{stroke:#CFC8B3;stroke-width:1;fill:none;opacity:0;transition:opacity .25s,stroke .25s,stroke-width .25s}
 .sm-rel.aktiv{stroke:#2B2A22;stroke-width:2.2;opacity:1}
 .sm-rel-txt{font-size:12px;font-weight:600;fill:#2B2A22;opacity:0;transition:opacity .25s;paint-order:stroke;stroke:#FFFDF7;stroke-width:4px;stroke-linejoin:round}
 .sm-rel-txt.aktiv{opacity:1}
-.skjul-rel #sm-rel,.skjul-rel #sm-rel-tekst{display:none}
 
 .sm-node{cursor:pointer;outline:none}
 .sm-node rect{transition:filter .15s,stroke-width .15s}
@@ -114,12 +113,12 @@ h2{color:var(--olive);font-size:2rem;margin:0 0 8px}
   <div class="sm">
     <div class="sm-top">
       <ul class="sm-legend" id="sm-legend" aria-label="Key"></ul>
-      <label class="sm-toggle"><input type="checkbox" id="sm-skjul-rel"> Hide relations between actors</label>
+      <span class="sm-pilforklaring">The arrows show who gives value to whom.</span>
     </div>
 
     <svg id="sm-svg" viewBox="0 0 1000 600" role="img" aria-label="Partnership model: eight actors and one open spot around ShenGaia">
       <defs>
-        <marker id="sm-pil" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#9C8F70"/></marker>
+        <marker id="sm-pil" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#9C8F70"/></marker>
         <marker id="sm-pil-svag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#CFC8B3"/></marker>
         <marker id="sm-pil-aktiv" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2B2A22"/></marker>
       </defs>
@@ -183,6 +182,7 @@ h2{color:var(--olive);font-size:2rem;margin:0 0 8px}
       </div>
     </div>
   </div>
+  <p class="sm-loi">A local distributor has signed a letter of intent to take our fertiliser. It is not binding, but it shows that there is interest in the product. <a href="mailto:kontakt@shengaia.com">Contact us</a> if you would like to know more.</p>
 </div>
 </section>
 
@@ -306,7 +306,7 @@ h2{color:var(--olive);font-size:2rem;margin:0 0 8px}
     const [x1, y1] = kant(a.x, a.y, C.x, C.y, W + 8, H + 8);
     const d = Math.hypot(C.x - x1, C.y - y1), r = 82;
     a.eger = el("line", { x1, y1, x2: C.x + (x1 - C.x) * r / d, y2: C.y + (y1 - C.y) * r / d,
-      class: "sm-eger", "marker-end": "url(#sm-pil)" }, gEger);
+      class: "sm-eger", "marker-start": "url(#sm-pil)", "marker-end": "url(#sm-pil)" }, gEger);
   });
 
   // Pile mellem aktørerne. Lange pile bøjes uden om ShenGaia i midten.
@@ -350,9 +350,6 @@ h2{color:var(--olive);font-size:2rem;margin:0 0 8px}
     n.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); vaelg(a); } });
   });
 
-  // Fluebenet fjerner alle pile mellem aktørerne
-  const skjul = document.getElementById("sm-skjul-rel");
-  skjul.addEventListener("change", () => svg.classList.toggle("skjul-rel", skjul.checked));
 
   // Infoboks
   const panel = document.getElementById("sm-panel"), box = document.getElementById("sm-box");
